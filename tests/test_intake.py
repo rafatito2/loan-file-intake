@@ -173,6 +173,23 @@ class WebhookEndpoint(unittest.TestCase):             # I-1 over HTTP
         refused = [e for e in audit.export(self.conn, "L-0412") if e["action"] == "access.refused"]
         self.assertEqual(refused[-1]["user_id"], "asst-pedro")
 
+    def test_l0412_through_queue_and_flags(self):                   # increments 2 to 4 over HTTP
+        replies = {w: self.post(p).json()["document"] for w, p in simulator.notifications().items()}
+        self.assertEqual((replies["W2"]["status"], replies["W3"]["status"]), ("filed", "duplicate"))
+        maria = {"X-User": "asst-maria"}
+        queue = self.client.get("/queue", headers=maria).json()
+        self.assertEqual([d["id"] for d in queue], [replies[w]["id"] for w in ("W1", "W6", "W7")])
+        for w in ("W1", "W7"):
+            r = self.client.post(f"/documents/{replies[w]['id']}/file", params={"case_id": "L-0412"},
+                                 headers=maria)
+            self.assertEqual(r.json()["status"], "filed")
+        self.assertEqual(self.client.post(f"/documents/{replies['W6']['id']}/file",
+                                          params={"case_id": "L-0412"},
+                                          headers={"X-User": "asst-pedro"}).status_code, 403)
+        flags = self.client.get("/cases/L-0412/flags", headers={"X-User": "anl-jorge"}).json()
+        kinds = sorted(f["kind"] for f in flags if f["status"] != "cleared")
+        self.assertEqual(kinds, ["conflict", "incomplete", "missing", "name_variant", "retake"])
+
 
 if __name__ == "__main__":
     unittest.main()
