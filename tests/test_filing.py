@@ -51,6 +51,14 @@ class Filing(unittest.TestCase):                      # R-4, FR-5, S2
     def test_duplicate_not_filed(self):
         self.assertEqual(self.docs["W3"]["status"], "duplicate")
 
+    def test_duplicate_caught_after_the_first_copy_was_filed(self):   # R-1, FR-2
+        conn = seed.load(db.connect())
+        self.addCleanup(conn.close)
+        notes = simulator.notifications()
+        w2 = pipeline.process(conn, deliver(conn, notes["W2"])[0]["id"], Gateway(FakeModel()))
+        w3 = pipeline.process(conn, deliver(conn, notes["W3"])[0]["id"], Gateway(FakeModel()))
+        self.assertEqual((w2["status"], w3["status"], w3["duplicate_of"]), ("filed", "duplicate", w2["id"]))
+
     def test_cedula_on_two_open_cases_is_held(self):
         conn, docs = l0412(lambda c: cases.create_case(c, "mgr-elena", "L-0413", "8-888-4412",
                                                        "Ana Rodríguez", "private_sector"))

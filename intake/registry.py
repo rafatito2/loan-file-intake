@@ -36,7 +36,7 @@ def register(conn, user_id, *, message_id, channel, chat, sender, received_at, c
         return existing, False
 
     sha = hashlib.sha256(content).hexdigest()
-    first = conn.execute("SELECT id FROM documents WHERE sha256 = ? AND chat = ? AND status = 'registered' "
+    first = conn.execute("SELECT id FROM documents WHERE sha256 = ? AND chat = ? AND status != 'duplicate' "
                          "ORDER BY id LIMIT 1", (sha, chat)).fetchone()
     status, duplicate_of = ("duplicate", first["id"]) if first else ("registered", None)
     with conn:
