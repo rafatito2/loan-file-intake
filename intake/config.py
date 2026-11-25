@@ -14,6 +14,20 @@ DEFAULTS = {
         "public_sector": ["cedula", "pay_stub", "contraloria_statement",
                           "utility_bill", "apc_authorization"],
     },
+    "validity_days": {              # R-5: a document older than this is expired
+        "pay_stub": 60, "employment_letter": 90, "utility_bill": 90, "css_record": 60,
+    },
+    "retake_key_fields": {          # R-2: fields that must be readable, by document type
+        "cedula": ["cedula"],
+        "pay_stub": ["cedula", "gross_monthly_salary"],
+        "employment_letter": ["cedula", "gross_monthly_salary"],
+        "css_record": ["cedula"],
+    },
+    "extraction_prompt": (          # I-3, AI-1: sent with one document; versioned like any setting
+        "Propose the document type and extract each field you can read. Return only JSON: "
+        "{document_id, proposed_type, fields: [{field, value, page, quote}]}. Every value needs the "
+        "page and the exact text it was read from. Leave out anything you cannot read; never guess."
+    ),
 }
 
 

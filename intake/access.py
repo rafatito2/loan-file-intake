@@ -9,6 +9,14 @@ PERMISSIONS = {
     "config.set":        {"manager"},
     "document.register": {"system", "assistant"},
     "document.list":     {"assistant", "manager"},
+    "document.extract":  {"system"},
+    "document.retry":    {"assistant", "manager"},
+    "document.type":     {"assistant", "manager"},
+    "document.resolve":  {"system"},
+    "document.file":     {"assistant", "manager"},
+    "queue.read":        {"assistant", "manager"},
+    "case.check":        {"system"},
+    "flags.read":        {"assistant", "analyst", "manager"},
 }
 
 

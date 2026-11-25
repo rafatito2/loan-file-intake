@@ -53,9 +53,44 @@ CREATE TABLE IF NOT EXISTS documents (
     received_at  TEXT NOT NULL,
     sha256       TEXT NOT NULL REFERENCES blobs(sha256),
     pages        INTEGER NOT NULL,
-    status       TEXT NOT NULL CHECK (status IN ('registered', 'duplicate')),
+    status       TEXT NOT NULL CHECK (status IN ('registered', 'duplicate', 'extracted',
+                                                 'extraction_failed', 'held', 'filed')),
     duplicate_of TEXT REFERENCES documents(id),
-    case_id      TEXT REFERENCES cases(id)
+    case_id      TEXT REFERENCES cases(id),
+    proposed_type TEXT,
+    chosen_type  TEXT,
+    type_set_by  TEXT,
+    type_set_at  TEXT,
+    hold_reason  TEXT,
+    suggested_case TEXT REFERENCES cases(id),
+    filed_by     TEXT,
+    filed_at     TEXT
+);
+
+CREATE TABLE IF NOT EXISTS extracted_values (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    document_id  TEXT NOT NULL REFERENCES documents(id),
+    field        TEXT NOT NULL,
+    value        TEXT NOT NULL,
+    page         INTEGER NOT NULL,
+    quote        TEXT NOT NULL,
+    origin       TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS flags (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    key          TEXT NOT NULL UNIQUE,
+    case_id      TEXT REFERENCES cases(id),
+    document_id  TEXT REFERENCES documents(id),
+    kind         TEXT NOT NULL CHECK (kind IN ('missing', 'expired', 'retake', 'conflict',
+                                               'name_variant', 'incomplete')),
+    detail       TEXT NOT NULL,
+    status       TEXT NOT NULL CHECK (status IN ('open', 'info', 'cleared', 'explained',
+                                                 'verified', 'needs_manager')),
+    decided_by   TEXT,
+    reason       TEXT,
+    created_at   TEXT NOT NULL,
+    updated_at   TEXT NOT NULL
 );
 
 CREATE TRIGGER IF NOT EXISTS audit_no_update BEFORE UPDATE ON audit_log
@@ -78,5 +113,8 @@ def connect(path=":memory:"):
     conn = sqlite3.connect(path, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
+    cols = [r["name"] for r in conn.execute("PRAGMA table_info(documents)")]
+    if cols and "proposed_type" not in cols:
+        raise RuntimeError(f"{path} was made by an older build; delete it and start again")
     conn.executescript(SCHEMA)
     return conn
