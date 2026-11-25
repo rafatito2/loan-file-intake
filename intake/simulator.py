@@ -15,15 +15,16 @@ from intake import seed, webhook
 
 SAMPLES = Path(__file__).resolve().parent.parent / "samples"
 
-# (W-number, file, time). W3 is the same pay stub as W2 sent again.
+# (W-number, file, time). W3 is the same pay stub as W2 sent again. Arrivals are in May 2026, so
+# the six CSS months asked for are November to April (R-8).
 L0412 = [
-    ("W1", "l0412/W1-cedula.txt",            "2026-11-16T09:12:00-05:00"),
-    ("W2", "l0412/W2-pay-stub.txt",          "2026-11-16T09:14:00-05:00"),
-    ("W3", "l0412/W2-pay-stub.txt",          "2026-11-16T15:40:00-05:00"),
-    ("W4", "l0412/W4-css-record.txt",        "2026-11-17T10:05:00-05:00"),
-    ("W5", "l0412/W5-employment-letter.txt", "2026-11-17T10:07:00-05:00"),
-    ("W6", "l0412/W6-pay-stub-other.txt",    "2026-11-17T18:30:00-05:00"),
-    ("W7", "l0412/W7-utility-bill.txt",      "2026-11-18T08:50:00-05:00"),
+    ("W1", "l0412/W1-cedula.txt",            "2026-05-11T09:12:00-05:00"),
+    ("W2", "l0412/W2-pay-stub.txt",          "2026-05-11T09:14:00-05:00"),
+    ("W3", "l0412/W2-pay-stub.txt",          "2026-05-11T15:40:00-05:00"),
+    ("W4", "l0412/W4-css-record.txt",        "2026-05-12T10:05:00-05:00"),
+    ("W5", "l0412/W5-employment-letter.txt", "2026-05-12T10:07:00-05:00"),
+    ("W6", "l0412/W6-pay-stub-other.txt",    "2026-05-12T18:30:00-05:00"),
+    ("W7", "l0412/W7-utility-bill.txt",      "2026-05-13T08:50:00-05:00"),
 ]
 
 
