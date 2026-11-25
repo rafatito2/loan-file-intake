@@ -1,13 +1,17 @@
-"""Run Orchestrator (I-2): takes one registered document through extraction and filing.
+"""Run Orchestrator (I-2, I-6): takes one registered document through extraction and filing, then
+rechecks its case.
 Each step checks the document's status first, so delivering the same event twice changes nothing."""
-from intake import extraction, resolver
+from intake import checker, extraction, resolver
 
 SYSTEM = "system:intake"
 
 
 def process(conn, doc_id, gateway):
     extraction.extract(conn, SYSTEM, doc_id, gateway)
-    return resolver.resolve(conn, SYSTEM, doc_id)
+    doc = resolver.resolve(conn, SYSTEM, doc_id)
+    if doc["status"] == "filed":
+        checker.check_case(conn, SYSTEM, doc["case_id"])
+    return doc
 
 
 def process_pending(conn, gateway):

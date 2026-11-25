@@ -2,7 +2,7 @@
 A document is filed automatically only when its cédula matches exactly one open case (R-4).
 Everything else waits in the queue with the reason and, when the chat belongs to one open case,
 that case as a suggestion. Filing a held document takes one logged action."""
-from intake import access, audit, cases, extraction, rules
+from intake import access, audit, cases, checker, extraction, rules
 
 SYSTEM = "system:intake"
 
@@ -68,6 +68,7 @@ def file_held(conn, user_id, doc_id, case_id):
     with conn:
         _file(conn, user_id, doc_id, case_id, "document.file_held",
               before={"status": "held", "reason": doc["hold_reason"], "suggestion": doc["suggested_case"]})
+    checker.check_case(conn, SYSTEM, case_id)
     return extraction.get_document(conn, doc_id)
 
 
