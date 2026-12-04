@@ -1,75 +1,188 @@
 # Loan File Intake from WhatsApp
 
-Final Project for CEN 4010 (Principles of Software Engineering, FAU, Fall 2026).
+[![tests](https://github.com/rafatito2/loan-file-intake/actions/workflows/tests.yml/badge.svg)](https://github.com/rafatito2/loan-file-intake/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
 
-A payroll-deduction lender in Panama receives loan application documents as WhatsApp photos over several days. Today a credit assistant forwards each photo by hand. This system receives the documents directly, files a document only when its cédula (national ID) number matches an open case, holds the rest for the assistant, checks the file against fixed rules, and drafts the follow-up message for the assistant to approve.
+A payroll-deduction lender in Panama receives loan application documents as WhatsApp photos over several days. Today a credit assistant forwards each photo by hand: documents get forgotten, about one in ten cannot be filed automatically, and one pay stub was filed into the wrong applicant's case.
 
-The AI model only extracts data and drafts text. Flags come from deterministic rules. No real message is sent and all example data is synthetic.
+This prototype receives the documents directly, files a document only when its cédula (national ID) number matches an open case, holds the rest for the assistant with the reason, checks the file with fixed rules, drafts the follow-up message, and produces a one-page summary for the manager.
 
-## Status
+![The system at a glance: seven steps, a model in two of them, people at every decision](docs/assets/overview.svg)
 
-Design is complete (Solution Design Report, Assignment 2). The build follows the increments in Section 8 of that report.
+**The model only reads and drafts. Fixed rules file and flag. People make every decision.**
 
-| Increment | Builds | Status |
-| --- | --- | --- |
-| Early spike | Rules R-4, R-6, R-7, R-8, R-9 as plain functions | Done, 13 tests |
-| 0 Base | Roles, cases, audit log, configuration, access check | Done, 14 tests: outside user refused and logged, audit edit refused |
-| 1 Intake | Webhook and simulator, registration, duplicates | Done, 19 tests: seven L-0412 records, W3 duplicate, replay gives one document |
-| 2 Extraction | Model gateway, extraction, validator, retake flag | Done with the fake model, 22 tests: every quote on its page, bad output rejected and logged, S7 (timeout or no quotes gives "extraction failed"), W1 flagged "number unreadable". The real model is not connected yet |
-| 3 Filing | Case resolver and held queue | Done, 17 tests: S2 (W6 held although it came from Ana's chat), S3 (W1 held with L-0412 suggested, filed in one logged action) |
-| 4 File checks | Rules R-5 to R-8 | Done, 14 tests: S1 raises exactly five flags (W1 retake, APC missing, W4 missing March and April, 1,400 against 850, W7 name variant); an old letter shows as expired |
-| 5 Follow-ups | Drafter, R-9, assistant workbench, send simulator | Next |
-| 6 Review and summary | Analyst review, gate, summary, versions | Not started |
-| 7 Hardening | Ten synthetic cases, timing, restart test | Not started |
+| What the prototype shows | Evidence |
+|---|---|
+| The automated tests pass | 178 of 178, `python -m unittest` |
+| The end-to-end run does what the scenarios expect | 38 of 38 expected outcomes, `python -m intake.demo` |
+| No document filed in the wrong case, no message sent without a person | 0 and 0 |
+| A real model works behind the same checks | Gemini: 60 of 60 expected values on 16 documents, each with a verified quote |
+| Not built | Reading real photos (the samples are text), email and upload intake, sign-in, retention |
 
-## Run
+All data is synthetic. No real message is sent. Final Project for CEN 4010, Principles of Software Engineering (FAU, Fall 2026).
 
-Python 3.10 or later. The core needs no packages:
+## Quick start
+
+Python 3.10 or later. The demonstration needs no packages, no key and no network:
 
 ```bash
-python3 -m unittest -v          # 99 tests; the 4 HTTP tests are skipped without FastAPI
+git clone https://github.com/rafatito2/loan-file-intake.git
+cd loan-file-intake
+python3 -m intake.demo
 ```
 
-With the server packages:
+It runs both sample cases end to end and checks every expected outcome. Part of the real output:
+
+```text
+== 2. Exceptions: L-0412, Ana Rodríguez, W1 to W7 over three days ==
+  W1 D-0007 cedula             HELD: cedula unreadable (suggested: L-0412)
+  W2 D-0008 pay_stub           filed in L-0412
+  W3 D-0009 -                  DUPLICATE of D-0008, not extracted
+  W6 D-0012 pay_stub           HELD: cedula matches no open case (suggested: L-0412)
+  [ok] W6 held although it came from Ana's chat and has her surname (S2)
+  [ok] zero wrong-case filings
+...
+38 expected outcomes met, 0 not met.
+```
+
+To click through it in a browser:
 
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m unittest -v                       # all 99 tests
-.venv/bin/uvicorn intake.app:create_app --factory     # server on port 8000, data in intake.sqlite3
-.venv/bin/python -m intake.simulator                  # in another terminal: posts W1 to W7
-.venv/bin/python -m intake.simulator --only W2        # replay: no new document
-curl -H "X-User: asst-pedro" localhost:8000/cases/L-0412   # refused, not on the case
+.venv/bin/python -m intake.serve
 ```
 
-Each document is extracted, filed or held, and its case checked as soon as it arrives. Then, as the assistant and the analyst:
+Open http://127.0.0.1:8000, pick a person, and follow the five steps the command prints. The database is temporary and both cases are already received.
+
+## What it looks like
+
+The assistant's queue. Each held document says why it waits. The suggested case is only a suggestion.
+
+![Held documents with the reason each one waits](docs/screenshots/02-assistant-queue.png)
+
+The case page after the assistant files the held documents: the five planted problems, each value with its source.
+
+![The five flags of case L-0412 with values and sources](docs/screenshots/03-case-five-flags.png)
+
+The summary the manager reads. Every figure links to the document, page and quote it came from.
+
+![One-page summary in Spanish](docs/screenshots/07-summary-v1.png)
+
+More screens are in [docs/screenshots](docs/screenshots).
+
+## How it works
+
+| Step | What happens | Who or what decides |
+|---|---|---|
+| 1 Register | Every file is stored with its hash, sender and time. A repeated file is marked duplicate. | Code |
+| 2 Read | The model proposes a document type and extracts values, each with the page and the text it came from. | Model, through one gateway |
+| 3 Verify | A value is kept only if its quote is on that page. Anything else is rejected and logged. | Rule R-3 |
+| 4 File or hold | Filed only when the cédula matches exactly one open case. Never on a name or a phone number. | Rule R-4, then the assistant for held documents |
+| 5 Check file | Missing and expired documents, salary conflicts (gross with gross), missing CSS months, name variants. | Rules R-5 to R-8 |
+| 6 Draft | A Spanish message asking for what is missing. No amounts, no approval words. | Model, checked by rule R-9; the assistant edits and sends |
+| 7 Summary | One page for the manager. Refused while anything is open. A late document opens version 2. | Rule R-10; the analyst decides each conflict and enters capacity and the APC result |
+
+There is no field, status or action for approving or rejecting a credit. A test checks that.
+
+Details: [docs/architecture.md](docs/architecture.md).
+
+## Sample cases
+
+| Case | Documents | What it shows |
+|---|---|---|
+| L-0413, Rosa Castillo | `samples/l0413/` N1 to N6, all correct | Normal path: all filed by the software, no hold, no flag, no follow-up |
+| L-0412, Ana Rodríguez | `samples/l0412/` W1 to W7, with seven planted problems; X2 to X4 arrive later | Exceptions: unreadable cédula, duplicate, another person's pay stub, salary conflict, missing CSS months, name variant, missing APC authorization, model failure, late document |
+
+The samples are text files that stand for what is on each photo. Every name, cédula and phone number is invented.
+
+## Configuration
+
+Nothing needs to be set to run the demonstration or the tests.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `INTAKE_MODEL` | `fake` | `fake` is the deterministic stand-in. `gemini` calls the real model. |
+| `GEMINI_API_KEY` | none | Only for `INTAKE_MODEL=gemini`. Put it in `.env` (copy `.env.example`). |
+| `INTAKE_DB` | `intake.sqlite3` | Database file for the server. |
+| `INTAKE_WEBHOOK_SECRET` | `dev-secret` | Signs the webhook notifications. |
+| `INTAKE_TODAY` | today | Date used for validity periods, `YYYY-MM-DD`. The samples are dated May 2026. |
+
+To use the real model:
 
 ```bash
-curl -H "X-User: asst-maria" localhost:8000/queue                         # W1, W6, W7 held, with reasons
-curl -X POST -H "X-User: asst-maria" "localhost:8000/documents/D-0001/file?case_id=L-0412"   # file W1
-curl -X POST -H "X-User: asst-maria" "localhost:8000/documents/D-0007/file?case_id=L-0412"   # file W7
-curl -H "X-User: anl-jorge" localhost:8000/cases/L-0412/flags             # the S1 flags
+.venv/bin/pip install -r requirements-model.txt
+cp .env.example .env        # then put your key in .env
+.venv/bin/python -m intake.demo --model gemini --delay 6
 ```
 
-The caller is named in the `X-User` header until the workbench has sign-in. Synthetic users are in `intake/seed.py`. A database made by an older build is refused; delete `intake.sqlite3` and start again.
+Only synthetic text is sent to the model provider.
 
-No real model is called. `intake/fake_model.py` reads the synthetic text with fixed patterns and answers in the JSON contract of Section 7.4, so every run gives the same result.
+## Run the server by hand
 
-## Layout
+```bash
+INTAKE_TODAY=2026-05-14 .venv/bin/uvicorn intake.app:create_app --factory    # port 8000, data in intake.sqlite3
+.venv/bin/python -m intake.simulator                    # in another terminal: posts W1 to W7
+.venv/bin/python -m intake.simulator --only W2          # replay: no new document
+```
 
-- `intake/db.py`: SQLite tables. Triggers make the audit log, configuration history and original files read-only.
-- `intake/access.py`: role and case check, called first by every operation. Refusals are logged.
-- `intake/audit.py`, `intake/config.py`, `intake/cases.py`: audit log, versioned settings, cases.
-- `intake/registry.py`: registers each file (hash, pages, sender, time) and marks duplicates.
-- `intake/webhook.py`: signed webhook (I-1). `intake/simulator.py` posts the L-0412 notifications in place of the WhatsApp provider.
-- `intake/app.py`: FastAPI endpoints over the core modules.
-- `intake/gateway.py`: the only route to the model. One document per call, 60 s, two retries, model and prompt versions logged.
-- `intake/fake_model.py`: deterministic stand-in for the model.
-- `intake/validator.py`: output schema check and the quote check R-3.
-- `intake/extraction.py`: proposed type, values with page and quote, retake flag (R-2), type correction.
-- `intake/resolver.py`: files on an exact cédula match (R-4); held queue; filing by the assistant.
-- `intake/checker.py`: rules R-5 to R-8 on a case. Recomputes all flags; never reopens one a person decided.
-- `intake/pipeline.py`: runs each document through extraction, filing and checks; resumes after a restart.
-- `intake/rules.py`: the deterministic rules from the early spike.
-- `samples/l0412/`: synthetic documents W1 to W7 (W3 is W2 sent again), plus X1 (an old employment letter) and X2 (the APC authorization) for the tests.
-- `tests/`: unittest tests; each class names the requirement IDs it checks.
+The API names the caller in the `X-User` header. The synthetic users are in `intake/seed.py`.
+
+```bash
+curl -H "X-User: asst-maria" localhost:8000/queue                    # W1, W6, W7 held, with reasons
+curl -H "X-User: asst-pedro" localhost:8000/cases/L-0412             # refused: not on the case
+curl -X POST -H "X-User: asst-maria" "localhost:8000/documents/D-0001/file?case_id=L-0412"
+curl -H "X-User: anl-jorge" localhost:8000/cases/L-0412/flags
+```
+
+## Test and evaluate
+
+```bash
+.venv/bin/python -m unittest                  # 178 tests
+python3 -m unittest                           # without FastAPI: the HTTP tests are skipped
+python3 -m intake.demo                        # 38 expected outcomes, exits non-zero if one is not met
+python3 -m intake.evaluate                    # every sample through gateway, schema check and quote check
+.venv/bin/python -m intake.evaluate --model gemini --delay 6
+```
+
+Result with the real model (`evidence/evaluate-gemini.txt`):
+
+```text
+Documents: 16 of 16 pass. Expected values found: 60 of 60. Extra validated values: 2. Values rejected by the validator: 0. Draft: pass.
+```
+
+Each test class names the requirement IDs it checks. The table of every requirement, its test and its status is in [docs/requirements.md](docs/requirements.md). Recorded runs and the issued summaries are in [`evidence/`](evidence).
+
+## Known limitations
+
+- **Text, not photos.** Text recognition is not built. Glare is simulated by a document whose number is missing.
+- **Two sample cases.** The design asks for ten before any use.
+- **No sign-in.** The workbench asks who you are; the API trusts the `X-User` header.
+- **No encryption and no retention deletion.** Do not load real documents.
+- **WhatsApp is simulated.** A script posts the notifications, and sent messages go to an outbox table.
+- **Email and upload intake** are in the design and are not built.
+- A new salary value that arrives after the analyst decided the conflict does not reopen it.
+
+## Repository layout
+
+```text
+intake/            the application, one module per component (see docs/architecture.md)
+tests/             unittest tests; each class names the requirement IDs it checks
+samples/           synthetic documents for L-0412 and L-0413, and the expected values
+evidence/          recorded test, demonstration and evaluation runs; issued summaries
+docs/              architecture, requirements, validation, design decisions, AI record, screenshots
+```
+
+## Documentation
+
+- [Architecture](docs/architecture.md): components, data, interfaces, rules, statuses
+- [Requirements](docs/requirements.md): every requirement, how it is checked, and its status
+- [Validation evidence](docs/validation.md): scenarios, the real-model run, and the limits of the evidence
+- [Design decisions](docs/design-decisions.md): what was chosen, what was rejected, what changed while building
+- [AI assistance record](docs/ai-assistance.md): the model inside the prototype and the coding assistant used to build it
+- [Changelog](CHANGELOG.md), [Contributing](CONTRIBUTING.md), [Security and data](SECURITY.md)
+
+## License
+
+[MIT](LICENSE)
