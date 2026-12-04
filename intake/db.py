@@ -1,4 +1,4 @@
-"""SQLite store (Section 7.3). The audit log, configuration history, original files, issued summaries
+"""SQLite store (design report, Section 4.2). The audit log, configuration history, original files, issued summaries
 and sent messages are append-only (NFR-9, AI-6, FR-15)."""
 import sqlite3
 

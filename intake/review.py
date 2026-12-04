@@ -1,4 +1,4 @@
-"""Component 8, Analyst Review (I-9, FR-12), the gate R-10 (FR-13) and the case stage of Figure 3.
+"""Component 8, Analyst Review (I-9, FR-12), the gate R-10 (FR-13) and the case stage of Figure 4.
 
 The analyst decides each conflict separately, with a reason, and enters capacity and the APC
 result, which are stored as analyst-entered and never computed. An open item (missing, expired,
@@ -101,7 +101,7 @@ def _set_stage(conn, user_id, case, stage):
 
 
 def refresh(conn, user_id, case_id):
-    """Move the case between collecting, ready for analyst and analyst reviewed (Figure 3).
+    """Move the case between collecting, ready for analyst and analyst reviewed (Figure 4).
     Only an analyst's own action reaches "analyst reviewed"; "summary issued" is left only by reopening."""
     case = case_row(conn, case_id)
     if case["stage"] == "summary_issued":

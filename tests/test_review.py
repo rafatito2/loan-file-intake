@@ -262,7 +262,7 @@ class Versions(unittest.TestCase):                    # R-11, FR-15, S6
         self.assertEqual(summary.get(self.conn, ANALYST, "L-0412", 1)["content"], self.v1["content"])
 
 
-class Stage(unittest.TestCase):                       # NFR-5, Figure 3
+class Stage(unittest.TestCase):                       # NFR-5, Figure 4
     def test_stage_follows_the_figure_with_who_set_it(self):
         conn, ids = s1()
         self.addCleanup(conn.close)

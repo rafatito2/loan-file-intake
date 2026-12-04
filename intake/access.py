@@ -1,4 +1,4 @@
-"""Access check by role and by case (Section 7.4, NFR-4). Every interface calls require() first."""
+"""Access check by role and by case (design report, Section 4.3, NFR-4). Every interface calls require() first."""
 from intake import audit
 
 # Which roles may perform each action. Case actions also need the user to be on the case.

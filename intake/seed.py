@@ -1,4 +1,4 @@
-"""Synthetic users and cases for tests and the demo (Section 2.3). No real person or data."""
+"""Synthetic users and cases for tests and the demo (design report, Section 1.3). No real person or data."""
 from intake import cases, config
 
 ANA_CHAT = "chat-50760000412"   # synthetic WhatsApp chat of Ana Rodríguez, case L-0412

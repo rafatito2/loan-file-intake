@@ -1,4 +1,4 @@
-"""Stands in for the WhatsApp provider (Section 8.1): posts the synthetic notifications of L-0412
+"""Stands in for the WhatsApp provider (design report, Section 5.1): posts the synthetic notifications of L-0412
 (W1 to W7, with planted defects) or L-0413 (N1 to N6, a clean file). No real message is sent or received.
 
     python -m intake.simulator                  # post W1 to W7

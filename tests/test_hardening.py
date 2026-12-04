@@ -61,7 +61,7 @@ class NoCreditDecision(unittest.TestCase):            # FR-16, AI-2
         self.assertEqual(access.PERMISSIONS["summary.issue"], {"analyst"})
 
 
-class ModelChoice(unittest.TestCase):                 # Section 8.1: the fake model unless asked otherwise
+class ModelChoice(unittest.TestCase):                 # Section 5.1: the fake model unless asked otherwise
     def test_fake_model_by_default_and_gemini_only_when_asked(self):
         from intake import gateway
         with mock.patch.dict(os.environ):

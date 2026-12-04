@@ -171,7 +171,7 @@ class Validator(unittest.TestCase):                   # R-3, FR-4, AI-3
         self.assertEqual(len(extraction.values(self.conn, self.w5)), 2)
         self.assertEqual(rejections(self.conn, self.w5), [])
 
-    def test_malformed_outputs_rejected(self):                  # AI-3: schema of Section 7.4
+    def test_malformed_outputs_rejected(self):                  # AI-3: schema of Section 4.3
         good = dict(W5_GOOD, document_id="D-0005")
         no_quote = json.loads(json.dumps(good))
         del no_quote["fields"][0]["quote"]

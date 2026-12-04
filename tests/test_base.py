@@ -14,7 +14,7 @@ def fresh():
     return seed.load(db.connect())
 
 
-class AccessCheck(unittest.TestCase):                 # NFR-4, Section 7.4
+class AccessCheck(unittest.TestCase):                 # NFR-4, Section 4.3
     def setUp(self):
         self.conn = fresh()
         self.addCleanup(self.conn.close)
@@ -83,7 +83,7 @@ class AuditLog(unittest.TestCase):                    # NFR-9, I-11
         self.assertIn("8-888-4412", entry["after"])
 
 
-class Cases(unittest.TestCase):                       # Section 7.3
+class Cases(unittest.TestCase):                       # Section 4.2
     def setUp(self):
         self.conn = fresh()
         self.addCleanup(self.conn.close)

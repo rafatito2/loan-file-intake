@@ -1,4 +1,4 @@
-"""Users and cases (Section 7.3). One cédula per case; every change and every read is logged."""
+"""Users and cases (design report, Section 4.2). One cédula per case; every change and every read is logged."""
 from intake import access, audit
 from intake.rules import normalize_cedula
 
