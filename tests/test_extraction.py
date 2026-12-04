@@ -187,6 +187,11 @@ class Validator(unittest.TestCase):                   # R-3, FR-4, AI-3
             "unknown field": json.dumps(dict(good, fields=[{"field": "credit_score", "value": "A",
                                                             "page": 1, "quote": "x"}])),
             "amount as text": json.dumps(dict(good, fields=[dict(good["fields"][1], value="1,400.00")])),
+            "zero amount": json.dumps(dict(good, fields=[dict(good["fields"][1], value=0.0)])),
+            "date that is not a date": json.dumps(dict(good, fields=[
+                {"field": "issue_date", "value": "A QUIEN CONCIERNE", "page": 1, "quote": "A QUIEN CONCIERNE"}])),
+            "date that does not exist": json.dumps(dict(good, fields=[
+                {"field": "issue_date", "value": "2026-02-31", "page": 1, "quote": "31/02/2026"}])),
         }
         for label, text in cases.items():
             with self.subTest(label), self.assertRaises(MalformedOutput):

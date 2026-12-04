@@ -3,6 +3,7 @@
 The validator never changes a value to make it pass."""
 import json
 import re
+from datetime import date
 
 from intake.gateway import MalformedOutput
 from intake.rules import MONTHS, _fold
@@ -15,6 +16,13 @@ FIELDS = {"cedula": str, "name": str, "gross_monthly_salary": float, "net_salary
 
 def _space(text):
     return " ".join(text.split())
+
+
+def _is_date(value):
+    try:
+        return bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", value)) and bool(date.fromisoformat(value))
+    except ValueError:
+        return False
 
 
 def parse(text, document_id, page_count):
@@ -40,6 +48,10 @@ def parse(text, document_id, page_count):
         if isinstance(f["value"], bool) or not (
                 isinstance(f["value"], str) if want is str else isinstance(f["value"], (int, float))):
             raise MalformedOutput(f"field {i} ({f['field']}) has a value of the wrong kind")
+        if f["field"] == "issue_date" and not _is_date(f["value"]):
+            raise MalformedOutput(f"field {i} (issue_date) is not a date written YYYY-MM-DD")
+        if want is float and f["value"] <= 0:
+            raise MalformedOutput(f"field {i} ({f['field']}) is not a positive amount")
         if not isinstance(f["page"], int) or isinstance(f["page"], bool):
             raise MalformedOutput(f"field {i} has no page number")
         if not isinstance(f["quote"], str) or not f["quote"].strip():
