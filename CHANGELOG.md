@@ -2,7 +2,7 @@
 
 The prototype was built in increments. Each one had to pass its tests, and all earlier tests, before the next started.
 
-## Increment 7 (part), December 2026
+## Increment 7, December 2026
 - Normal-path case L-0413: six correct documents, no hold, no flag.
 - Tests that no credit decision exists anywhere, that an untouched case does not change, and that review state survives a restart.
 - `python -m intake.demo`: both cases end to end, checking 38 expected outcomes.

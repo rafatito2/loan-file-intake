@@ -173,7 +173,7 @@ Each test class names the requirement IDs it checks. The table of every requirem
 ```text
 intake/            the application, one module per component (see docs/architecture.md)
 tests/             unittest tests; each class names the requirement IDs it checks
-samples/           synthetic documents for L-0412 and L-0413, and the expected values
+samples/           synthetic documents for the ten cases (L-0412 to L-0421) and their expected outcomes
 evidence/          recorded test, demonstration and evaluation runs; issued summaries
 docs/              architecture, requirements, validation, design decisions, AI record, screenshots
 ```
