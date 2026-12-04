@@ -12,8 +12,8 @@ from intake.gateway import Gateway
 from tests.test_checks import s1, upload
 from tests.test_extraction import Scripted
 from tests.test_filing import l0412
-from tests.test_followups import log
-from tests.test_intake import SECRET, TestClient, create_app, deliver, simulator
+from tests.test_followups import create_app, log
+from tests.test_intake import SECRET, TestClient, deliver, simulator
 
 ANALYST, ASSISTANT = "anl-jorge", "asst-maria"
 

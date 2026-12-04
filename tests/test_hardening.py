@@ -10,8 +10,8 @@ from unittest import mock
 from intake import access, checker, db, followups, pipeline, review, summary
 from intake.fake_model import FakeModel
 from intake.gateway import Gateway
-from tests.test_followups import log
-from tests.test_intake import TestClient, create_app
+from tests.test_followups import create_app, log
+from tests.test_intake import TestClient
 from tests.test_review import ANALYST, ASSISTANT, collected, flag, rev, reviewed
 
 CREDIT_WORDS = ("approv", "aprob", "reject", "rechaz", "exception", "excepc", "authentic", "autentic",

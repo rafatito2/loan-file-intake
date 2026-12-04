@@ -11,8 +11,10 @@ from intake.gateway import Gateway
 from tests.test_checks import s1
 from tests.test_extraction import Recording, Scripted
 from tests.test_filing import l0412
-from tests.test_intake import SECRET, TestClient, create_app
+from tests import test_intake
+from tests.test_intake import SECRET, TestClient
 
+create_app = getattr(test_intake, "create_app", None)        # absent without the server packages
 BAD = "Hola Ana, tu préstamo de B/. 5,000.00 está aprobado. Envía la autorización APC."
 
 
