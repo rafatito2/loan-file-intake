@@ -39,7 +39,8 @@ class NoCreditDecision(unittest.TestCase):            # FR-16, AI-2
         for word in CREDIT_WORDS + ("bulk", "all"):
             self.assertFalse([p for p in paths if word in p.lower()], word)
         self.assertEqual([p for p in paths if "send" in p], ["/followups/{followup_id}/send"])
-        self.assertEqual([p for p in paths if "decide" in p], ["/flags/{flag_id}/decide"])   # one flag per call
+        self.assertEqual([p for p in paths if "decide" in p],                   # one flag per call, API and page
+                         ["/flags/{flag_id}/decide", "/ui/flags/{flag_id}/decide"])
 
     def test_the_model_gets_no_tools_and_no_way_to_act(self):
         self.assertEqual(list(inspect.signature(FakeModel.complete).parameters),

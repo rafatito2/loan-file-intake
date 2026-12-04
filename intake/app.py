@@ -2,7 +2,8 @@
 
     uvicorn intake.app:create_app --factory
 
-The caller is named in the X-User header until the workbench has real sign-in.
+The caller is named in the X-User header until the workbench has real sign-in. The pages of
+intake/workbench.py (/, /ui/...) call the same core functions for a person in a browser.
 """
 import json
 import os
@@ -11,12 +12,12 @@ from fastapi import Body, FastAPI, Header, HTTPException, Request
 from fastapi.responses import HTMLResponse
 
 from intake import (cases, checker, db, extraction, followups, pipeline, registry, resolver, review, seed,
-                    simulator, summary, webhook)
+                    simulator, summary, webhook, workbench)
 from intake.access import AccessDenied
 from intake.gateway import Gateway, default_model
 
 
-def create_app(conn=None, secret=None, fetch_media=None, gateway=None):
+def create_app(conn=None, secret=None, fetch_media=None, gateway=None, demo=False):
     conn = conn or db.connect(os.environ.get("INTAKE_DB", "intake.sqlite3"))
     if conn.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 0:
         seed.load(conn)
@@ -37,6 +38,8 @@ def create_app(conn=None, secret=None, fetch_media=None, gateway=None):
             raise HTTPException(409, {"remaining": e.remaining})
         except ValueError as e:
             raise HTTPException(409, str(e))
+
+    browser = workbench.register(app, conn, gateway, secret, fetch_media, demo)   # pages for a person
 
     @app.post("/webhook")
     async def receive(request: Request, x_signature: str = Header(default="")):
@@ -116,7 +119,9 @@ def create_app(conn=None, secret=None, fetch_media=None, gateway=None):
         return guarded(resolver.set_aside, x_user, doc_id, reason)
 
     @app.get("/documents/{doc_id}.html", response_class=HTMLResponse)
-    def original(doc_id: str, x_user: str = Header(default="")):
+    def original(doc_id: str, request: Request, x_user: str = Header(default="")):
+        if not x_user:                                        # a browser: the workbench's person
+            return browser(request, lambda uid: summary.original(conn, uid, doc_id))
         return guarded(summary.original, x_user, doc_id)
 
     @app.get("/cases/{case_id}/review")
@@ -159,7 +164,9 @@ def create_app(conn=None, secret=None, fetch_media=None, gateway=None):
         return guarded(summary.versions, x_user, case_id)
 
     @app.get("/cases/{case_id}/summary-v{version}.html", response_class=HTMLResponse)
-    def read_summary(case_id: str, version: int, x_user: str = Header(default="")):
+    def read_summary(case_id: str, version: int, request: Request, x_user: str = Header(default="")):
+        if not x_user:
+            return browser(request, lambda uid: summary.get(conn, uid, case_id, version)["content"])
         return guarded(summary.get, x_user, case_id, version)["content"]
 
     return app

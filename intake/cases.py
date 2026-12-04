@@ -50,3 +50,10 @@ def open_cases(conn):
     """{case_id: cedula} for the Case Resolver (R-4). Internal; not exposed to users."""
     rows = conn.execute("SELECT id, cedula FROM cases WHERE status = 'open'")
     return {r["id"]: r["cedula"] for r in rows}
+
+
+def for_user(conn, user_id):
+    """The open cases a person is on, for the workbench. The manager sees every case."""
+    u = access.require(conn, user_id, "case.read")
+    rows = conn.execute("SELECT * FROM cases WHERE status = 'open' ORDER BY id")
+    return [dict(r) for r in rows if u["role"] == "manager" or user_id in (r["assistant"], r["analyst"])]
