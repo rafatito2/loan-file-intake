@@ -20,7 +20,7 @@ l0413/N6-apc-authorization.txt       apc_authorization  1 of 1           1      
 
 Follow-up draft for L-0412 (3 open items), checked by R-9:
   attempt 1: passes R-9
-  | ¡Hola Ana! Gracias por enviar los documentos. Para avanzar con tu solicitud, por favor compárteme los siguientes pendientes:
+  | ¡Hola Ana! Gracias por enviar tus documentos. Para avanzar, por favor necesitamos:
   | 
   | 1. la autorización APC firmada
   | 2. una foto nueva de tu cédula (en la anterior no se lee el número)

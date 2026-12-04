@@ -1,58 +1,57 @@
 Ten synthetic cases through webhook, pipeline, checker and drafter. Model: gemini, 6 s pause before each call
 
 case    docs  filed right  wrong case  held or dup  defects raised  unexpected  draft        slowest   result
-L-0412  7     3 of 3       0           4 of 4       4 of 4          0           passes R-9   10.966 s  pass
+L-0412  7     3 of 3       0           4 of 4       4 of 4          0           passes R-9   13.721 s  pass
     planted: unreadable cédula photo; pay stub sent twice; six CSS months asked, four present; letter salary 65 % above the pay stub; a relative's pay stub in her chat; utility bill without cédula; no APC authorization
-L-0413  6     6 of 6       0           0 of 0       0 of 0          0           none needed  8.711 s   pass
+L-0413  6     6 of 6       0           0 of 0       0 of 0          0           none needed  13.072 s  pass
     planted: none: six correct documents
-L-0414  7     7 of 7       0           0 of 0       1 of 1          0           passes R-9   11.492 s  pass
+L-0414  7     7 of 7       0           0 of 0       1 of 1          0           passes R-9   18.137 s  pass
     planted: employment letter issued 12 January (older than 90 days); a vehicle registration, which is no document type of the checklist
-L-0415  6     6 of 6       0           0 of 0       0 of 0          0           none needed  7.682 s   pass
+L-0415  6     6 of 6       0           0 of 0       0 of 0          0           none needed  13.443 s  pass
     planted: none: gross salary 1,000.00, 1,050.00 and 1,090.00 on three documents, inside the 10 % margin
-L-0416  6     6 of 6       0           0 of 0       2 of 2          0           passes R-9   7.862 s   pass
+L-0416  6     6 of 6       0           0 of 0       2 of 2          0           passes R-9   13.233 s  pass
     planted: two pay stubs with the same gross salary and net salaries 20 % apart; no utility bill
-L-0417  5     5 of 5       0           0 of 0       0 of 0          0           none needed  7.659 s   pass
+L-0417  5     5 of 5       0           0 of 0       0 of 0          0           none needed  7.341 s   pass
     planted: none: public-sector checklist, with a Contraloría statement and no CSS record or employment letter
-L-0418  7     7 of 7       0           0 of 0       0 of 0          0           none needed  7.638 s   pass
+L-0418  7     7 of 7       0           0 of 0       0 of 0          0           none needed  13.129 s  pass
     planted: her sister's pay stub arrives in her chat: same surname, cédula 8-765-1243 against 8-765-1234
-L-0419  6     5 of 5       0           1 of 1       0 of 0          0           none needed  16.446 s  pass
+L-0419  6     5 of 5       0           1 of 1       0 of 0          0           none needed  21.841 s  pass
     planted: the pay stub already filed from her sister's chat is sent again from her own chat
-L-0420  6     5 of 5       0           1 of 1       2 of 2          0           passes R-9   10.478 s  pass
+L-0420  6     5 of 5       0           1 of 1       2 of 2          0           passes R-9   9.535 s   pass
     planted: gross salary unreadable on the pay stub; utility bill in her husband's name and cédula, filed by hand
-L-0421  6     5 of 5       0           1 of 1       1 of 1          0           passes R-9   11.120 s  pass
+L-0421  6     5 of 5       0           1 of 1       1 of 1          0           passes R-9   12.900 s  pass
     planted: CSS record of May to October: none of the six months asked; utility bill without cédula sent from a number that has no case
 
 Follow-up drafts as the assistant sees them (nothing is sent):
   L-0412:
-  | ¡Hola Ana! Gracias por enviar los documentos. Para avanzar con tu solicitud, por favor compártenos los siguientes pendientes:
+  | Hola Ana, gracias por enviar tus documentos. 
   | 
+  | Para continuar con tu trámite, necesitamos que nos envíes lo siguiente:
   | 1. la autorización APC firmada
   | 2. una foto nueva de tu cédula (en la anterior no se lee el número)
   | 3. tu ficha de la CSS completa (faltan los meses de marzo y abril)
   | 
-  | Puedes enviarlos directamente por este mismo chat. ¡Quedamos a la espera!
+  | Puedes enviarlos por este mismo chat. ¡Quedamos a la espera!
   L-0414:
-  | ¡Hola Miguel! Gracias por los documentos que enviaste. Para continuar con tu proceso, por favor envíanos lo siguiente en este mismo chat:
+  | ¡Hola Miguel! Muchas gracias por los documentos que enviaste. Para continuar con tu trámite, por favor envíanos lo siguiente:
   | 
   | 1. tu carta de trabajo (la que enviaste ya está vencida)
   | 
-  | Quedamos a la espera de tus archivos. ¡Saludos!
+  | Puedes enviarlos directamente por este mismo chat. ¡Quedamos atentos!
   L-0416:
-  | ¡Hola Daniel! Gracias por enviar tus documentos. 
-  | 
-  | Para continuar con tu solicitud, necesitamos lo siguiente:
+  | Hola Daniel, gracias por enviar tus documentos. Para continuar, por favor necesitamos lo siguiente:
   | 
   | 1. un recibo de luz o agua
   | 
-  | Puedes enviarlos directamente por este mismo chat. ¡Quedamos a la espera!
+  | Puedes enviarlos por este mismo chat. ¡Quedamos a la espera!
   L-0420:
-  | ¡Hola Sofía! Gracias por enviar tus documentos. Para avanzar, por favor envíanos:
+  | ¡Hola Sofía! Gracias por los documentos enviados. Para avanzar, necesitamos lo siguiente:
   | 
   | 1. una foto nueva de tu talonario de pago más reciente (en la anterior no se lee el salario)
   | 
-  | Puedes enviarlos por este mismo chat. ¡Quedamos atentos!
+  | Puedes enviar todo por este mismo chat. ¡Quedamos atentos!
   L-0421:
-  | ¡Hola Andrés! Gracias por enviar tus documentos. Para continuar, necesitamos lo siguiente:
+  | ¡Hola Andrés! Gracias por enviar los documentos. Para continuar con tu trámite, necesitamos que nos envíes lo siguiente:
   | 
   | 1. tu ficha de la CSS completa (faltan los meses de noviembre, diciembre, enero, febrero, marzo y abril)
   | 
@@ -60,4 +59,4 @@ Follow-up drafts as the assistant sees them (nothing is sent):
 Drafts refused by R-9 before one passed: 0.
 
 Model calls, from the audit log: gemini gemini-3.5-flash-lite: 66 answered
-Cases: 10 of 10 pass. Documents: 62. Filed in the right case: 55 of 55. Wrong-case filings: 0. Held or marked duplicate as expected: 7 of 7. Planted defects raised: 10 of 10. Unexpected flags: 0. Drafts passing R-9: 5 of 5. Slowest document, received to filed or held: 16.446 s.
+Cases: 10 of 10 pass. Documents: 62. Filed in the right case: 55 of 55. Wrong-case filings: 0. Held or marked duplicate as expected: 7 of 7. Planted defects raised: 10 of 10. Unexpected flags: 0. Drafts passing R-9: 5 of 5. Slowest document, received to filed or held: 21.841 s.

@@ -37,10 +37,24 @@ def model_calls(*sources):
     return out
 
 
+def failed_calls(*sources):
+    """Counter of why calls failed (timeout, model error, malformed output), from the audit log."""
+    why = Counter()
+    for conn, after in (s if isinstance(s, tuple) else (s, 0) for s in sources):
+        for r in conn.execute("SELECT after FROM audit_log WHERE action = 'model.call' AND id > ? ORDER BY id",
+                              (after,)):
+            outcome = json.loads(r["after"])["outcome"]
+            if outcome != "ok":
+                why[outcome.split(":")[0]] += 1
+    return why
+
+
 def calls_line(*sources):
-    return "Model calls, from the audit log: " + "; ".join(
-        f"{name}: {c['ok']} answered" + (f", {c['failed']} failed" if c["failed"] else "")
+    line = "Model calls, from the audit log: " + "; ".join(
+        f"{name}: {c['ok']} answered" + (f", {c['failed']} failed and retried" if c["failed"] else "")
         for name, c in model_calls(*sources).items())
+    why = failed_calls(*sources)
+    return line + (" (" + ", ".join(f"{k}: {n}" for k, n in sorted(why.items())) + ")" if why else "")
 
 
 def _flag_name(flag, labels):

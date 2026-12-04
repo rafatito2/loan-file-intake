@@ -20,6 +20,7 @@ Recorded output of each command is in [`evidence/`](../evidence).
 | `demo.txt` | The demonstration with the stand-in model: 38 of 38 expected outcomes. |
 | `demo-gemini.txt` | The same demonstration with Gemini: 38 of 38. |
 | `cases-fake.txt`, `cases-gemini.txt` | The ten-case test set, end to end, with each model. |
+| `cases-gemini-retries.txt` | An earlier Gemini run of the same set in which five calls failed and the gateway retried them: 10 of 10, slowest document 58.7 s. |
 | `evaluate-fake.txt`, `evaluate-gemini.txt` | Extraction of 16 documents against expected values. |
 | `demo-output/` | The three issued summaries as HTML, with the original documents they link to. Each prints on one page from the browser. |
 
@@ -51,7 +52,7 @@ Ten synthetic cases with planted defects, 62 documents, run end to end through t
 | Planted defects raised | 10 of 10 | 10 of 10 |
 | Unexpected flags | 0 | 0 |
 | Drafts passing R-9 | 5 of 5 | 5 of 5 |
-| Slowest document, received to filed or held | under 0.01 s | 16.4 s, including a 6 s pause |
+| Slowest document, received to filed or held | under 0.01 s | 21.8 s, including a 6 s pause |
 
 The set exposed two defects, both fixed with a test: a file sent again from a different chat was filed twice, and a draft used the wrong Spanish gender for a document.
 
@@ -70,7 +71,7 @@ The stand-in model reads the synthetic text with fixed patterns, so it cannot be
 | Whole demonstration | 38 of 38 outcomes; 20 model calls |
 | Ten-case test set | 10 of 10; 66 model calls, all answered by `gemini-3.5-flash-lite` |
 
-This is one run on clean samples. It shows that the path and the checks work with a real model, not how often the model is right.
+These are a few runs on clean samples. They show that the path and the checks work with a real model, not how often the model is right.
 
 ## Limits of this evidence
 
