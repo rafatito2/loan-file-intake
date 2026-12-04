@@ -3,6 +3,7 @@ One printable page in Spanish for the manager. It is issued only when the gate R
 left, every figure on it points to a document, page and quote, and an issued version never changes:
 a later document or a manager's question produces the next version (R-11)."""
 import json
+import re
 from html import escape
 
 from intake import access, audit, checker, config, extraction, review
@@ -23,6 +24,16 @@ table { border-collapse: collapse; width: 100%; } th, td { text-align: left; pad
 th { font-weight: 600; color: #47535c; } a { color: #1a5a8a; text-decoration: none; }
 .src { font-size: 8pt; } .who { color: #47535c; } p { margin: 2pt 0; }
 footer { margin-top: 10pt; padding-top: 4pt; border-top: 1px solid #9aa5ad; font-size: 8pt; color: #47535c; }"""
+
+
+def _why_es(why):
+    """The reason a case was reopened, as the log keeps it, said in Spanish for the page."""
+    late = re.fullmatch(r"document (\S+) filed after version (\d+)", why)
+    if late:
+        return f"documento {late[1]} recibido después de la versión {late[2]}"
+    if why.startswith("manager question: "):
+        return "pregunta de la gerencia: " + why[len("manager question: "):]
+    return why
 
 
 class GateClosed(ValueError):
@@ -90,7 +101,7 @@ def compose(conn, case, issued_by, issued_at):
     reopened = conn.execute("SELECT after FROM audit_log WHERE action = 'case.reopen' AND case_id = ? "
                             "ORDER BY id DESC LIMIT 1", (cid,)).fetchone()
     if reopened and case["version"] > 1:
-        h.append(f"<p>Reabierto: {escape(json.loads(reopened['after'])['why'])}</p>")
+        h.append(f"<p>Reabierto: {escape(_why_es(json.loads(reopened['after'])['why']))}</p>")
 
     h.append("<h2>Documentos</h2><table><tr><th>Tipo</th><th>Documento</th><th>Recibido</th>"
              "<th>Datos leídos</th><th>Estado</th></tr>")

@@ -234,7 +234,7 @@ class Versions(unittest.TestCase):                    # R-11, FR-15, S6
         again = summary.get(self.conn, ANALYST, "L-0412", 1)
         self.assertEqual((again["content"], again["issued_at"]), (self.v1["content"], self.v1["issued_at"]))
         self.assertIn("6 meses", v2["content"])
-        self.assertIn(f"Reabierto: document {late['id']} filed after version 1", v2["content"])
+        self.assertIn(f"Reabierto: documento {late['id']} recibido después de la versión 1", v2["content"])
         self.assertNotIn("incompleto", v2["content"])
 
     def test_issued_summary_cannot_be_changed_or_deleted(self):
