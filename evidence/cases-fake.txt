@@ -5,7 +5,7 @@ L-0412  7     3 of 3       0           4 of 4       4 of 4          0           
     planted: unreadable cédula photo; pay stub sent twice; six CSS months asked, four present; letter salary 65 % above the pay stub; a relative's pay stub in her chat; utility bill without cédula; no APC authorization
 L-0413  6     6 of 6       0           0 of 0       0 of 0          0           none needed  0.001 s   pass
     planted: none: six correct documents
-L-0414  7     7 of 7       0           0 of 0       1 of 1          0           passes R-9   0.001 s   pass
+L-0414  7     7 of 7       0           0 of 0       1 of 1          0           passes R-9   0.002 s   pass
     planted: employment letter issued 12 January (older than 90 days); a vehicle registration, which is no document type of the checklist
 L-0415  6     6 of 6       0           0 of 0       0 of 0          0           none needed  0.001 s   pass
     planted: none: gross salary 1,000.00, 1,050.00 and 1,090.00 on three documents, inside the 10 % margin
@@ -48,4 +48,4 @@ Follow-up drafts as the assistant sees them (nothing is sent):
 Drafts refused by R-9 before one passed: 0.
 
 Model calls, from the audit log: fake-model 1: 66 answered
-Cases: 10 of 10 pass. Documents: 62. Filed in the right case: 55 of 55. Wrong-case filings: 0. Held or marked duplicate as expected: 7 of 7. Planted defects raised: 10 of 10. Unexpected flags: 0. Drafts passing R-9: 5 of 5. Slowest document, received to filed or held: 0.001 s.
+Cases: 10 of 10 pass. Documents: 62. Filed in the right case: 55 of 55. Wrong-case filings: 0. Held or marked duplicate as expected: 7 of 7. Planted defects raised: 10 of 10. Unexpected flags: 0. Drafts passing R-9: 5 of 5. Slowest document, received to filed or held: 0.002 s.

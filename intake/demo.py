@@ -10,6 +10,7 @@ outcome is not met."""
 import argparse
 import hashlib
 import os
+import re
 import sqlite3
 import sys
 import tempfile
@@ -105,7 +106,7 @@ class Demo:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(s["content"], encoding="utf-8")
         (self.out / "documents").mkdir(exist_ok=True)
-        for doc_id in sorted({f["document"] for f in s["figures"]}):
+        for doc_id in sorted(set(re.findall(r'documents/([\w-]+)\.html', s["content"]))):
             (self.out / "documents" / f"{doc_id}.html").write_text(
                 summary.original(self.conn, JORGE, doc_id), encoding="utf-8")
         self.say(f"written: {path}")

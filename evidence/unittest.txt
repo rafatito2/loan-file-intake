@@ -206,6 +206,6 @@ test_queue_lists_w1_w6_w7_with_reasons (tests.test_workbench.AssistantPages.test
 test_set_aside_needs_a_reason (tests.test_workbench.AssistantPages.test_set_aside_needs_a_reason) ... ok
 
 ----------------------------------------------------------------------
-Ran 206 tests in 1.873s
+Ran 206 tests in 1.862s
 
 OK

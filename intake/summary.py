@@ -22,7 +22,7 @@ body { font: 10pt/1.35 Helvetica, Arial, sans-serif; color: #1c2329; max-width: 
 h1 { font-size: 15pt; margin: 0 0 2pt; } h2 { font-size: 10.5pt; margin: 9pt 0 3pt; border-bottom: 1px solid #9aa5ad; }
 table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: 1.5pt 6pt 1.5pt 0; vertical-align: top; }
 th { font-weight: 600; color: #47535c; } a { color: #1a5a8a; text-decoration: none; }
-.src { font-size: 8pt; } .who { color: #47535c; } p { margin: 2pt 0; }
+.src { font-size: 8pt; } .day { white-space: nowrap; } .who { color: #47535c; } p { margin: 2pt 0; }
 footer { margin-top: 10pt; padding-top: 4pt; border-top: 1px solid #9aa5ad; font-size: 8pt; color: #47535c; }"""
 
 
@@ -119,7 +119,7 @@ def compose(conn, case, issued_by, issued_at):
             state = [ITEM_ES[f["kind"]] + (f" ({', '.join(f['detail']['missing'])})" if f["kind"] == "incomplete" else "")
                      for f in by_doc.get(d["id"], []) if f["kind"] in ITEM_ES and f["status"] == "open"]
             link = f'<a href="../../documents/{escape(d["id"])}.html">{escape(d["id"])}</a>'
-            h.append(f"<tr><td>{TYPE_ES[t]}</td><td>{link}</td><td>{escape(d['received_at'][:10])}</td>"
+            h.append(f"<tr><td>{TYPE_ES[t]}</td><td>{link}</td><td class='day'>{escape(d['received_at'][:10])}</td>"
                      f"<td>{'; '.join(read) or '—'}</td><td>{escape(', '.join(state) or 'recibido')}</td></tr>")
         if not mine:
             h.append(f"<tr><td>{TYPE_ES[t]}</td><td>—</td><td>—</td><td>—</td><td>falta</td></tr>")

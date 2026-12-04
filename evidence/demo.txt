@@ -105,14 +105,14 @@ Loan file intake demonstration. Synthetic data only; model: fake-model; no messa
 == 11. Audit and human control ==
   [ok] audit log refuses edits and deletes (NFR-9)
   [ok] no filing by hand, send, decision, entry or summary was made by the pipeline (NFR-8)
-  audit entries for L-0412: 65; model calls: 20 (fake-model 1)
+  audit entries for L-0412: 67; model calls: 20 (fake-model 1)
 
 == Timing (this run, in one process) ==
-  registered to filed or held: 17 notifications, slowest 0.009 s (NFR-1 target: 2 min)
+  registered to filed or held: 17 notifications, slowest 0.005 s (NFR-1 target: 2 min)
   L-0413 summary issued: 0.002 s
   follow-up drafted: 0.002 s
   L-0412 summary v1 issued: 0.002 s
   L-0412 summary v2 issued: 0.002 s
-  whole demonstration: 0.10 s
+  whole demonstration: 0.08 s
 
 38 expected outcomes met, 0 not met.
