@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/rafatito2/loan-file-intake/actions/workflows/tests.yml/badge.svg)](https://github.com/rafatito2/loan-file-intake/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
 
 A payroll-deduction lender in Panama receives loan application documents as WhatsApp photos over several days. Today a credit assistant forwards each photo by hand: documents get forgotten, about one in ten cannot be filed automatically, and one pay stub was filed into the wrong applicant's case.
 
@@ -24,7 +24,7 @@ All data is synthetic. No real message is sent. Final Project for CEN 4010, Prin
 
 ## Quick start
 
-Python 3.10 or later. The demonstration needs no packages, no key and no network:
+Python 3.11 or later. The demonstration needs no packages, no key and no network:
 
 ```bash
 git clone https://github.com/rafatito2/loan-file-intake.git
