@@ -5,7 +5,8 @@
 
 The date is set to 2026-05-14, the day after the last L-0412 document arrives. The documents of
 L-0413 (N1 to N6) and L-0412 (W1 to W7) are posted through the signed webhook in this process, so
-the pages open on the state a credit assistant would find that morning. Nothing is kept after Ctrl-C."""
+the pages open on the state a credit assistant would find that morning. The Simulator page posts
+what the applicant sends next and moves the date to the day it arrives. Nothing is kept after Ctrl-C."""
 import argparse
 import os
 import tempfile
@@ -20,7 +21,8 @@ CLICK_PATH = """Suggested path (sign in at the first page, switch person with th
   3. Simulator: "Ana sends the APC authorization and a new cédula photo". Both file themselves.
   4. Jorge (analyst): L-0412. Try "Issue summary" (refused, with the list). Decide the salary conflict
      with a reason, enter capacity and the APC result, issue version 1. Open it and follow a source link.
-  5. Simulator: "Ana sends the complete CSS record". The case reopens as version 2; Jorge issues it.
+  5. Simulator: "Ana sends the complete CSS record" (the date moves to 2026-05-20, the day it arrives).
+     The case reopens as version 2; Jorge issues it.
      Elena (manager) reads both versions. L-0413 is the clean file: Jorge enters capacity and APC, issues."""
 
 

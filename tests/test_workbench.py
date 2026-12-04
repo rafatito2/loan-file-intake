@@ -3,8 +3,10 @@ review as pages. The pages add no rule of their own, so these tests check that e
 the core function, that a refusal comes back as a message, and that no page offers a credit
 decision (FR-6, FR-11, FR-12, FR-13, FR-16, NFR-4, NFR-8, AI-4)."""
 import html
+import os
 import re
 import unittest
+from unittest import mock
 from urllib.parse import unquote
 
 from intake import checker, extraction, followups, review
@@ -210,9 +212,13 @@ class AccessAndLimits(unittest.TestCase):             # NFR-4, FR-16
     def test_the_simulator_page_exists_only_in_the_demo_server(self):
         self.assertEqual(browser(self.app, ASSISTANT).get("/ui/simulator").status_code, 404)
         demo = browser(create_app(self.conn, SECRET, demo=True), ASSISTANT)
-        self.assertIn("Not part of the workbench.", demo.get("/ui/simulator").text)
-        posted = demo.post("/ui/simulator/x4", data={"back": "simulator"}).text
-        self.assertRegex(posted, r"X4 is D-\d+, filed in L-0412")
+        with mock.patch.dict(os.environ, {"INTAKE_TODAY": "2026-05-14"}):
+            self.assertIn("is now <b>2026-05-14</b>", demo.get("/ui/simulator").text)
+            posted = demo.post("/ui/simulator/x4", data={"back": "simulator"}).text
+            self.assertRegex(posted, r"Posted on 2026-05-20\. X4 is D-\d+, filed in L-0412")
+            self.assertEqual(os.environ["INTAKE_TODAY"], "2026-05-20")      # the late record's own day
+            reopened = log(self.conn, "document.file")[-1]
+            self.assertTrue(reopened["at"].startswith("2026-05-20T"))       # and its records carry that day
 
 
 if __name__ == "__main__":

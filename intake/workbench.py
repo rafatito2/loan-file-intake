@@ -5,6 +5,7 @@ a refusal comes back as a message on the page.
 
 The prototype has no sign-in. The person is picked from a list and kept in a cookie; `?as=<user>`
 on any page does the same. This replaces the X-User header for a browser and nothing more."""
+import os
 import re
 from html import escape as e
 from urllib.parse import parse_qs, quote
@@ -23,8 +24,9 @@ STAGE = {"collecting": "collecting documents", "ready_for_analyst": "ready for t
 DECISION = {"explained": "explained", "verified": "verified by a call", "needs_manager": "sent to the manager"}
 KIND = {"missing": "missing", "expired": "expired", "retake": "retake", "incomplete": "incomplete",
         "conflict": "conflict", "name_variant": "name variant"}
-REPLIES = [("x2x3", ("X2", "X3"), "Ana sends the APC authorization and a new cédula photo (X2, X3)"),
-           ("x4", ("X4",), "Ana sends the complete CSS record, after the summary (X4)")]
+# Demo only: what Ana sends next, and the day it arrives. Posting moves the demo's date to that day.
+REPLIES = [("x2x3", ("X2", "X3"), "2026-05-14", "Ana sends the APC authorization and a new cédula photo (X2, X3)"),
+           ("x4", ("X4",), "2026-05-20", "Ana sends the complete CSS record, after the summary (X4)")]
 CSS = """body { font: 14px/1.45 Helvetica, Arial, sans-serif; color: #1c2329; max-width: 1080px; margin: 0 auto;
   padding: 0 24px 48px; }
 nav { display: flex; gap: 18px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid #9aa5ad; }
@@ -477,16 +479,24 @@ def register(app, conn, gateway, secret, fetch_media, demo=False):
         @app.get("/ui/simulator", response_class=HTMLResponse)
         def simulator_page(request: Request):
             buttons = "".join(f'<form method="post" action="/ui/simulator/{key}">{_hidden(back="simulator")}'
-                              f"<p><button>{e(label)}</button></p></form>" for key, _, label in REPLIES)
+                              f'<p><button>{e(label)}</button> <span class="dim">arrives on {day}; the date moves '
+                              "to that day</span></p></form>" for key, _, day, label in REPLIES)
+            today = os.environ.get("INTAKE_TODAY", "the real date")
             return page(request, lambda user: ("Simulator", (
                 "<h1>Simulator</h1><p class='dim'>Not part of the workbench. It stands in for the applicant and the "
                 "WhatsApp provider: each button posts signed notifications to the same webhook, and the pipeline "
-                f"takes it from there without a person.</p>{buttons}")))
+                "takes it from there without a person.</p>"
+                f"<p>The date in this demonstration is now <b>{e(today)}</b>. Validity periods and the time on "
+                f"every record use it.</p>{buttons}")))
 
         @app.post("/ui/simulator/{key}")
         async def simulate(key: str, request: Request):
             def run(uid, form):
-                wanted, out = next(numbers for k, numbers, _ in REPLIES if k == key), []
+                wanted, day = next(((numbers, day) for k, numbers, day, _ in REPLIES if k == key), (None, None))
+                if wanted is None:
+                    raise KeyError(key)
+                out = []                                 # nobody acts on a document before the day it arrives
+                os.environ["INTAKE_TODAY"] = max(day, os.environ.get("INTAKE_TODAY", day))   # never backwards
                 for n, payload in simulator.notifications("l0412-replies").items():
                     if n in wanted:
                         body = simulator.body_of(payload)
@@ -496,7 +506,7 @@ def register(app, conn, gateway, secret, fetch_media, demo=False):
                         where = f" in {doc['case_id']}" if doc["status"] == "filed" else ""
                         out.append(f"{n} is {doc['id']}, {doc['status'].replace('_', ' ')}{where}"
                                    f"{'' if created else ' (already received)'}")
-                return "Posted. " + "; ".join(out) + "."
+                return f"Posted on {os.environ['INTAKE_TODAY']}. " + "; ".join(out) + "."
             return await act(request, run, "")
 
     return browser
