@@ -1,5 +1,6 @@
 """Component 4, Case Resolver (I-5) and the assistant's held queue (FR-5, FR-6).
-A document is filed automatically only when its cédula matches exactly one open case (R-4).
+A document is filed automatically only when its cédula matches exactly one open case (R-4), and
+only once: a file already in that case, sent again from another chat, is marked duplicate (R-1).
 Everything else waits in the queue with the reason and, when the chat belongs to one open case,
 that case as a suggestion. Filing a held document takes one logged action."""
 from intake import access, audit, cases, checker, extraction, review, rules
@@ -29,8 +30,16 @@ def resolve(conn, user_id, doc_id):
     found = extraction.values(conn, doc_id, "cedula")
     cedula = found[0]["value"] if found else None
     result = rules.file_document(cedula, cases.open_cases(conn), _chat_cases(conn, doc["chat"]))
+    copy = result["status"] == "filed" and conn.execute(
+        "SELECT id FROM documents WHERE sha256 = ? AND case_id = ? AND status = 'filed' ORDER BY id LIMIT 1",
+        (doc["sha256"], result["case"])).fetchone()
     with conn:
-        if result["status"] == "filed":
+        if copy:                 # R-1: the same file, sent from another chat, is already in this case
+            conn.execute("UPDATE documents SET status = 'duplicate', duplicate_of = ? WHERE id = ?",
+                         (copy["id"], doc_id))
+            audit.record(conn, user_id, "document.duplicate", target=doc_id, case_id=result["case"],
+                         after={"duplicate_of": copy["id"]})
+        elif result["status"] == "filed":
             _file(conn, user_id, doc_id, result["case"], "document.file")
         else:
             reason = result["reason"]

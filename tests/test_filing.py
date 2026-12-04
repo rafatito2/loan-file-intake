@@ -59,6 +59,27 @@ class Filing(unittest.TestCase):                      # R-4, FR-5, S2
         w3 = pipeline.process(conn, deliver(conn, notes["W3"])[0]["id"], Gateway(FakeModel()))
         self.assertEqual((w2["status"], w3["status"], w3["duplicate_of"]), ("filed", "duplicate", w2["id"]))
 
+    def test_file_already_in_the_case_sent_from_another_chat_is_a_duplicate(self):   # FR-2 across chats
+        conn = seed.load(db.connect())
+        self.addCleanup(conn.close)
+        note = simulator.notifications()["W2"]                    # Ana's pay stub, first from another chat
+        other = dict(note, message_id="other-chat-W2", chat="chat-50760000999", phone="+507 6000-0999")
+        first = pipeline.process(conn, deliver(conn, other)[0]["id"], Gateway(FakeModel()))
+        again = pipeline.process(conn, deliver(conn, note)[0]["id"], Gateway(FakeModel()))
+        self.assertEqual((first["status"], first["case_id"]), ("filed", "L-0412"))
+        self.assertEqual((again["status"], again["duplicate_of"], again["case_id"]), ("duplicate", first["id"], None))
+        self.assertEqual(len(resolver.case_documents(conn, "asst-maria", "L-0412")), 1)
+        [entry] = audit.export(conn, "L-0412")[-1:]
+        self.assertEqual((entry["action"], entry["target"]), ("document.duplicate", again["id"]))
+
+    def test_same_file_for_a_cedula_with_no_case_is_held_each_time(self):            # no case, so no duplicate
+        conn = seed.load(db.connect())
+        self.addCleanup(conn.close)
+        note = simulator.notifications()["W6"]                    # the relative's pay stub
+        other = dict(note, message_id="other-chat-W6", chat="chat-50760000999")
+        docs = [pipeline.process(conn, deliver(conn, n)[0]["id"], Gateway(FakeModel())) for n in (note, other)]
+        self.assertEqual([d["status"] for d in docs], ["held", "held"])
+
     def test_cedula_on_two_open_cases_is_held(self):
         conn, docs = l0412(lambda c: cases.create_case(c, "mgr-elena", "L-0499", "8-888-4412",
                                                        "Ana Rodríguez", "private_sector"))

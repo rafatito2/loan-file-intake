@@ -1,5 +1,7 @@
 """Component 1, Intake: register every incoming file (FR-1) and mark duplicates (R-1, FR-2).
-Nothing is deleted. A repeated message ID never creates a second document (NFR-10)."""
+Nothing is deleted. A repeated message ID never creates a second document (NFR-10).
+The same file from another chat is not known to be a copy until its cédula is read; the Case
+Resolver marks it then."""
 import hashlib
 import re
 

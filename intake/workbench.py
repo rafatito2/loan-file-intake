@@ -268,7 +268,8 @@ def register(app, conn, gateway, secret, fetch_media, demo=False):
                          f'{_hidden(back=case["id"])}<select name="type">{options}</select>'
                          "<button>Correct type</button></form></details>")
             how = (f'filed by {e(name(d["filed_by"]))}' if d["status"] == "filed" else
-                   f'duplicate of {e(d["duplicate_of"])}, kept, not extracted' if d["status"] == "duplicate" else
+                   f'duplicate of {e(d["duplicate_of"])}, kept, {"not filed twice" if d["proposed_type"] else "not extracted"}'
+                   if d["status"] == "duplicate" else
                    e(d["hold_reason"] or ""))
             rows.append(f'<tr><td><a href="/documents/{e(d["id"])}.html">{e(d["id"])}</a></td><td>{shown}</td>'
                         f'<td>{_when(d["received_at"])}</td><td>{_tag(d["status"])} <span class="dim">{how}</span></td></tr>')
