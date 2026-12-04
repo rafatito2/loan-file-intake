@@ -60,6 +60,17 @@ class NoCreditDecision(unittest.TestCase):            # FR-16, AI-2
         self.assertEqual(access.PERMISSIONS["summary.issue"], {"analyst"})
 
 
+class ModelChoice(unittest.TestCase):                 # Section 8.1: the fake model unless asked otherwise
+    def test_fake_model_by_default_and_gemini_only_when_asked(self):
+        from intake import gateway
+        with mock.patch.dict(os.environ):
+            os.environ.pop("INTAKE_MODEL", None)
+            self.assertIsInstance(gateway.default_model(), FakeModel)
+        with mock.patch.dict(os.environ, {"INTAKE_MODEL": "gemini"}), \
+                mock.patch.dict("sys.modules", {"intake.gemini_model": mock.Mock(GeminiModel=lambda: "real")}):
+            self.assertEqual(gateway.default_model(), "real")
+
+
 def snapshot(conn):
     tables = ("cases", "documents", "flags", "followups", "outbox", "analyst_entries", "summaries", "questions")
     return {t: [tuple(r) for r in conn.execute(f"SELECT * FROM {t} ORDER BY 1, 2")] for t in tables}

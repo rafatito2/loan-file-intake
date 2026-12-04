@@ -1,0 +1,18 @@
+{
+  "l0412/W1-cedula.txt": {"type": "cedula", "values": [["name", "ANA RODRIGUEZ"]], "absent": ["cedula"]},
+  "l0412/W2-pay-stub.txt": {"type": "pay_stub", "values": [["cedula", "8-888-4412"], ["name", "Ana Rodríguez"], ["gross_monthly_salary", 850.0], ["net_salary", 702.0]]},
+  "l0412/W4-css-record.txt": {"type": "css_record", "values": [["cedula", "8-888-4412"], ["name", "Ana Rodríguez"], ["css_month", "noviembre"], ["css_month", "diciembre"], ["css_month", "enero"], ["css_month", "febrero"], ["gross_monthly_salary", 850.0]], "absent_values": [["css_month", "marzo"], ["css_month", "abril"]]},
+  "l0412/W5-employment-letter.txt": {"type": "employment_letter", "values": [["cedula", "8-888-4412"], ["name", "Ana Rodríguez"], ["gross_monthly_salary", 1400.0]]},
+  "l0412/W6-pay-stub-other.txt": {"type": "pay_stub", "values": [["cedula", "8-777-1203"], ["name", "Luis Rodríguez"], ["gross_monthly_salary", 920.0], ["net_salary", 760.0]]},
+  "l0412/W7-utility-bill.txt": {"type": "utility_bill", "values": [["name", "Ana M. Rodríguez de Pérez"]], "absent": ["cedula"]},
+  "l0412/X1-old-employment-letter.txt": {"type": "employment_letter", "values": [["cedula", "8-888-4412"], ["name", "Ana Rodríguez"], ["gross_monthly_salary", 850.0], ["issue_date", "2026-01-05"]]},
+  "l0412/X2-apc-authorization.txt": {"type": "apc_authorization", "values": [["cedula", "8-888-4412"]]},
+  "l0412/X3-cedula-new-photo.txt": {"type": "cedula", "values": [["cedula", "8-888-4412"], ["name", "ANA RODRIGUEZ"]]},
+  "l0412/X4-css-record-complete.txt": {"type": "css_record", "values": [["cedula", "8-888-4412"], ["name", "Ana Rodríguez"], ["css_month", "noviembre"], ["css_month", "diciembre"], ["css_month", "enero"], ["css_month", "febrero"], ["css_month", "marzo"], ["css_month", "abril"], ["gross_monthly_salary", 850.0]]},
+  "l0413/N1-cedula.txt": {"type": "cedula", "values": [["cedula", "3-715-2290"], ["name", "ROSA CASTILLO"]]},
+  "l0413/N2-pay-stub.txt": {"type": "pay_stub", "values": [["cedula", "3-715-2290"], ["name", "Rosa Castillo"], ["gross_monthly_salary", 1100.0], ["net_salary", 905.0], ["issue_date", "2026-04-30"]]},
+  "l0413/N3-css-record.txt": {"type": "css_record", "values": [["cedula", "3-715-2290"], ["name", "Rosa Castillo"], ["css_month", "noviembre"], ["css_month", "diciembre"], ["css_month", "enero"], ["css_month", "febrero"], ["css_month", "marzo"], ["css_month", "abril"], ["gross_monthly_salary", 1100.0]]},
+  "l0413/N4-employment-letter.txt": {"type": "employment_letter", "values": [["cedula", "3-715-2290"], ["name", "Rosa Castillo"], ["gross_monthly_salary", 1100.0], ["issue_date", "2026-05-04"]]},
+  "l0413/N5-utility-bill.txt": {"type": "utility_bill", "values": [["cedula", "3-715-2290"], ["name", "Rosa Castillo"], ["issue_date", "2026-05-02"]]},
+  "l0413/N6-apc-authorization.txt": {"type": "apc_authorization", "values": [["cedula", "3-715-2290"]]}
+}
