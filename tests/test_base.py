@@ -1,7 +1,9 @@
 """Increment 0 (Base): roles, cases, audit log, configuration, access check.
 Done when: outside user refused; audit edit refused (NFR-4, NFR-9)."""
+import os
 import sqlite3
 import unittest
+from datetime import datetime, timezone
 from unittest import mock
 
 from intake import audit, cases, config, db, seed
@@ -60,6 +62,20 @@ class AuditLog(unittest.TestCase):                    # NFR-9, I-11
             with self.assertRaises(RuntimeError):
                 cases.create_case(self.conn, "mgr-elena", "L-0500", "8-111-2222", "Test", "private_sector")
         self.assertIsNone(self.conn.execute("SELECT id FROM cases WHERE id = 'L-0500'").fetchone())
+
+    def test_simulated_date_stamps_every_record(self):          # INTAKE_TODAY: demos dated May 2026
+        with mock.patch.dict(os.environ, {"INTAKE_TODAY": "2026-05-14"}):
+            stamped = audit.now()
+            cases.create_case(self.conn, "mgr-elena", "L-0501", "8-111-3333", "Test", "private_sector")
+        self.assertRegex(stamped, r"^2026-05-14T\d\d:\d\d:\d\d\+00:00$")
+        self.assertTrue(audit.export(self.conn, "L-0501")[0]["at"].startswith("2026-05-14T"))
+
+    def test_without_a_simulated_date_the_clock_is_the_real_one(self):
+        with mock.patch.dict(os.environ):
+            os.environ.pop("INTAKE_TODAY", None)
+            before = datetime.now(timezone.utc).isoformat(timespec="seconds")
+            self.assertLessEqual(before, audit.now())
+            self.assertLessEqual(audit.now(), datetime.now(timezone.utc).isoformat(timespec="seconds"))
 
     def test_case_creation_logged_with_values(self):
         entry = audit.export(self.conn, "L-0412")[0]

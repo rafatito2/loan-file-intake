@@ -1,11 +1,17 @@
 """Audit log (I-11, NFR-9). Callers write the entry inside the same transaction as the action,
 so if the entry cannot be written the action is rolled back."""
 import json
-from datetime import datetime, timezone
+import os
+from datetime import date, datetime, timezone
 
 
 def now():
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    """The time stamped on every record. INTAKE_TODAY (YYYY-MM-DD) sets the date for the synthetic
+    cases, as it does for validity periods; the time of day stays the real one."""
+    real, fixed = datetime.now(timezone.utc), os.environ.get("INTAKE_TODAY")
+    if fixed:
+        real = datetime.combine(date.fromisoformat(fixed), real.timetz())
+    return real.isoformat(timespec="seconds")
 
 
 def record(conn, user_id, action, target=None, case_id=None, before=None, after=None):
