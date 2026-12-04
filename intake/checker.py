@@ -2,6 +2,7 @@
 (FR-7 to FR-10, NFR-7). Recomputes every flag; running it twice gives the same result.
 It never reopens a flag a person decided, and names never raise a conflict."""
 import json
+import os
 from datetime import date
 
 from intake import access, audit, config, extraction, rules
@@ -9,6 +10,13 @@ from intake import access, audit, config, extraction, rules
 SYSTEM = "system:intake"
 DECIDED = ("explained", "verified", "needs_manager")
 SALARY_FIELDS = {"gross_monthly_salary": "gross", "net_salary": "net"}
+
+
+def today():
+    """The date used for validity periods. INTAKE_TODAY (YYYY-MM-DD) sets it for the synthetic
+    cases, whose documents are dated May 2026."""
+    fixed = os.environ.get("INTAKE_TODAY")
+    return date.fromisoformat(fixed) if fixed else date.today()
 
 
 def _source(doc, v):
@@ -81,11 +89,13 @@ def check_case(conn, user_id, case_id, as_of=None):
     case = dict(conn.execute("SELECT * FROM cases WHERE id = ?", (case_id,)).fetchone())
     docs = [dict(r) for r in conn.execute("SELECT * FROM documents WHERE case_id = ? AND status = 'filed' "
                                           "ORDER BY id", (case_id,))]
-    as_of = as_of or date.today()
+    as_of = as_of or today()
     found = compute(conn, case, docs, as_of)
     existing = {r["key"]: dict(r) for r in conn.execute(
         "SELECT * FROM flags WHERE case_id = ? AND kind != 'retake'", (case_id,))}
-    now = audit.now()
+    retakes = [dict(r, detail=json.loads(r["detail"])) for r in conn.execute(
+        "SELECT * FROM flags WHERE case_id = ? AND kind = 'retake' AND status = 'open'", (case_id,))]
+    now, changed = audit.now(), False
     with conn:
         for key, (kind, doc_id, detail) in found.items():
             status = "info" if kind == "name_variant" else "open"
@@ -101,10 +111,26 @@ def check_case(conn, user_id, case_id, as_of=None):
                              (text, status, now, key))
                 audit.record(conn, user_id, "flag.update", target=key, case_id=case_id,
                              before={"status": old["status"]}, after=detail)
+            else:
+                continue
+            changed = True
         for key, old in existing.items():
             if key not in found and old["status"] in ("open", "info"):
                 conn.execute("UPDATE flags SET status = 'cleared', updated_at = ? WHERE key = ?", (now, key))
                 audit.record(conn, user_id, "flag.clear", target=key, case_id=case_id)
+                changed = True
+        for r in retakes:                       # R-2: a readable document of the same type answers a retake
+            asked = next(d for d in docs if d["id"] == r["document_id"])
+            newer = [d["id"] for d in docs if d["id"] != asked["id"]
+                     and extraction.doc_type(d) == extraction.doc_type(asked)
+                     and extraction.values(conn, d["id"], r["detail"]["field"])]
+            if newer:
+                conn.execute("UPDATE flags SET status = 'cleared', updated_at = ? WHERE id = ?", (now, r["id"]))
+                audit.record(conn, user_id, "flag.clear", target=r["key"], case_id=case_id,
+                             after={"answered_by": newer[0]})
+                changed = True
+        if changed:                             # I-9: the analyst's next write must have seen this
+            conn.execute("UPDATE cases SET revision = revision + 1 WHERE id = ?", (case_id,))
     return flags(conn, case_id)
 
 

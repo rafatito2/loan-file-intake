@@ -60,7 +60,7 @@ class Filing(unittest.TestCase):                      # R-4, FR-5, S2
         self.assertEqual((w2["status"], w3["status"], w3["duplicate_of"]), ("filed", "duplicate", w2["id"]))
 
     def test_cedula_on_two_open_cases_is_held(self):
-        conn, docs = l0412(lambda c: cases.create_case(c, "mgr-elena", "L-0413", "8-888-4412",
+        conn, docs = l0412(lambda c: cases.create_case(c, "mgr-elena", "L-0499", "8-888-4412",
                                                        "Ana Rodríguez", "private_sector"))
         self.addCleanup(conn.close)
         self.assertEqual((docs["W2"]["status"], docs["W2"]["hold_reason"]),

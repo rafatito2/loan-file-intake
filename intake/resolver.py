@@ -2,7 +2,7 @@
 A document is filed automatically only when its cédula matches exactly one open case (R-4).
 Everything else waits in the queue with the reason and, when the chat belongs to one open case,
 that case as a suggestion. Filing a held document takes one logged action."""
-from intake import access, audit, cases, checker, extraction, rules
+from intake import access, audit, cases, checker, extraction, review, rules
 
 SYSTEM = "system:intake"
 
@@ -69,7 +69,28 @@ def file_held(conn, user_id, doc_id, case_id):
         _file(conn, user_id, doc_id, case_id, "document.file_held",
               before={"status": "held", "reason": doc["hold_reason"], "suggestion": doc["suggested_case"]})
     checker.check_case(conn, SYSTEM, case_id)
-    return extraction.get_document(conn, doc_id)
+    doc = extraction.get_document(conn, doc_id)
+    review.after_document(conn, user_id, doc)                # a late document reopens an issued case (R-11)
+    return doc
+
+
+def set_aside(conn, user_id, doc_id, reason):
+    """The assistant takes a held document out of the queue without filing it, with a reason
+    (W6: someone else's pay stub). The file and its record are kept."""
+    doc = extraction.get_document(conn, doc_id)
+    access.require(conn, user_id, "document.set_aside", doc["suggested_case"])
+    if doc["status"] != "held":
+        raise ValueError(f"{doc_id} is {doc['status']}, not held")
+    if not (reason or "").strip():
+        raise ValueError("setting a document aside needs a reason")
+    with conn:
+        conn.execute("UPDATE documents SET status = 'set_aside' WHERE id = ?", (doc_id,))
+        audit.record(conn, user_id, "document.set_aside", target=doc_id, case_id=doc["suggested_case"],
+                     before={"status": "held", "reason": doc["hold_reason"]},
+                     after={"status": "set_aside", "reason": reason.strip()})
+    doc = extraction.get_document(conn, doc_id)
+    review.after_document(conn, user_id, doc)
+    return doc
 
 
 def case_documents(conn, user_id, case_id):

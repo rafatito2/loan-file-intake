@@ -1,8 +1,9 @@
-"""Stands in for the WhatsApp provider (Section 8.1): posts the synthetic L-0412 notifications W1 to W7.
-No real message is sent or received.
+"""Stands in for the WhatsApp provider (Section 8.1): posts the synthetic notifications of L-0412
+(W1 to W7, with planted defects) or L-0413 (N1 to N6, a clean file). No real message is sent or received.
 
     python -m intake.simulator                  # post W1 to W7
     python -m intake.simulator --only W2        # replay one notification
+    python -m intake.simulator --case l0413     # post N1 to N6
 """
 import argparse
 import json
@@ -26,13 +27,24 @@ L0412 = [
     ("W6", "l0412/W6-pay-stub-other.txt",    "2026-05-12T18:30:00-05:00"),
     ("W7", "l0412/W7-utility-bill.txt",      "2026-05-13T08:50:00-05:00"),
 ]
+# A second applicant whose six documents are all correct: the normal path.
+L0413 = [
+    ("N1", "l0413/N1-cedula.txt",            "2026-05-06T08:31:00-05:00"),
+    ("N2", "l0413/N2-pay-stub.txt",          "2026-05-06T08:32:00-05:00"),
+    ("N3", "l0413/N3-css-record.txt",        "2026-05-06T08:35:00-05:00"),
+    ("N4", "l0413/N4-employment-letter.txt", "2026-05-06T12:10:00-05:00"),
+    ("N5", "l0413/N5-utility-bill.txt",      "2026-05-07T09:02:00-05:00"),
+    ("N6", "l0413/N6-apc-authorization.txt", "2026-05-07T09:03:00-05:00"),
+]
+CASES = {"l0412": (L0412, seed.ANA_CHAT, seed.ANA_PHONE), "l0413": (L0413, seed.ROSA_CHAT, seed.ROSA_PHONE)}
 
 
-def notifications():
-    """{W-number: payload} in arrival order."""
-    return {w: {"message_id": f"sim-l0412-{w}", "chat": seed.ANA_CHAT, "phone": seed.ANA_PHONE,
+def notifications(case="l0412"):
+    """{number: payload} in arrival order."""
+    arrivals, chat, phone = CASES[case]
+    return {w: {"message_id": f"sim-{case}-{w}", "chat": chat, "phone": phone,
                 "media_url": f"sim://{path}", "time": t}
-            for w, path, t in L0412}
+            for w, path, t in arrivals}
 
 
 def fetch_media(url):
@@ -68,8 +80,9 @@ def main():
     ap.add_argument("--url", default="http://127.0.0.1:8000/webhook")
     ap.add_argument("--secret", default=os.environ.get("INTAKE_WEBHOOK_SECRET", "dev-secret"))
     ap.add_argument("--only", help="post one notification, e.g. W2")
+    ap.add_argument("--case", default="l0412", choices=sorted(CASES))
     args = ap.parse_args()
-    for w, payload in notifications().items():
+    for w, payload in notifications(args.case).items():
         if args.only and w != args.only:
             continue
         status, reply = post(args.url, args.secret, payload)

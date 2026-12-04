@@ -8,9 +8,10 @@ import json
 import os
 
 from fastapi import Body, FastAPI, Header, HTTPException, Request
+from fastapi.responses import HTMLResponse
 
-from intake import (cases, checker, db, extraction, followups, pipeline, registry, resolver, seed,
-                    simulator, webhook)
+from intake import (cases, checker, db, extraction, followups, pipeline, registry, resolver, review, seed,
+                    simulator, summary, webhook)
 from intake.access import AccessDenied
 from intake.gateway import Gateway, default_model
 
@@ -32,6 +33,8 @@ def create_app(conn=None, secret=None, fetch_media=None, gateway=None):
             raise HTTPException(403, str(e))
         except KeyError:
             raise HTTPException(404, "not found")
+        except summary.GateClosed as e:                       # R-10: say what remains
+            raise HTTPException(409, {"remaining": e.remaining})
         except ValueError as e:
             raise HTTPException(409, str(e))
 
@@ -82,7 +85,7 @@ def create_app(conn=None, secret=None, fetch_media=None, gateway=None):
 
     @app.post("/documents/{doc_id}/retry")
     def retry(doc_id: str, x_user: str = Header(default="")):
-        return guarded(extraction.retry, x_user, doc_id, gateway)
+        return guarded(pipeline.retry, x_user, doc_id, gateway)
 
     @app.post("/cases/{case_id}/followups")                  # increment 5: follow-ups (FR-11)
     def draft_followup(case_id: str, x_user: str = Header(default="")):
@@ -107,6 +110,57 @@ def create_app(conn=None, secret=None, fetch_media=None, gateway=None):
     @app.get("/cases/{case_id}/outbox")
     def outbox(case_id: str, x_user: str = Header(default="")):
         return guarded(followups.outbox, x_user, case_id)
+
+    @app.post("/documents/{doc_id}/set-aside")              # increment 6: review and summary
+    def set_aside(doc_id: str, reason: str = Body(embed=True), x_user: str = Header(default="")):
+        return guarded(resolver.set_aside, x_user, doc_id, reason)
+
+    @app.get("/documents/{doc_id}.html", response_class=HTMLResponse)
+    def original(doc_id: str, x_user: str = Header(default="")):
+        return guarded(summary.original, x_user, doc_id)
+
+    @app.get("/cases/{case_id}/review")
+    def review_case(case_id: str, x_user: str = Header(default="")):
+        return guarded(review.view, x_user, case_id)
+
+    @app.get("/cases/{case_id}/status")
+    def status(case_id: str, x_user: str = Header(default="")):
+        return guarded(review.status_export, x_user, case_id)
+
+    @app.post("/flags/{flag_id}/decide")                     # one conflict per call; there is no bulk route
+    def decide(flag_id: int, decision: str = Body(), reason: str = Body(), seen_revision: int = Body(),
+               x_user: str = Header(default="")):
+        return guarded(review.decide, x_user, flag_id, decision, reason, seen_revision)
+
+    @app.post("/flags/{flag_id}/note")
+    def note(flag_id: int, text: str = Body(embed=True), x_user: str = Header(default="")):
+        return guarded(review.note, x_user, flag_id, text)
+
+    @app.post("/cases/{case_id}/entries")
+    def enter(case_id: str, field: str = Body(), value: str = Body(), seen_revision: int = Body(),
+              x_user: str = Header(default="")):
+        return guarded(review.enter, x_user, case_id, field, value, seen_revision)
+
+    @app.post("/cases/{case_id}/questions")
+    def ask(case_id: str, question: str = Body(embed=True), x_user: str = Header(default="")):
+        return guarded(review.ask, x_user, case_id, question)
+
+    @app.post("/questions/{question_id}/answer")
+    def answer(question_id: int, text: str = Body(embed=True), x_user: str = Header(default="")):
+        return guarded(review.answer, x_user, question_id, text)
+
+    @app.post("/cases/{case_id}/summary")
+    def issue(case_id: str, x_user: str = Header(default="")):
+        s = guarded(summary.issue, x_user, case_id)
+        return {k: s[k] for k in ("case_id", "version", "issued_by", "issued_at", "figures", "config_versions")}
+
+    @app.get("/cases/{case_id}/summaries")
+    def summaries(case_id: str, x_user: str = Header(default="")):
+        return guarded(summary.versions, x_user, case_id)
+
+    @app.get("/cases/{case_id}/summary-v{version}.html", response_class=HTMLResponse)
+    def read_summary(case_id: str, version: int, x_user: str = Header(default="")):
+        return guarded(summary.get, x_user, case_id, version)["content"]
 
     return app
 

@@ -117,6 +117,7 @@ def correct_type(conn, user_id, doc_id, new_type):
         audit.record(conn, user_id, "document.type", target=doc_id, case_id=doc["case_id"],
                      before=before, after={"proposed_type": doc["proposed_type"], "chosen_type": new_type})
     if doc["status"] == "filed":
-        from intake import checker            # the checklist depends on the type (R-5)
+        from intake import checker, review    # the checklist depends on the type (R-5)
         checker.check_case(conn, SYSTEM, doc["case_id"])
+        review.refresh(conn, user_id, doc["case_id"])
     return get_document(conn, doc_id)
