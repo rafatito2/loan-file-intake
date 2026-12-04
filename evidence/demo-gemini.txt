@@ -13,7 +13,7 @@ Loan file intake demonstration. Synthetic data only; model: gemini; no message i
   [ok] no follow-up needed
   [ok] case is ready for the analyst
   gate before the analyst's entries: capacity is not entered; APC result is not entered
-  [ok] summary issued as version 1; its 14 figures each resolve to a quote on the page
+  [ok] summary issued as version 1; its 13 figures each resolve to a quote on the page
   written: out/cases/L-0413/summary-v1.html
 
 == 2. Exceptions: L-0412, Ana Rodríguez, W1 to W7 over three days ==
@@ -71,13 +71,13 @@ Loan file intake demonstration. Synthetic data only; model: gemini; no message i
 
 == 7. Follow-up (María) ==
   [ok] a draft with an amount and 'aprobado' was rejected by R-9, logged and regenerated once (AI-3)
-  | Hola Ana, gracias por enviar los documentos. Para continuar con tu trámite, necesitamos que nos envíes lo siguiente:
+  | Hola Ana, gracias por enviar tus documentos. Para continuar con tu trámite, necesitamos lo siguiente:
   | 
   | 1. la autorización APC firmada
   | 2. una foto nueva de tu cédula (en la anterior no se lee el número)
   | 3. tu ficha de la CSS completa (faltan los meses de marzo y abril)
   | 
-  | Puedes enviarlos directamente por este mismo chat. ¡Quedamos a la espera!
+  | Puedes enviarlos por este mismo chat. ¡Quedamos a la espera!
   [ok] draft names the three open items and nothing else (S4)
   [ok] nothing sent yet
   [ok] another assistant cannot send it
@@ -110,11 +110,11 @@ Loan file intake demonstration. Synthetic data only; model: gemini; no message i
   audit entries for L-0412: 65; model calls: 20 (gemini gemini-3.5-flash-lite)
 
 == Timing (this run, in one process) ==
-  registered to filed or held: 17 notifications, slowest 14.640 s (NFR-1 target: 2 min)
+  registered to filed or held: 17 notifications, slowest 19.375 s (NFR-1 target: 2 min)
   L-0413 summary issued: 0.003 s
-  follow-up drafted: 6.845 s
-  L-0412 summary v1 issued: 0.002 s
+  follow-up drafted: 10.507 s
+  L-0412 summary v1 issued: 0.004 s
   L-0412 summary v2 issued: 0.005 s
-  whole demonstration: 141.03 s
+  whole demonstration: 178.47 s
 
 38 expected outcomes met, 0 not met.
