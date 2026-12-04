@@ -8,7 +8,9 @@ The prototype was built in increments. Each one had to pass its tests, and all e
 - `python -m intake.demo`: both cases end to end, checking 38 expected outcomes.
 - Optional real model (Gemini) behind the gateway, and `python -m intake.evaluate`.
 - Workbench pages for the assistant, the analyst and the manager; `python -m intake.serve`.
-- Not built: the ten synthetic cases and their timing log.
+- Ten-case test set: eight more synthetic cases with planted defects and `python -m intake.evaluate --cases`.
+- Draft check R-9 tightened after a review: currency words, any number of three or more digits, word stems.
+- Fixed: the same file sent from two chats was filed twice; a draft used the wrong Spanish gender for a document.
 
 ## Increment 6, review and summary, December 2026
 - The analyst decides each conflict with a reason and enters capacity and the APC result.

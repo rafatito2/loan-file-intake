@@ -94,7 +94,7 @@ The model must answer extraction in exactly this shape:
 
 | Rule | Logic |
 |---|---|
-| R-1 Duplicate | Same file hash as a document already received in the same chat: duplicate, not extracted. |
+| R-1 Duplicate | Same file hash as a document already received in the same chat, or already filed in the same case: duplicate. |
 | R-2 Retake | A key field (cédula number, salary) cannot be read: retake flag, added to the next follow-up. |
 | R-3 Quote check | A value passes only if its quote is on the stated page and contains the value. |
 | R-4 Filing | Normalized cédula matches exactly one open case: file. Otherwise hold, suggesting the chat's case if it has exactly one. |
@@ -102,7 +102,7 @@ The model must answer extraction in exactly this shape:
 | R-6 Identity | Different cédula: conflict. Names equal after ignoring case and accents: match; any other difference: variant. |
 | R-7 Salary | Gross with gross, net with net; above the margin (10 percent): one conflict listing every value. |
 | R-8 CSS months | Fewer months than required: incomplete, naming them. |
-| R-9 Draft check | Names every open item; no amounts; no blocked words; under 600 characters. |
+| R-9 Draft check | Names every open item; no amounts (currency signs or words, any number of three or more digits); no blocked words (forms of approve, reject, deny; rate, interest, installment; in Spanish and English); under 600 characters. |
 | R-10 Gate | No summary while a document is held or unprocessed, an open item has no note, a conflict is undecided, a manager question is unanswered, or capacity or APC is missing. |
 | R-11 Versions | A document filed after the summary, or a manager question, creates the next version; the earlier one is read-only. |
 

@@ -34,6 +34,8 @@
 | D-7 | A document still being processed, or an unanswered manager question, also makes a summary wrong. | The gate blocks on those too. An open missing or incomplete item needs a note. |
 | D-8 | A generated PDF needs a rendering library. | The summary is a web page that prints on one sheet. |
 | D-9 | Ignoring initials and married surnames made W7 an exact match. | Any name difference beyond case and accents is a variant. |
+| D-10 | A review found that R-9 let "tu préstamo de 5000 balboas ya lo aprobamos" through: it caught amounts only with a currency sign or two decimals, and only eight exact words. | R-9 now refuses currency words and any number of three or more digits, and matches word stems. A year such as 2026 is refused too. |
+| D-11 | In the ten-case set, the same file sent from two chats was filed twice. | A file already filed in the case its cédula points to is marked duplicate. |
 
 ## Rules that need a recorded decision before they change
 

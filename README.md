@@ -14,10 +14,11 @@ This prototype receives the documents directly, files a document only when its c
 
 | What the prototype shows | Evidence |
 |---|---|
-| The automated tests pass | 178 of 178, `python -m unittest` |
+| The automated tests pass | 206 of 206, `python -m unittest` |
 | The end-to-end run does what the scenarios expect | 38 of 38 expected outcomes, `python -m intake.demo` |
-| No document filed in the wrong case, no message sent without a person | 0 and 0 |
-| A real model works behind the same checks | Gemini: 60 of 60 expected values on 16 documents, each with a verified quote |
+| Ten synthetic cases, 62 documents: every planted defect raised and nothing else | 10 of 10 cases, 0 wrong-case filings, `python -m intake.evaluate --cases` |
+| No message sent without a person | 0 |
+| A real model works behind the same checks | Gemini: the same ten cases pass; 60 of 60 expected values on 16 documents, each with a verified quote |
 | Not built | Reading real photos (the samples are text), email and upload intake, sign-in, retention |
 
 All data is synthetic. No real message is sent. Final Project for CEN 4010, Principles of Software Engineering (FAU, Fall 2026).
@@ -94,6 +95,7 @@ Details: [docs/architecture.md](docs/architecture.md).
 |---|---|---|
 | L-0413, Rosa Castillo | `samples/l0413/` N1 to N6, all correct | Normal path: all filed by the software, no hold, no flag, no follow-up |
 | L-0412, Ana Rodríguez | `samples/l0412/` W1 to W7, with seven planted problems; X2 to X4 arrive later | Exceptions: unreadable cédula, duplicate, another person's pay stub, salary conflict, missing CSS months, name variant, missing APC authorization, model failure, late document |
+| L-0414 to L-0421 | `samples/l0414/` to `samples/l0421/`; expected outcomes in `samples/cases.json` | The rest of the ten-case test set: an expired letter, salaries inside the margin, a net-only conflict, a public-sector checklist, a document sent to the wrong chat, a duplicate from another chat, another person's cédula filed by hand, a CSS record with none of the required months |
 
 The samples are text files that stand for what is on each photo. Every name, cédula and phone number is invented.
 
@@ -139,17 +141,19 @@ curl -H "X-User: anl-jorge" localhost:8000/cases/L-0412/flags
 ## Test and evaluate
 
 ```bash
-.venv/bin/python -m unittest                  # 178 tests
+.venv/bin/python -m unittest                  # 206 tests
 python3 -m unittest                           # without FastAPI: the HTTP tests are skipped
 python3 -m intake.demo                        # 38 expected outcomes, exits non-zero if one is not met
-python3 -m intake.evaluate                    # every sample through gateway, schema check and quote check
-.venv/bin/python -m intake.evaluate --model gemini --delay 6
+python3 -m intake.evaluate                    # 16 documents through gateway, schema check and quote check
+python3 -m intake.evaluate --cases            # the ten-case test set, end to end
+.venv/bin/python -m intake.evaluate --cases --model gemini --delay 6
 ```
 
-Result with the real model (`evidence/evaluate-gemini.txt`):
+The ten-case test set with the real model (`evidence/cases-gemini.txt`):
 
 ```text
-Documents: 16 of 16 pass. Expected values found: 60 of 60. Extra validated values: 2. Values rejected by the validator: 0. Draft: pass.
+Model calls, from the audit log: gemini gemini-3.5-flash-lite: 66 answered
+Cases: 10 of 10 pass. Documents: 62. Filed in the right case: 55 of 55. Wrong-case filings: 0. Held or marked duplicate as expected: 7 of 7. Planted defects raised: 10 of 10. Unexpected flags: 0. Drafts passing R-9: 5 of 5.
 ```
 
 Each test class names the requirement IDs it checks. The table of every requirement, its test and its status is in [docs/requirements.md](docs/requirements.md). Recorded runs and the issued summaries are in [`evidence/`](evidence).
@@ -157,7 +161,7 @@ Each test class names the requirement IDs it checks. The table of every requirem
 ## Known limitations
 
 - **Text, not photos.** Text recognition is not built. Glare is simulated by a document whose number is missing.
-- **Two sample cases.** The design asks for ten before any use.
+- **Planted defects only.** The ten cases were written by the same person who wrote the rules. They cannot show what real documents will do.
 - **No sign-in.** The workbench asks who you are; the API trusts the `X-User` header.
 - **No encryption and no retention deletion.** Do not load real documents.
 - **WhatsApp is simulated.** A script posts the notifications, and sent messages go to an outbox table.
