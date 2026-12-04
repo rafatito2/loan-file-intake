@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 742" width="720" height="742" class="tall" role="img"
+     aria-label="Solution architecture of the loan-file intake capability: documents arrive by WhatsApp through Callbell, by email, or by upload; nine components register, extract, validate, file to a case, check the file, draft follow-ups, support the assistant and the analyst, and compose a printable summary for the manager; stores on the left and bottom, people on the right, outside systems beyond the boundary">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 4 L0 8 z" fill="#5b6770"/>
+    </marker>
+    <marker id="ahd" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 4 L0 8 z" fill="#8a6d3b"/>
+    </marker>
+    <marker id="ahg" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 4 L0 8 z" fill="#9aa4ab"/>
+    </marker>
+    <style>
+      .t   { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #232b31; }
+      .hd  { font-size: 11.2px; font-weight: 600; }
+      .sh  { font-size: 10.2px; font-weight: 600; }
+      .bd  { font-size: 9px; fill: #47535c; }
+      .sm  { font-size: 8.5px; fill: #47535c; }
+      .chip{ font-size: 9.2px; fill: #37424a; }
+      .cap { font-size: 8.3px; font-weight: 600; letter-spacing: 1.1px; fill: #7a868f; }
+      .lbl { font-size: 8.2px; fill: #6b757c; }
+      .lbd { font-size: 8.2px; fill: #8a6d3b; }
+      .tag { font-size: 7.8px; font-weight: 600; fill: #5a4a8a; letter-spacing: 0.4px; }
+      .flow{ fill: none; stroke: #5b6770; stroke-width: 1.3; }
+      .ctrl{ fill: none; stroke: #8a6d3b; stroke-width: 1.2; stroke-dasharray: 5 3.5; }
+      .ext { fill: none; stroke: #9aa4ab; stroke-width: 1.2; stroke-dasharray: 3 3; }
+      .c   { fill: #ffffff; stroke: #5b6770; stroke-width: 1.2; }
+      .k   { fill: #eef3f7; stroke: #5b7a93; stroke-width: 1.2; }
+      .h   { fill: #fdf6e9; stroke: #b88a3e; stroke-width: 1.3; }
+      .s   { fill: #f5f7f9; stroke: #b9c4cc; }
+      .x   { fill: #ffffff; stroke: #c9d3da; }
+    </style>
+  </defs>
+
+  <!-- ===== sources ===== -->
+  <text class="t cap" x="14" y="26">SOURCES</text>
+  <text class="t lbl" x="14" y="38">synthetic files in</text>
+  <text class="t lbl" x="14" y="48">the prototype</text>
+  <rect class="x" x="93"  y="10" width="120" height="40" rx="4"/>
+  <text class="t chip" x="153" y="27" text-anchor="middle">WhatsApp via</text>
+  <text class="t chip" x="153" y="40" text-anchor="middle">Callbell webhook (new)</text>
+  <rect class="x" x="225" y="10" width="120" height="40" rx="4"/>
+  <text class="t chip" x="285" y="27" text-anchor="middle">Case email</text>
+  <text class="t chip" x="285" y="40" text-anchor="middle">(existing)</text>
+  <rect class="x" x="357" y="10" width="120" height="40" rx="4"/>
+  <text class="t chip" x="417" y="27" text-anchor="middle">Upload by</text>
+  <text class="t chip" x="417" y="40" text-anchor="middle">the assistant</text>
+  <path class="flow" d="M153 50 L153 62 M285 50 L285 62 M417 50 L417 62 M153 62 L417 62"/>
+  <path class="flow" d="M285 62 L285 114" marker-end="url(#ah)"/>
+  <text class="t lbl" x="292" y="72">inbound only</text>
+
+  <!-- ===== boundary ===== -->
+  <rect x="12" y="78" width="580" height="604" rx="7" fill="none" stroke="#7a868f" stroke-width="1.1" stroke-dasharray="7 4"/>
+  <text class="t cap" x="24" y="94">LENDER'S WORKSPACE</text>
+  <text class="t cap" x="582" y="94" text-anchor="end">ROLE AND CASE ACCESS ON EVERY REQUEST (NFR-4)</text>
+  <text class="t cap" x="24"  y="109">INFORMATION</text>
+  <text class="t cap" x="170" y="109">APPLICATION</text>
+  <text class="t cap" x="460" y="109">PEOPLE · CONTROL</text>
+  <text class="t cap" x="604" y="109">EXTERNAL</text>
+
+  <!-- ===== left stores ===== -->
+  <rect class="s" x="22" y="116" width="116" height="102" rx="4"/>
+  <text class="t sh" x="29" y="132">Document Store</text>
+  <text class="t sm" x="29" y="147">originals, immutable;</text>
+  <text class="t sm" x="29" y="159">sender, message ID,</text>
+  <text class="t sm" x="29" y="171">hash, text per page</text>
+  <text class="t lbl" x="29" y="208">FR-1, FR-2</text>
+
+  <rect class="s" x="22" y="228" width="116" height="382" rx="4"/>
+  <text class="t sh" x="29" y="244">Case Store</text>
+  <text class="t sm" x="29" y="259">one case per applicant,</text>
+  <text class="t sm" x="29" y="271">keyed by cédula;</text>
+  <text class="t sm" x="29" y="283">fields with sources,</text>
+  <text class="t sm" x="29" y="295">flags, statuses,</text>
+  <text class="t sm" x="29" y="307">held documents,</text>
+  <text class="t sm" x="29" y="319">follow-ups, every</text>
+  <text class="t sm" x="29" y="331">review action</text>
+  <text class="t lbl" x="29" y="600">FR-5 to FR-13, NFR-5</text>
+
+  <!-- ===== components ===== -->
+  <rect class="c" x="170" y="116" width="230" height="46" rx="4"/>
+  <text class="t hd" x="180" y="132">1  Intake and Quality</text>
+  <text class="t bd" x="180" y="145">registers each photo or file: sender, hash,</text>
+  <text class="t bd" x="180" y="156">pages; flags glare, crop, duplicate (FR-1, 2)</text>
+
+  <rect class="c" x="170" y="172" width="230" height="46" rx="4"/>
+  <text class="t hd" x="180" y="188">2  Classify and Extract</text>
+  <rect x="352" y="177" width="42" height="13" rx="3" fill="#efeaf8" stroke="#b5a8d8"/><text class="t tag" x="373" y="186.5" text-anchor="middle">GenAI</text>
+  <text class="t bd" x="180" y="201">document type and fields, each with page</text>
+  <text class="t bd" x="180" y="212">and quoted text (FR-3, FR-4)</text>
+
+  <rect class="k" x="170" y="228" width="230" height="46" rx="4"/>
+  <text class="t hd" x="180" y="244">3  Validator</text>
+  <text class="t bd" x="180" y="257">quote on the page, value in the quote, schema;</text>
+  <text class="t bd" x="180" y="268">rejects are logged, never shown (FR-4)</text>
+
+  <rect class="k" x="170" y="284" width="230" height="46" rx="4"/>
+  <text class="t hd" x="180" y="300">4  Case Resolver</text>
+  <text class="t bd" x="180" y="313">files only on an exact cédula match to one</text>
+  <text class="t bd" x="180" y="324">open case; otherwise holds (FR-5, FR-6)</text>
+
+  <rect class="c" x="170" y="340" width="230" height="46" rx="4"/>
+  <text class="t hd" x="180" y="356">5  File Checker</text>
+  <text class="t bd" x="180" y="369">rules: documents by loan type, validity, cédula,</text>
+  <text class="t bd" x="180" y="380">salary gross to gross (FR-7 to FR-10)</text>
+
+  <rect class="c" x="170" y="396" width="230" height="46" rx="4"/>
+  <text class="t hd" x="180" y="412">6  Follow-up Drafter</text>
+  <rect x="352" y="401" width="42" height="13" rx="3" fill="#efeaf8" stroke="#b5a8d8"/><text class="t tag" x="373" y="410.5" text-anchor="middle">GenAI</text>
+  <text class="t bd" x="180" y="425">drafts the WhatsApp message listing what is</text>
+  <text class="t bd" x="180" y="436">missing or must be retaken (FR-11)</text>
+
+  <rect class="h" x="170" y="452" width="230" height="46" rx="4"/>
+  <text class="t hd" x="180" y="468">7  Assistant Workbench</text>
+  <text class="t bd" x="180" y="481">file held documents; edit and send each</text>
+  <text class="t bd" x="180" y="492">follow-up; nothing leaves without a click</text>
+
+  <rect class="h" x="170" y="508" width="230" height="46" rx="4"/>
+  <text class="t hd" x="180" y="524">8  Analyst Review</text>
+  <text class="t bd" x="180" y="537">decide each conflict with a reason; enter</text>
+  <text class="t bd" x="180" y="548">capacity and APC status (FR-12, FR-13)</text>
+
+  <rect class="c" x="170" y="564" width="230" height="46" rx="4"/>
+  <text class="t hd" x="180" y="580">9  Summary Composer</text>
+  <text class="t bd" x="180" y="593">one printable page, every figure with its</text>
+  <text class="t bd" x="180" y="604">source; versioned (FR-14, FR-15)</text>
+
+  <!-- main flow -->
+  <path class="flow" d="M285 162 L285 170" marker-end="url(#ah)"/>
+  <path class="flow" d="M285 218 L285 226" marker-end="url(#ah)"/>
+  <path class="flow" d="M285 274 L285 282" marker-end="url(#ah)"/>
+  <path class="flow" d="M285 330 L285 338" marker-end="url(#ah)"/>
+  <path class="flow" d="M285 386 L285 394" marker-end="url(#ah)"/>
+  <path class="flow" d="M285 442 L285 450" marker-end="url(#ah)"/>
+  <path class="flow" d="M285 498 L285 506" marker-end="url(#ah)"/>
+  <path class="flow" d="M285 554 L285 562" marker-end="url(#ah)"/>
+  <text class="t lbl" x="292" y="169">registered</text>
+  <text class="t lbl" x="292" y="225">raw fields (JSON)</text>
+  <text class="t lbl" x="292" y="281">valid fields</text>
+  <text class="t lbl" x="292" y="337">filed to a case</text>
+  <text class="t lbl" x="292" y="393">missing and retake items</text>
+  <text class="t lbl" x="292" y="449">draft message</text>
+  <text class="t lbl" x="292" y="505">file complete</text>
+  <text class="t lbl" x="292" y="561">ready (gate, FR-13)</text>
+
+  <!-- held documents: resolver to workbench -->
+  <path class="ctrl" d="M400 307 L414 307 L414 475 L402 475" marker-end="url(#ahd)"/>
+  <text class="t lbd" x="418" y="352">held</text>
+  <text class="t lbd" x="418" y="362">docs</text>
+
+  <!-- stores links -->
+  <path class="flow" d="M170 139 L140 139" marker-end="url(#ah)"/>
+  <path class="flow" d="M140 195 L168 195" marker-end="url(#ah)"/>
+  <path class="flow" d="M170 251 L140 251" marker-end="url(#ah)"/>
+  <path class="flow" d="M140 307 L168 307" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <path class="flow" d="M140 363 L168 363" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <path class="flow" d="M140 475 L168 475" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <path class="flow" d="M140 531 L168 531" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <path class="flow" d="M140 587 L168 587" marker-end="url(#ah)"/>
+
+  <!-- ===== right column ===== -->
+  <rect x="460" y="116" width="118" height="80" rx="4" fill="#ffffff" stroke="#8a6d3b" stroke-width="1.1" stroke-dasharray="5 3"/>
+  <text class="t sh" x="467" y="132">Run Orchestrator</text>
+  <text class="t sm" x="467" y="147">queue per document;</text>
+  <text class="t sm" x="467" y="159">idempotent by message</text>
+  <text class="t sm" x="467" y="171">ID; retries; incomplete</text>
+  <text class="t sm" x="467" y="183">label (NFR-10)</text>
+  <path class="ctrl" d="M460 139 L402 139" marker-end="url(#ahd)"/>
+  <text class="t lbd" x="406" y="133">dispatch</text>
+
+  <rect class="c" x="460" y="236" width="118" height="70" rx="4"/>
+  <text class="t sh" x="467" y="252">Model Gateway</text>
+  <text class="t sm" x="467" y="266">one case per request;</text>
+  <text class="t sm" x="467" y="278">no tools; logs model</text>
+  <text class="t sm" x="467" y="290">and prompt (AI-1)</text>
+  <path class="flow" d="M402 195 L432 195 L432 258 L458 258" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <path class="flow" d="M402 419 L446 419 L446 290 L458 290" marker-start="url(#ah)" marker-end="url(#ah)"/>
+
+  <rect class="h" x="460" y="452" width="118" height="46" rx="4"/>
+  <text class="t sh" x="467" y="468">Credit assistant</text>
+  <text class="t sm" x="467" y="482">files held documents,</text>
+  <text class="t sm" x="467" y="493">sends follow-ups</text>
+  <path class="flow" d="M402 475 L458 475" marker-start="url(#ah)" marker-end="url(#ah)"/>
+
+  <rect class="h" x="460" y="508" width="118" height="46" rx="4"/>
+  <text class="t sh" x="467" y="524">Credit analyst</text>
+  <text class="t sm" x="467" y="538">decides conflicts,</text>
+  <text class="t sm" x="467" y="549">enters capacity, APC</text>
+  <path class="flow" d="M402 531 L458 531" marker-start="url(#ah)" marker-end="url(#ah)"/>
+
+  <rect x="460" y="564" width="118" height="46" rx="4" fill="#eef2f5" stroke="#5b6770" stroke-width="1.2"/>
+  <text class="t sh" x="467" y="580">Manager, committee</text>
+  <text class="t sm" x="467" y="594">approve or reject;</text>
+  <text class="t sm" x="467" y="605">outside the pipeline</text>
+  <path class="flow" d="M402 587 L458 587" marker-end="url(#ah)"/>
+  <text class="t lbl" x="430" y="582" text-anchor="middle">print</text>
+
+  <!-- ===== bottom stores ===== -->
+  <rect class="s" x="22" y="622" width="176" height="50" rx="4"/>
+  <text class="t sh" x="29" y="637">Config Registry</text>
+  <text class="t sm" x="29" y="651">checklists by loan type, salary margin,</text>
+  <text class="t sm" x="29" y="663">name rules, templates, versions (AI-6)</text>
+  <rect class="s" x="208" y="622" width="176" height="50" rx="4"/>
+  <text class="t sh" x="215" y="637">Summary Versions</text>
+  <text class="t sm" x="215" y="651">v1, v2 ... never overwritten;</text>
+  <text class="t sm" x="215" y="663">late documents reopen (FR-15)</text>
+  <path class="flow" d="M296 610 L296 620" marker-end="url(#ah)"/>
+  <rect class="s" x="394" y="622" width="184" height="50" rx="4"/>
+  <text class="t sh" x="401" y="637">Audit Log</text>
+  <text class="t sm" x="401" y="651">append-only; every component</text>
+  <text class="t sm" x="401" y="663">writes; compliance can export (NFR-9)</text>
+
+  <!-- ===== external ===== -->
+  <rect class="x" x="604" y="236" width="108" height="70" rx="4"/>
+  <text class="t chip" x="611" y="252">Language model</text>
+  <text class="t sm" x="611" y="266">hosted under a data</text>
+  <text class="t sm" x="611" y="278">agreement; no tools,</text>
+  <text class="t sm" x="611" y="290">no retention</text>
+  <path class="flow" d="M580 271 L602 271" marker-start="url(#ah)" marker-end="url(#ah)"/>
+
+  <rect class="x" x="604" y="452" width="108" height="46" rx="4"/>
+  <text class="t chip" x="611" y="468">Callbell WhatsApp</text>
+  <text class="t sm" x="611" y="482">to the applicant's own</text>
+  <text class="t sm" x="611" y="493">chat, on a click only</text>
+  <path class="flow" d="M580 475 L602 475" marker-end="url(#ah)"/>
+
+  <rect class="x" x="604" y="508" width="108" height="46" rx="4"/>
+  <text class="t chip" x="611" y="524">APC, capacity Excel</text>
+  <text class="t sm" x="611" y="538">results typed in by the</text>
+  <text class="t sm" x="611" y="549">analyst, labeled so</text>
+  <path class="ext" d="M602 531 L580 531" marker-end="url(#ahg)"/>
+
+  <rect class="x" x="604" y="564" width="108" height="46" rx="4"/>
+  <text class="t chip" x="611" y="580">Operations</text>
+  <text class="t sm" x="611" y="594">disburses in the</text>
+  <text class="t sm" x="611" y="605">lending system</text>
+  <path class="ext" d="M580 587 L602 587" marker-end="url(#ahg)"/>
+
+  <!-- ===== legend ===== -->
+  <g transform="translate(14,696)">
+    <path class="flow" d="M0 8 L28 8" marker-end="url(#ah)"/>
+    <text class="t lbl" x="34" y="11">information</text>
+    <path class="ctrl" d="M92 8 L120 8" marker-end="url(#ahd)"/>
+    <text class="t lbl" x="126" y="11">control: dispatch, held documents</text>
+    <rect x="272" y="2" width="14" height="12" rx="2" fill="#fdf6e9" stroke="#b88a3e"/>
+    <text class="t lbl" x="292" y="11">human control point</text>
+    <rect x="380" y="2" width="14" height="12" rx="2" fill="#eef3f7" stroke="#5b7a93"/>
+    <text class="t lbl" x="400" y="11">rule check</text>
+    <rect x="460" y="2" width="30" height="12" rx="3" fill="#efeaf8" stroke="#b5a8d8"/>
+    <text class="t tag" x="475" y="11" text-anchor="middle">GenAI</text>
+    <text class="t lbl" x="496" y="11">model call</text>
+    <rect x="552" y="2" width="14" height="12" rx="2" fill="#f5f7f9" stroke="#b9c4cc"/>
+    <text class="t lbl" x="572" y="11">store</text>
+    <path class="ext" d="M606 8 L630 8" marker-end="url(#ahg)"/>
+    <text class="t lbl" x="636" y="11">manual</text>
+  </g>
+  <text class="t lbl" x="14" y="734">Dashed outline: the lender's workspace. The model never decides credit; no message leaves without the assistant's click; nothing is written to the lending system.</text>
+</svg>

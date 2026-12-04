@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 402" width="720" height="402" role="img"
+     aria-label="Status lifecycles: an incoming document is received, registered, extracted and filed, or becomes a duplicate, needs a retake, or is held until the assistant files it; a conflict is explained, verified by a call, or sent to the manager by the analyst; a follow-up message is drafted, edited, and sent by the assistant or discarded; a case collects documents, becomes ready for the analyst, is reviewed, and has a summary issued, and a late document reopens it as a new version">
+  <defs>
+    <marker id="sa" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 4 L0 8 z" fill="#5b6770"/>
+    </marker>
+    <marker id="sd" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 4 L0 8 z" fill="#8a6d3b"/>
+    </marker>
+    <style>
+      .t   { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #232b31; }
+      .ln  { font-size: 11px; font-weight: 600; }
+      .ls  { font-size: 8.4px; fill: #7a868f; }
+      .st  { font-size: 9.1px; fill: #232b31; }
+      .nt  { font-size: 8.6px; fill: #47535c; }
+      .lb  { font-size: 8.2px; fill: #6b757c; }
+      .lbd { font-size: 8.2px; fill: #8a6d3b; }
+      .s   { fill: #ffffff; stroke: #5b6770; stroke-width: 1.1; }
+      .h   { fill: #fdf6e9; stroke: #b88a3e; stroke-width: 1.2; }
+      .x   { fill: #fbefee; stroke: #b56a6a; stroke-width: 1.1; }
+      .flow{ fill: none; stroke: #5b6770; stroke-width: 1.2; }
+      .ctrl{ fill: none; stroke: #8a6d3b; stroke-width: 1.2; stroke-dasharray: 5 3.5; }
+      .sep { stroke: #e1e6ea; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <!-- lane 1: incoming document -->
+  <text class="t ln" x="14" y="36">Incoming</text>
+  <text class="t ln" x="14" y="50">document</text>
+  <text class="t ls" x="14" y="63">FR-1 to FR-6</text>
+  <rect class="s" x="120" y="22" width="84" height="24" rx="12"/><text class="t st" x="162" y="37.5" text-anchor="middle">received</text>
+  <rect class="s" x="228" y="22" width="84" height="24" rx="12"/><text class="t st" x="270" y="37.5" text-anchor="middle">registered</text>
+  <rect class="s" x="336" y="22" width="84" height="24" rx="12"/><text class="t st" x="378" y="37.5" text-anchor="middle">extracted</text>
+  <rect class="s" x="444" y="22" width="110" height="24" rx="12"/><text class="t st" x="499" y="37.5" text-anchor="middle">filed (exact cédula)</text>
+  <path class="flow" d="M204 34 L226 34" marker-end="url(#sa)"/>
+  <path class="flow" d="M312 34 L334 34" marker-end="url(#sa)"/>
+  <path class="flow" d="M420 34 L442 34" marker-end="url(#sa)"/>
+  <rect class="x" x="234" y="60" width="72" height="22" rx="11"/><text class="t st" x="270" y="74.5" text-anchor="middle">duplicate</text>
+  <path class="flow" d="M270 46 L270 58" marker-end="url(#sa)"/>
+  <rect class="x" x="380" y="60" width="64" height="22" rx="11"/><text class="t st" x="412" y="74.5" text-anchor="middle">held</text>
+  <rect class="h" x="470" y="60" width="104" height="22" rx="11"/><text class="t st" x="522" y="74.5" text-anchor="middle">filed by assistant</text>
+  <path class="flow" d="M390 46 L404 58" marker-end="url(#sa)"/>
+  <path class="flow" d="M444 71 L468 71" marker-end="url(#sa)"/>
+  <text class="t nt" x="590" y="30">Glare, crop, and missing</text>
+  <text class="t nt" x="590" y="42">months add a retake flag for</text>
+  <text class="t nt" x="590" y="54">the next follow-up, not a</text>
+  <text class="t nt" x="590" y="66">status. A name or phone match</text>
+  <text class="t nt" x="590" y="78">alone only suggests a case.</text>
+  <line class="sep" x1="14" y1="96" x2="706" y2="96"/>
+
+  <!-- lane 2: conflict -->
+  <text class="t ln" x="14" y="128">Conflict</text>
+  <text class="t ls" x="14" y="141">FR-8 to FR-12</text>
+  <rect class="s" x="120" y="120" width="84" height="24" rx="12"/><text class="t st" x="162" y="135.5" text-anchor="middle">open</text>
+  <rect class="h" x="262" y="104" width="136" height="22" rx="11"/><text class="t st" x="330" y="118.5" text-anchor="middle">explained, with reason</text>
+  <rect class="h" x="262" y="130" width="136" height="22" rx="11"/><text class="t st" x="330" y="144.5" text-anchor="middle">verified by a call</text>
+  <rect class="h" x="262" y="156" width="136" height="22" rx="11"/><text class="t st" x="330" y="170.5" text-anchor="middle">needs manager</text>
+  <path class="flow" d="M204 132 L260 115" marker-end="url(#sa)"/>
+  <path class="flow" d="M204 132 L260 141" marker-end="url(#sa)"/>
+  <path class="flow" d="M204 132 L260 166" marker-end="url(#sa)"/>
+  <text class="t nt" x="420" y="116">Only the analyst moves a conflict, one at a time, with a reason. Each</text>
+  <text class="t nt" x="420" y="128">conflict shows both numbers and both sources ("letter 1,400, CSS 850").</text>
+  <text class="t nt" x="420" y="140">Name variants such as "María del C." and "María del Carmen de Gómez"</text>
+  <text class="t nt" x="420" y="152">are shown as variants, never raised as conflicts.</text>
+  <line class="sep" x1="14" y1="190" x2="706" y2="190"/>
+
+  <!-- lane 3: follow-up -->
+  <text class="t ln" x="14" y="220">Follow-up</text>
+  <text class="t ln" x="14" y="234">message</text>
+  <text class="t ls" x="14" y="247">FR-11</text>
+  <rect class="s" x="120" y="212" width="84" height="24" rx="12"/><text class="t st" x="162" y="227.5" text-anchor="middle">drafted</text>
+  <rect class="h" x="236" y="212" width="84" height="24" rx="12"/><text class="t st" x="278" y="227.5" text-anchor="middle">edited</text>
+  <rect class="h" x="352" y="200" width="120" height="22" rx="11"/><text class="t st" x="412" y="214.5" text-anchor="middle">sent by assistant</text>
+  <rect class="h" x="352" y="228" width="120" height="22" rx="11"/><text class="t st" x="412" y="242.5" text-anchor="middle">discarded</text>
+  <path class="flow" d="M204 224 L234 224" marker-end="url(#sa)"/>
+  <path class="flow" d="M320 224 L350 212" marker-end="url(#sa)"/>
+  <path class="flow" d="M320 224 L350 238" marker-end="url(#sa)"/>
+  <text class="t nt" x="490" y="212">Nothing is sent automatically. A draft</text>
+  <text class="t nt" x="490" y="224">names documents and reasons only; it</text>
+  <text class="t nt" x="490" y="236">never mentions amounts, approval, or</text>
+  <text class="t nt" x="490" y="248">credit terms.</text>
+  <line class="sep" x1="14" y1="266" x2="706" y2="266"/>
+
+  <!-- lane 4: case -->
+  <text class="t ln" x="14" y="296">Case and</text>
+  <text class="t ln" x="14" y="310">summary</text>
+  <text class="t ls" x="14" y="323">FR-13 to FR-15</text>
+  <rect class="x" x="120" y="288" width="84" height="24" rx="12"/><text class="t st" x="162" y="303.5" text-anchor="middle">collecting</text>
+  <rect class="s" x="228" y="288" width="110" height="24" rx="12"/><text class="t st" x="283" y="303.5" text-anchor="middle">ready for analyst</text>
+  <rect class="h" x="400" y="288" width="104" height="24" rx="12"/><text class="t st" x="452" y="303.5" text-anchor="middle">analyst reviewed</text>
+  <rect class="s" x="560" y="288" width="120" height="24" rx="12"/><text class="t st" x="620" y="303.5" text-anchor="middle">summary issued (v1)</text>
+  <path class="flow" d="M204 300 L226 300" marker-end="url(#sa)"/>
+  <path class="flow" d="M338 300 L398 300" marker-end="url(#sa)"/>
+  <path class="flow" d="M504 300 L558 300" marker-end="url(#sa)"/>
+  <text class="t lb" x="368" y="294" text-anchor="middle">no held docs,</text>
+  <text class="t lb" x="368" y="324" text-anchor="middle">documents complete</text>
+  <text class="t lbd" x="531" y="294" text-anchor="middle">gate (FR-13)</text>
+  <path class="ctrl" d="M620 312 L620 340 L162 340 L162 314" marker-end="url(#sd)"/>
+  <text class="t lbd" x="392" y="354" text-anchor="middle">a document arriving after the summary, or the manager's question: case reopens, new version, v1 kept (FR-15)</text>
+
+  <!-- legend -->
+  <g transform="translate(14,382)">
+    <rect class="s" x="0" y="0" width="22" height="11" rx="5.5"/>
+    <text class="t lb" x="28" y="9">set by the pipeline</text>
+    <rect class="h" x="116" y="0" width="22" height="11" rx="5.5"/>
+    <text class="t lb" x="144" y="9">set only by a named person</text>
+    <rect class="x" x="266" y="0" width="22" height="11" rx="5.5"/>
+    <text class="t lb" x="294" y="9">waiting on someone, visible in the queue</text>
+    <path class="ctrl" d="M476 5 L502 5" marker-end="url(#sd)"/>
+    <text class="t lb" x="508" y="9">new version</text>
+  </g>
+</svg>

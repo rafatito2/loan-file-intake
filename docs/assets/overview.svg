@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 802 278" width="802" height="278" role="img"
+     aria-label="The system at a glance: an applicant's WhatsApp photos pass through seven steps (register, read, verify, file or hold, check file, draft, summary). A model is called only in the read and draft steps. The credit assistant, the credit analyst and the manager make every decision.">
+  <defs>
+    <marker id="oa" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 4 L0 8 z" fill="#5b6770"/>
+    </marker>
+    <marker id="ob" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 4 L0 8 z" fill="#b88a3e"/>
+    </marker>
+    <style>
+      .t   { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #232b31; }
+      .hd  { font-size: 11px; font-weight: 600; }
+      .bd  { font-size: 8.6px; fill: #47535c; }
+      .cap { font-size: 8.3px; font-weight: 600; letter-spacing: 1.1px; fill: #7a868f; }
+      .lbl { font-size: 8.4px; fill: #6b757c; }
+      .lbd { font-size: 8.4px; fill: #8a6d3b; }
+      .tag { font-size: 7.6px; font-weight: 600; fill: #5a4a8a; letter-spacing: 0.4px; }
+      .flow{ fill: none; stroke: #5b6770; stroke-width: 1.3; }
+      .ctrl{ fill: none; stroke: #b88a3e; stroke-width: 1.3; stroke-dasharray: 5 3.5; }
+      .c   { fill: #ffffff; stroke: #5b6770; stroke-width: 1.2; }
+      .g   { fill: #f3f0fa; stroke: #7a68b0; stroke-width: 1.3; }
+      .k   { fill: #eef3f7; stroke: #5b7a93; stroke-width: 1.2; }
+      .h   { fill: #fdf6e9; stroke: #b88a3e; stroke-width: 1.3; }
+      .m   { fill: #f5f7f9; stroke: #9aa4ab; stroke-width: 1.2; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="802" height="278" fill="#ffffff"/>
+
+  <text class="t cap" x="104" y="24">SOFTWARE · FIXED RULES, A MODEL ONLY WHERE MARKED</text>
+
+  <!-- applicant -->
+  <rect class="m" x="8" y="36" width="80" height="68" rx="5"/>
+  <text class="t hd" x="48" y="56" text-anchor="middle">Applicant</text>
+  <text class="t bd" x="48" y="71" text-anchor="middle">WhatsApp photos</text>
+  <text class="t bd" x="48" y="83" text-anchor="middle">over several days</text>
+
+  <!-- pipeline -->
+  <rect class="c" x="104" y="36" width="90" height="68" rx="5"/>
+  <text class="t hd" x="149" y="56" text-anchor="middle">1 Register</text>
+  <text class="t bd" x="149" y="71" text-anchor="middle">every photo, with</text>
+  <text class="t bd" x="149" y="83" text-anchor="middle">hash and sender;</text>
+  <text class="t bd" x="149" y="95" text-anchor="middle">marks duplicates</text>
+
+  <rect class="g" x="204" y="36" width="90" height="68" rx="5"/>
+  <text class="t hd" x="216" y="56">2 Read</text>
+  <rect x="258" y="45" width="30" height="14" rx="3" fill="#ffffff" stroke="#7a68b0" stroke-width="0.9"/>
+  <text class="t tag" x="273" y="55" text-anchor="middle">GenAI</text>
+  <text class="t bd" x="249" y="71" text-anchor="middle">proposes the type;</text>
+  <text class="t bd" x="249" y="83" text-anchor="middle">extracts values,</text>
+  <text class="t bd" x="249" y="95" text-anchor="middle">each with a quote</text>
+
+  <rect class="k" x="304" y="36" width="90" height="68" rx="5"/>
+  <text class="t hd" x="349" y="56" text-anchor="middle">3 Verify</text>
+  <text class="t bd" x="349" y="71" text-anchor="middle">a value passes only</text>
+  <text class="t bd" x="349" y="83" text-anchor="middle">if its quote is on</text>
+  <text class="t bd" x="349" y="95" text-anchor="middle">the page</text>
+
+  <rect class="k" x="404" y="36" width="90" height="68" rx="5"/>
+  <text class="t hd" x="449" y="56" text-anchor="middle">4 File or hold</text>
+  <text class="t bd" x="449" y="71" text-anchor="middle">files only when the</text>
+  <text class="t bd" x="449" y="83" text-anchor="middle">cédula matches one</text>
+  <text class="t bd" x="449" y="95" text-anchor="middle">open case</text>
+
+  <rect class="k" x="504" y="36" width="90" height="68" rx="5"/>
+  <text class="t hd" x="549" y="56" text-anchor="middle">5 Check file</text>
+  <text class="t bd" x="549" y="71" text-anchor="middle">missing, expired,</text>
+  <text class="t bd" x="549" y="83" text-anchor="middle">salary conflict,</text>
+  <text class="t bd" x="549" y="95" text-anchor="middle">CSS months</text>
+
+  <rect class="g" x="604" y="36" width="90" height="68" rx="5"/>
+  <text class="t hd" x="616" y="56">6 Draft</text>
+  <rect x="658" y="45" width="30" height="14" rx="3" fill="#ffffff" stroke="#7a68b0" stroke-width="0.9"/>
+  <text class="t tag" x="673" y="55" text-anchor="middle">GenAI</text>
+  <text class="t bd" x="649" y="71" text-anchor="middle">Spanish message</text>
+  <text class="t bd" x="649" y="83" text-anchor="middle">asking for what</text>
+  <text class="t bd" x="649" y="95" text-anchor="middle">is missing</text>
+
+  <rect class="c" x="704" y="36" width="90" height="68" rx="5"/>
+  <text class="t hd" x="749" y="56" text-anchor="middle">7 Summary</text>
+  <text class="t bd" x="749" y="71" text-anchor="middle">one page; issued</text>
+  <text class="t bd" x="749" y="83" text-anchor="middle">only when nothing</text>
+  <text class="t bd" x="749" y="95" text-anchor="middle">is left open</text>
+
+  <path class="flow" d="M88 70 L103 70" marker-end="url(#oa)"/>
+  <path class="flow" d="M194 70 L203 70" marker-end="url(#oa)"/>
+  <path class="flow" d="M294 70 L303 70" marker-end="url(#oa)"/>
+  <path class="flow" d="M394 70 L403 70" marker-end="url(#oa)"/>
+  <path class="flow" d="M494 70 L503 70" marker-end="url(#oa)"/>
+  <path class="flow" d="M594 70 L603 70" marker-end="url(#oa)"/>
+  <path class="flow" d="M694 70 L703 70" marker-end="url(#oa)"/>
+
+  <!-- people -->
+  <text class="t cap" x="390" y="171" text-anchor="end">PEOPLE</text>
+  <text class="t cap" x="390" y="184" text-anchor="end">MAKE EVERY DECISION</text>
+
+  <rect class="h" x="404" y="146" width="90" height="56" rx="5"/>
+  <text class="t hd" x="449" y="165" text-anchor="middle">Credit assistant</text>
+  <text class="t bd" x="449" y="180" text-anchor="middle">files each held</text>
+  <text class="t bd" x="449" y="192" text-anchor="middle">document</text>
+
+  <rect class="h" x="504" y="146" width="90" height="56" rx="5"/>
+  <text class="t hd" x="549" y="165" text-anchor="middle">Credit analyst</text>
+  <text class="t bd" x="549" y="180" text-anchor="middle">decides each conflict;</text>
+  <text class="t bd" x="549" y="192" text-anchor="middle">enters capacity, APC</text>
+
+  <rect class="h" x="604" y="146" width="90" height="56" rx="5"/>
+  <text class="t hd" x="649" y="165" text-anchor="middle">Credit assistant</text>
+  <text class="t bd" x="649" y="180" text-anchor="middle">edits the draft</text>
+  <text class="t bd" x="649" y="192" text-anchor="middle">and sends it</text>
+
+  <rect class="m" x="704" y="146" width="90" height="56" rx="5"/>
+  <text class="t hd" x="749" y="165" text-anchor="middle">Manager</text>
+  <text class="t bd" x="749" y="180" text-anchor="middle">approves or rejects,</text>
+  <text class="t bd" x="749" y="192" text-anchor="middle">outside the system</text>
+
+  <path class="flow" d="M449 105 L449 145" marker-start="url(#oa)" marker-end="url(#oa)"/>
+  <text class="t lbl" x="455" y="128">held</text>
+  <path class="flow" d="M549 105 L549 145" marker-start="url(#oa)" marker-end="url(#oa)"/>
+  <text class="t lbl" x="555" y="128">flags</text>
+  <path class="flow" d="M649 104 L649 145" marker-end="url(#oa)"/>
+  <text class="t lbl" x="655" y="128">draft</text>
+  <path class="flow" d="M749 104 L749 145" marker-end="url(#oa)"/>
+  <text class="t lbl" x="755" y="128">printed</text>
+
+  <!-- follow-up loop -->
+  <path class="ctrl" d="M649 202 L649 224 L48 224 L48 105" marker-end="url(#ob)"/>
+  <text class="t lbd" x="330" y="238" text-anchor="middle">follow-up message on WhatsApp, sent only when the assistant clicks</text>
+
+  <!-- legend -->
+  <rect class="g" x="104" y="256" width="16" height="11" rx="2.5"/>
+  <text class="t lbl" x="126" y="265">model call through one gateway; it only reads and drafts</text>
+  <rect class="k" x="372" y="256" width="16" height="11" rx="2.5"/>
+  <text class="t lbl" x="394" y="265">fixed rule in plain code, unit tested</text>
+  <rect class="h" x="560" y="256" width="16" height="11" rx="2.5"/>
+  <text class="t lbl" x="582" y="265">a named person decides; every action is logged</text>
+</svg>
