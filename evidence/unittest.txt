@@ -6,6 +6,8 @@ test_users_on_the_case_can_read_it (tests.test_base.AccessCheck.test_users_on_th
 test_action_fails_when_audit_write_fails (tests.test_base.AuditLog.test_action_fails_when_audit_write_fails) ... ok
 test_case_creation_logged_with_values (tests.test_base.AuditLog.test_case_creation_logged_with_values) ... ok
 test_edit_and_delete_refused (tests.test_base.AuditLog.test_edit_and_delete_refused) ... ok
+test_simulated_date_stamps_every_record (tests.test_base.AuditLog.test_simulated_date_stamps_every_record) ... ok
+test_without_a_simulated_date_the_clock_is_the_real_one (tests.test_base.AuditLog.test_without_a_simulated_date_the_clock_is_the_real_one) ... ok
 test_cedula_normalized_on_create (tests.test_base.Cases.test_cedula_normalized_on_create) ... ok
 test_unreadable_cedula_rejected (tests.test_base.Cases.test_unreadable_cedula_rejected) ... ok
 test_change_adds_version_and_keeps_old (tests.test_base.Configuration.test_change_adds_version_and_keeps_old) ... ok
@@ -160,8 +162,22 @@ test_married_name_is_variant_not_conflict (tests.test_rules.Names.test_married_n
 test_letter_conflicts_with_stub_and_css (tests.test_rules.Salary.test_letter_conflicts_with_stub_and_css) ... ok
 test_net_never_compared_with_gross (tests.test_rules.Salary.test_net_never_compared_with_gross) ... ok
 test_within_margin_is_no_conflict (tests.test_rules.Salary.test_within_margin_is_no_conflict) ... ok
+test_no_page_offers_a_credit_decision (tests.test_workbench.AccessAndLimits.test_no_page_offers_a_credit_decision) ... ok
+test_nobody_signed_in_is_sent_to_the_list_of_people (tests.test_workbench.AccessAndLimits.test_nobody_signed_in_is_sent_to_the_list_of_people) ... ok
+test_outside_user_gets_a_refusal_page_and_the_attempt_is_logged (tests.test_workbench.AccessAndLimits.test_outside_user_gets_a_refusal_page_and_the_attempt_is_logged) ... ok
+test_the_simulator_page_exists_only_in_the_demo_server (tests.test_workbench.AccessAndLimits.test_the_simulator_page_exists_only_in_the_demo_server) ... ok
+test_conflict_shows_every_value_with_its_source (tests.test_workbench.AnalystPages.test_conflict_shows_every_value_with_its_source) ... ok
+test_decision_form_records_the_reason (tests.test_workbench.AnalystPages.test_decision_form_records_the_reason) ... ok
+test_decision_without_reason_or_on_a_stale_page_is_refused (tests.test_workbench.AnalystPages.test_decision_without_reason_or_on_a_stale_page_is_refused) ... ok
+test_gate_refusal_lists_what_remains_then_the_summary_is_issued (tests.test_workbench.AnalystPages.test_gate_refusal_lists_what_remains_then_the_summary_is_issued) ... ok
+test_manager_question_on_an_issued_summary_opens_version_2 (tests.test_workbench.AnalystPages.test_manager_question_on_an_issued_summary_opens_version_2) ... ok
+test_assistant_gets_no_form_for_the_analysts_decisions (tests.test_workbench.AssistantPages.test_assistant_gets_no_form_for_the_analysts_decisions) ... ok
+test_filing_from_the_form_is_one_logged_action (tests.test_workbench.AssistantPages.test_filing_from_the_form_is_one_logged_action) ... ok
+test_only_the_cases_assistant_sends_and_only_on_the_button (tests.test_workbench.AssistantPages.test_only_the_cases_assistant_sends_and_only_on_the_button) ... ok
+test_queue_lists_w1_w6_w7_with_reasons (tests.test_workbench.AssistantPages.test_queue_lists_w1_w6_w7_with_reasons) ... ok
+test_set_aside_needs_a_reason (tests.test_workbench.AssistantPages.test_set_aside_needs_a_reason) ... ok
 
 ----------------------------------------------------------------------
-Ran 162 tests in 1.388s
+Ran 178 tests in 1.599s
 
 OK

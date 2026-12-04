@@ -110,9 +110,9 @@ Loan file intake demonstration. Synthetic data only; model: fake-model; no messa
 == Timing (this run, in one process) ==
   registered to filed or held: 17 notifications, slowest 0.005 s (NFR-1 target: 2 min)
   L-0413 summary issued: 0.002 s
-  follow-up drafted: 0.003 s
+  follow-up drafted: 0.002 s
   L-0412 summary v1 issued: 0.002 s
   L-0412 summary v2 issued: 0.002 s
-  whole demonstration: 0.10 s
+  whole demonstration: 0.09 s
 
 38 expected outcomes met, 0 not met.
