@@ -20,6 +20,7 @@ ASK = {                               # how each document is asked for, and the 
 }
 RETAKE = {"cedula": "en la anterior no se lee el número",
           "gross_monthly_salary": "en la anterior no se lee el salario"}
+FEMININE = {"cedula", "css_record", "employment_letter", "apc_authorization"}    # "la que enviaste"
 ORDER = ["missing", "expired", "retake", "incomplete"]
 
 
@@ -33,7 +34,8 @@ def _item(flag, doc_type):
     if flag["kind"] == "missing":
         return {"ask": ask, "reason": None, "must": [word]}
     if flag["kind"] == "expired":
-        return {"ask": ask, "reason": "el que enviaste ya está vencido", "must": [word]}
+        return {"ask": ask, "must": [word], "reason": ("la que enviaste ya está vencida" if doc_type in FEMININE
+                                                       else "el que enviaste ya está vencido")}
     if flag["kind"] == "retake":
         return {"ask": f"una foto nueva de tu {word}" if doc_type == "cedula" else f"una foto nueva de {ask}",
                 "reason": RETAKE.get(d["field"], "la anterior no se puede leer"), "must": [word]}

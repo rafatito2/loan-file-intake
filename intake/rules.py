@@ -1,12 +1,14 @@
-"""Early spike of the deterministic rules in Section 7.5 (R-4, R-6, R-7, R-8, R-9).
+"""The deterministic rules of the design report, Section 4.4 (R-4, R-6, R-7, R-8, R-9).
 
 No model, no network: plain functions over values that extraction would produce.
 """
 import re
 import unicodedata
 
-PARTICLES = {"de", "del", "la", "los", "las"}
-BLOCKED = {"aprobado", "aprobada", "rechazado", "rechazada", "tasa", "approved", "rejected", "rate"}
+# R-9: what a follow-up may never say. Stems catch every form of a word ("aprobado", "aprobamos").
+BLOCKED_STEMS = ("aprob", "rechaz", "deneg", "approv", "reject")
+BLOCKED_WORDS = {"tasa", "tasas", "interes", "intereses", "cuota", "cuotas", "rate", "rates"}
+CURRENCY = {"balboa", "balboas", "dolar", "dolares", "usd"}
 MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio",
           "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 
@@ -63,6 +65,21 @@ def css_missing_months(present, required):
     return [m for m in required if _fold(m) not in have]
 
 
+def has_amount(folded):
+    """R-9: a currency sign or word, a number with two decimals, or any number of three or more
+    digits (5000, 1,400). A day or a list number ("15", "2)") is not an amount."""
+    if re.search(r"b/\.|\$|\d+[.,]\d{2}(?!\d)", folded):
+        return True
+    if any(sum(c.isdigit() for c in n) >= 3 for n in re.findall(r"\d+(?:[.,]\d+)*", folded)):
+        return True
+    return bool(set(re.findall(r"[a-z]+", folded)) & CURRENCY)
+
+
+def blocked_words(folded):
+    words = set(re.findall(r"[a-z]+", folded))
+    return sorted(w for w in words if w in BLOCKED_WORDS or w.startswith(BLOCKED_STEMS))
+
+
 def draft_problems(text, open_items, max_chars=600):
     """R-9. Empty list means the draft may be shown to the assistant."""
     problems = []
@@ -70,10 +87,9 @@ def draft_problems(text, open_items, max_chars=600):
     for item in open_items:
         if _fold(item) not in folded:
             problems.append(f"missing item: {item}")
-    if re.search(r"b/\.|\$|\d+[.,]\d{2}", folded):
+    if has_amount(folded):
         problems.append("contains an amount")
-    words = set(re.findall(r"[a-z]+", folded))
-    for w in sorted(words & BLOCKED):
+    for w in blocked_words(folded):
         problems.append(f"blocked word: {w}")
     if len(text) > max_chars:
         problems.append("too long")

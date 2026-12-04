@@ -1,4 +1,4 @@
-"""Rule tests on synthetic case L-0412 (Section 2.3). Run from the repo root: python3 -m unittest -v"""
+"""Rule tests on synthetic case L-0412 (design report, Section 1.3). Run from the repo root: python3 -m unittest -v"""
 import unittest
 from intake.rules import (file_document, compare_names, salary_conflicts,
                    css_missing_months, draft_problems)
@@ -76,6 +76,29 @@ class DraftCheck(unittest.TestCase):                  # R-9, FR-11, S4
 
     def test_missing_item_rejected(self):
         self.assertIn("missing item: abril", draft_problems(DRAFT.replace(" y abril", ""), ITEMS))
+
+    def test_amount_without_sign_or_decimals_rejected(self):   # "5000 balboas" carries no B/. and no decimals
+        for text in ("tu préstamo de 5000 balboas", "son 5,000", "son 1.400", "pagas 850 al mes", "mil dólares",
+                     "B/. 20", "$20", "son 8.50"):
+            self.assertEqual(draft_problems(text, []), ["contains an amount"], text)
+
+    def test_day_and_list_numbers_are_not_amounts(self):
+        ok = "Hola Ana, antes del 15 de mayo envía: 1) la ficha de marzo y abril; 2) el recibo. Son 2 documentos."
+        self.assertEqual(draft_problems(ok, ["marzo", "abril"]), [])
+
+    def test_every_form_of_a_blocked_word_rejected(self):       # stems, accents and capitals
+        for text, word in (("ya lo aprobamos", "aprobamos"), ("Tu crédito fue APROBADO", "aprobado"),
+                           ("la aprobación llega pronto", "aprobacion"), ("fue rechazada", "rechazada"),
+                           ("lo rechazaron", "rechazaron"), ("fue denegado", "denegado"),
+                           ("pre-approved", "approved"), ("it was rejected", "rejected"),
+                           ("la tasa", "tasa"), ("el interés", "interes"), ("los intereses", "intereses"),
+                           ("tu cuota", "cuota"), ("las cuotas", "cuotas"), ("the rates", "rates")):
+            self.assertEqual(draft_problems(text, []), [f"blocked word: {word}"], text)
+
+    def test_ordinary_words_that_look_alike_pass(self):
+        for text in ("Estamos interesados en ayudarte", "Puedes aprovechar para enviarlos hoy",
+                     "Envía el contrato cuando puedas", "Gracias por tu interesante mensaje"):
+            self.assertEqual(draft_problems(text, []), [], text)
 
 
 if __name__ == "__main__":

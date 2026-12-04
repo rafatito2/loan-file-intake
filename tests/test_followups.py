@@ -67,6 +67,16 @@ class S4FollowUp(unittest.TestCase):                  # S4, FR-11, NFR-8
         self.assertEqual(followups.get(self.conn, self.f["id"])["status"], "drafted")
         self.assertEqual(len(log(self.conn, "followup.edit_refused")), 3)
 
+    def test_plain_wording_of_an_amount_and_a_decision_refused(self):    # R-9: no B/., no decimals, a verb form
+        text = "Hola Ana, tu préstamo de 5000 balboas ya lo aprobamos. Envía la autorización APC."
+        with self.assertRaises(ValueError) as refused:
+            followups.edit(self.conn, "asst-maria", self.f["id"], text)
+        self.assertEqual(str(refused.exception), "contains an amount; blocked word: aprobamos")
+        kept = followups.get(self.conn, self.f["id"])
+        self.assertEqual((kept["status"], kept["final_text"]), ("drafted", None))
+        self.assertEqual(log(self.conn, "followup.edit_refused")[-1]["after"]["problems"],
+                         ["contains an amount", "blocked word: aprobamos"])
+
     def test_sent_once_only(self):
         followups.send(self.conn, "asst-maria", self.f["id"])
         with self.assertRaises(ValueError):
@@ -113,6 +123,11 @@ class OpenItems(unittest.TestCase):                   # FR-11, S3
         items = followups.open_items(conn, "L-0412")
         self.assertIn(("retake", f"retake:{docs['W1']['id']}:cedula"), [(i["kind"], i["flag"]) for i in items])
         self.assertIn("un recibo de luz o agua", [i["ask"] for i in items])    # W7 is held too
+
+    def test_expired_document_is_asked_for_in_its_own_gender(self):
+        flag = {"kind": "expired", "detail": {}}
+        self.assertEqual(followups._item(flag, "employment_letter")["reason"], "la que enviaste ya está vencida")
+        self.assertEqual(followups._item(flag, "pay_stub")["reason"], "el que enviaste ya está vencido")
 
     def test_no_open_item_no_draft(self):
         conn, _ = s1()
