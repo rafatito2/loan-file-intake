@@ -11,21 +11,20 @@ Two different uses of AI are recorded here: the model inside the prototype, and 
 | Where it is called | Only in `intake/gateway.py`: one document or one item list per call, 60 s timeout, two retries, model and prompt versions logged. |
 | How its output is checked | Schema check and quote check R-3 (`validator.py`); draft check R-9 (`rules.py`). A failure is rejected and logged, never shown. |
 | Models | `fake_model.py`, a deterministic stand-in used by every test; `gemini_model.py`, optional, `gemini-3.5-flash-lite`. |
-| Result with the real model | 16 of 16 documents, 60 of 60 expected values, 0 values rejected (`evidence/evaluate-gemini.txt`). One run on clean synthetic text. |
+| Result with the real model | Ten of ten synthetic cases (`evidence/cases-gemini.txt`); 16 of 16 documents, 60 of 60 expected values, 0 values rejected (`evidence/evaluate-gemini.txt`). Single runs on clean synthetic text. |
 
 ## The coding assistant
 
 Claude Code (Anthropic) was used to build the prototype in November and December 2026.
 
-**What it did.** Wrote most of the code and the tests for each increment from the interface contracts, the rules and the scenarios in the design report; proposed the changes listed in [design-decisions.md](design-decisions.md); ran the tests, the demonstration and the real-model evaluation; drafted the documentation.
+**What it did.** Wrote most of the code and the tests for each increment from the interface contracts, the rules and the scenarios in the design report; proposed the changes listed in [design-decisions.md](design-decisions.md) and the workbench pages; ran the tests, the demonstration and the real-model evaluation; reviewed the finished build, which found the draft check R-9 too weak, and tightened it (D-10); drafted the documentation.
 
-**What the author did.** Chose the problem and interviewed the lender's credit team; decided the requirements and the rules from candidates the assistant proposed; set what the assistant could not change (see [CONTRIBUTING.md](../CONTRIBUTING.md)); chose the scope of the prototype; ran and reviewed the result.
+**What the author did.** Chose the problem and interviewed the lender's credit team; decided the requirements and the rules from candidates the assistant proposed; set what the assistant could not change (see [CONTRIBUTING.md](../CONTRIBUTING.md)); approved the scope the assistant proposed for the prototype; ran and reviewed the result.
 
 **Rejected or revised.**
 
 - Its first name rule ignored initials and married surnames, which hid the W7 name variant. The rule was changed (D-9).
 - Its design filed the utility bill automatically. The build showed the bill has no cédula, so the filing rule stayed strict and the assistant files it (D-1).
-- Its first build of the review step had only JSON endpoints. Workbench pages were added so the approval points can be seen.
-- Two defects in its earlier code were found by later tests and fixed (see [CHANGELOG.md](../CHANGELOG.md)).
+- Four defects in its earlier code were found by later tests and fixed (see [CHANGELOG.md](../CHANGELOG.md)).
 
-**Limitations.** The assistant wrote both the code and most of the tests, so a shared misunderstanding could pass unnoticed. The scenarios were fixed before the code to limit that. The real model was checked on sixteen clean text documents only.
+**Limitations.** The assistant wrote both the code and most of the tests, so a shared misunderstanding could pass unnoticed. The scenarios were fixed before the code to limit that. The real model was checked on clean text documents only.
