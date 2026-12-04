@@ -1,7 +1,10 @@
-"""Evaluate the model behind the gateway on every sample document and on the L-0412 follow-up.
+"""Evaluate the model behind the gateway on the sample documents and the L-0412 follow-up, or, with
+--cases, on the ten synthetic cases end to end (intake/testset.py).
 
     python -m intake.evaluate                       # fake model
     python -m intake.evaluate --model gemini --delay 6
+    python -m intake.evaluate --cases               # ten cases: webhook, pipeline, checker, drafter
+    python -m intake.evaluate --cases --model gemini --delay 6
 
 Each document goes through the same gateway, schema check and quote check R-3 as in the pipeline.
 What is stored afterwards is compared with samples/expected.json: the proposed type, the values the
@@ -13,7 +16,7 @@ import os
 import sys
 import time
 
-from intake import db, extraction, followups, pipeline, registry, resolver, seed, simulator
+from intake import db, extraction, followups, pipeline, registry, resolver, seed, simulator, testset
 from intake.gateway import Gateway, default_model
 from intake.rules import _fold, normalize_cedula
 
@@ -80,10 +83,16 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--model", choices=("fake", "gemini"), default=os.environ.get("INTAKE_MODEL", "fake"))
     ap.add_argument("--delay", type=float, default=0, help="seconds to wait before each model call")
+    ap.add_argument("--cases", action="store_true", help="run the ten synthetic cases end to end")
     args = ap.parse_args()
     os.environ["INTAKE_MODEL"] = args.model
     model = Paced(default_model(), args.delay)
-    gateway, conn = Gateway(model), seed.load(db.connect())
+    gateway = Gateway(model)
+    if args.cases:
+        print(f"Ten synthetic cases through webhook, pipeline, checker and drafter. Model: {model.name}"
+              + (f", {args.delay:g} s pause before each call" if args.delay else "") + "\n")
+        sys.exit(0 if testset.report(*testset.run(gateway)) else 1)
+    conn = seed.load(db.connect())
     with open(simulator.SAMPLES / "expected.json", encoding="utf-8") as f:
         expected = json.load(f)
 
@@ -103,6 +112,7 @@ def main():
             print(f"    rejected by the validator: {x['field']}={x['value']!r} ({x['reason']})")
 
     case_conn, items = l0412_items()
+    setup = case_conn.execute("SELECT MAX(id) FROM audit_log").fetchone()[0]     # calls made to build the items
     text, attempts = followups.write(case_conn, gateway, "L-0412", "Ana", items)
     print(f"\nFollow-up draft for L-0412 ({len(items)} open items), checked by R-9:")
     for n, a in enumerate(attempts, start=1):
@@ -111,7 +121,7 @@ def main():
         print(f"  | {line}")
 
     passed = sum(r["pass"] for r in rows)
-    print(f"\nModel answering last: {model.name} {model.version}; model calls: {model.calls}")
+    print("\n" + testset.calls_line(conn, (case_conn, setup)))
     print(f"Documents: {passed} of {len(rows)} pass. Expected values found: {sum(r['found'] for r in rows)} of "
           f"{sum(r['expected'] for r in rows)}. Extra validated values: {sum(r['extra'] for r in rows)}. "
           f"Values rejected by the validator: {sum(len(r['rejected']) for r in rows)}. "

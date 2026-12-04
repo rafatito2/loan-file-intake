@@ -1,0 +1,9 @@
+SYNTHETIC TEST DOCUMENT - NOT A REAL PERSON
+CAJA DE SEGURO SOCIAL - FICHA DE COTIZACIONES
+Asegurado: Daniel Ortega   Cédula: 6-712-4409
+noviembre 1,300.00
+diciembre 1,300.00
+enero 1,300.00
+febrero 1,300.00
+marzo 1,300.00
+abril 1,300.00

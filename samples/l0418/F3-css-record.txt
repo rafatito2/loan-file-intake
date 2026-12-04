@@ -1,0 +1,9 @@
+SYNTHETIC TEST DOCUMENT - NOT A REAL PERSON
+CAJA DE SEGURO SOCIAL - FICHA DE COTIZACIONES
+Asegurada: Carmen Vargas   Cédula: 8-765-1234
+noviembre 760.00
+diciembre 760.00
+enero 760.00
+febrero 760.00
+marzo 760.00
+abril 760.00

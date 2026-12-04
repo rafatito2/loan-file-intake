@@ -1,0 +1,9 @@
+SYNTHETIC TEST DOCUMENT - NOT A REAL PERSON
+CAJA DE SEGURO SOCIAL - FICHA DE COTIZACIONES
+Asegurada: Sofía Navarro   Cédula: 7-333-5120
+noviembre 800.00
+diciembre 800.00
+enero 800.00
+febrero 800.00
+marzo 800.00
+abril 800.00

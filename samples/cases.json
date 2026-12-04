@@ -1,0 +1,128 @@
+{
+  "note": "Synthetic test set (AI-5): ten invented applicants. What each case plants and the outcome the rules R-1 to R-9 require. Flags name documents by their arrival label.",
+  "today": "2026-05-15",
+  "cases": [
+    {"id": "L-0412", "applicant": "Ana Rodríguez", "cedula": "8-888-4412", "loan_type": "private_sector", "chat": "chat-50760000412", "phone": "+507 6000-0412",
+     "planted": "unreadable cédula photo; pay stub sent twice; six CSS months asked, four present; letter salary 65 % above the pay stub; a relative's pay stub in her chat; utility bill without cédula; no APC authorization",
+     "arrivals": [
+       {"label": "W1", "file": "l0412/W1-cedula.txt", "time": "2026-05-11T09:12:00-05:00", "expect": {"status": "held", "reason": "cedula unreadable", "suggestion": "L-0412"}, "then": {"file": "L-0412"}},
+       {"label": "W2", "file": "l0412/W2-pay-stub.txt", "time": "2026-05-11T09:14:00-05:00", "expect": {"status": "filed", "case": "L-0412"}},
+       {"label": "W3", "file": "l0412/W2-pay-stub.txt", "time": "2026-05-11T15:40:00-05:00", "expect": {"status": "duplicate", "of": "W2"}},
+       {"label": "W4", "file": "l0412/W4-css-record.txt", "time": "2026-05-12T10:05:00-05:00", "expect": {"status": "filed", "case": "L-0412"}},
+       {"label": "W5", "file": "l0412/W5-employment-letter.txt", "time": "2026-05-12T10:07:00-05:00", "expect": {"status": "filed", "case": "L-0412"}},
+       {"label": "W6", "file": "l0412/W6-pay-stub-other.txt", "time": "2026-05-12T18:30:00-05:00", "expect": {"status": "held", "reason": "cedula matches no open case", "suggestion": "L-0412"}, "then": {"set_aside": "pay stub of another person"}},
+       {"label": "W7", "file": "l0412/W7-utility-bill.txt", "time": "2026-05-13T08:50:00-05:00", "expect": {"status": "held", "reason": "no cedula on the document", "suggestion": "L-0412"}, "then": {"file": "L-0412"}}
+     ],
+     "flags": ["retake:W1:cedula", "missing:apc_authorization", "salary:gross", "css:W4=marzo,abril", "name:W7"],
+     "draft": ["la autorización APC firmada", "una foto nueva de tu cédula (en la anterior no se lee el número)", "tu ficha de la CSS completa (faltan los meses de marzo y abril)"]},
+    {"id": "L-0413", "applicant": "Rosa Castillo", "cedula": "3-715-2290", "loan_type": "private_sector", "chat": "chat-50760000413", "phone": "+507 6000-0413",
+     "planted": "none: six correct documents",
+     "arrivals": [
+       {"label": "N1", "file": "l0413/N1-cedula.txt", "time": "2026-05-06T08:31:00-05:00", "expect": {"status": "filed", "case": "L-0413"}},
+       {"label": "N2", "file": "l0413/N2-pay-stub.txt", "time": "2026-05-06T08:32:00-05:00", "expect": {"status": "filed", "case": "L-0413"}},
+       {"label": "N3", "file": "l0413/N3-css-record.txt", "time": "2026-05-06T08:35:00-05:00", "expect": {"status": "filed", "case": "L-0413"}},
+       {"label": "N4", "file": "l0413/N4-employment-letter.txt", "time": "2026-05-06T12:10:00-05:00", "expect": {"status": "filed", "case": "L-0413"}},
+       {"label": "N5", "file": "l0413/N5-utility-bill.txt", "time": "2026-05-07T09:02:00-05:00", "expect": {"status": "filed", "case": "L-0413"}},
+       {"label": "N6", "file": "l0413/N6-apc-authorization.txt", "time": "2026-05-07T09:03:00-05:00", "expect": {"status": "filed", "case": "L-0413"}}
+     ],
+     "flags": [],
+     "draft": []},
+    {"id": "L-0414", "applicant": "Miguel Herrera", "cedula": "4-256-1987", "loan_type": "private_sector", "chat": "chat-50760000414", "phone": "+507 6000-0414",
+     "planted": "employment letter issued 12 January (older than 90 days); a vehicle registration, which is no document type of the checklist",
+     "arrivals": [
+       {"label": "A1", "file": "l0414/A1-cedula.txt", "time": "2026-05-04T10:02:00-05:00", "expect": {"status": "filed", "case": "L-0414"}},
+       {"label": "A2", "file": "l0414/A2-pay-stub.txt", "time": "2026-05-04T10:03:00-05:00", "expect": {"status": "filed", "case": "L-0414"}},
+       {"label": "A3", "file": "l0414/A3-css-record.txt", "time": "2026-05-04T10:05:00-05:00", "expect": {"status": "filed", "case": "L-0414"}},
+       {"label": "A4", "file": "l0414/A4-employment-letter-january.txt", "time": "2026-05-04T10:09:00-05:00", "expect": {"status": "filed", "case": "L-0414"}},
+       {"label": "A5", "file": "l0414/A5-utility-bill.txt", "time": "2026-05-05T07:48:00-05:00", "expect": {"status": "filed", "case": "L-0414"}},
+       {"label": "A6", "file": "l0414/A6-apc-authorization.txt", "time": "2026-05-05T07:49:00-05:00", "expect": {"status": "filed", "case": "L-0414"}},
+       {"label": "A7", "file": "l0414/A7-vehicle-registration.txt", "time": "2026-05-05T07:51:00-05:00", "expect": {"status": "filed", "case": "L-0414"}, "type": "other"}
+     ],
+     "flags": ["expired:A4"],
+     "draft": ["tu carta de trabajo (la que enviaste ya está vencida)"]},
+    {"id": "L-0415", "applicant": "Laura Gómez", "cedula": "2-198-3345", "loan_type": "private_sector", "chat": "chat-50760000415", "phone": "+507 6000-0415",
+     "planted": "none: gross salary 1,000.00, 1,050.00 and 1,090.00 on three documents, inside the 10 % margin",
+     "arrivals": [
+       {"label": "B1", "file": "l0415/B1-cedula.txt", "time": "2026-05-05T13:20:00-05:00", "expect": {"status": "filed", "case": "L-0415"}},
+       {"label": "B2", "file": "l0415/B2-pay-stub.txt", "time": "2026-05-05T13:21:00-05:00", "expect": {"status": "filed", "case": "L-0415"}},
+       {"label": "B3", "file": "l0415/B3-css-record.txt", "time": "2026-05-05T13:24:00-05:00", "expect": {"status": "filed", "case": "L-0415"}},
+       {"label": "B4", "file": "l0415/B4-employment-letter.txt", "time": "2026-05-06T09:40:00-05:00", "expect": {"status": "filed", "case": "L-0415"}},
+       {"label": "B5", "file": "l0415/B5-utility-bill.txt", "time": "2026-05-06T09:41:00-05:00", "expect": {"status": "filed", "case": "L-0415"}},
+       {"label": "B6", "file": "l0415/B6-apc-authorization.txt", "time": "2026-05-06T09:43:00-05:00", "expect": {"status": "filed", "case": "L-0415"}}
+     ],
+     "flags": [],
+     "draft": []},
+    {"id": "L-0416", "applicant": "Daniel Ortega", "cedula": "6-712-4409", "loan_type": "private_sector", "chat": "chat-50760000416", "phone": "+507 6000-0416",
+     "planted": "two pay stubs with the same gross salary and net salaries 20 % apart; no utility bill",
+     "arrivals": [
+       {"label": "C1", "file": "l0416/C1-cedula.txt", "time": "2026-05-07T11:15:00-05:00", "expect": {"status": "filed", "case": "L-0416"}},
+       {"label": "C2", "file": "l0416/C2-pay-stub-april-1.txt", "time": "2026-05-07T11:16:00-05:00", "expect": {"status": "filed", "case": "L-0416"}},
+       {"label": "C3", "file": "l0416/C3-pay-stub-april-2.txt", "time": "2026-05-07T11:17:00-05:00", "expect": {"status": "filed", "case": "L-0416"}},
+       {"label": "C4", "file": "l0416/C4-css-record.txt", "time": "2026-05-07T11:20:00-05:00", "expect": {"status": "filed", "case": "L-0416"}},
+       {"label": "C5", "file": "l0416/C5-employment-letter.txt", "time": "2026-05-08T08:05:00-05:00", "expect": {"status": "filed", "case": "L-0416"}},
+       {"label": "C6", "file": "l0416/C6-apc-authorization.txt", "time": "2026-05-08T08:06:00-05:00", "expect": {"status": "filed", "case": "L-0416"}}
+     ],
+     "flags": ["salary:net", "missing:utility_bill"],
+     "draft": ["un recibo de luz o agua"]},
+    {"id": "L-0417", "applicant": "José Batista", "cedula": "9-145-2876", "loan_type": "public_sector", "chat": "chat-50760000417", "phone": "+507 6000-0417",
+     "planted": "none: public-sector checklist, with a Contraloría statement and no CSS record or employment letter",
+     "arrivals": [
+       {"label": "E1", "file": "l0417/E1-cedula.txt", "time": "2026-05-08T14:30:00-05:00", "expect": {"status": "filed", "case": "L-0417"}},
+       {"label": "E2", "file": "l0417/E2-pay-stub.txt", "time": "2026-05-08T14:31:00-05:00", "expect": {"status": "filed", "case": "L-0417"}},
+       {"label": "E3", "file": "l0417/E3-contraloria-statement.txt", "time": "2026-05-08T14:33:00-05:00", "expect": {"status": "filed", "case": "L-0417"}},
+       {"label": "E4", "file": "l0417/E4-utility-bill.txt", "time": "2026-05-09T10:12:00-05:00", "expect": {"status": "filed", "case": "L-0417"}},
+       {"label": "E5", "file": "l0417/E5-apc-authorization.txt", "time": "2026-05-09T10:13:00-05:00", "expect": {"status": "filed", "case": "L-0417"}}
+     ],
+     "flags": [],
+     "draft": []},
+    {"id": "L-0418", "applicant": "Carmen Vargas", "cedula": "8-765-1234", "loan_type": "private_sector", "chat": "chat-50760000418", "phone": "+507 6000-0418",
+     "planted": "her sister's pay stub arrives in her chat: same surname, cédula 8-765-1243 against 8-765-1234",
+     "arrivals": [
+       {"label": "F1", "file": "l0418/F1-cedula.txt", "time": "2026-05-11T08:02:00-05:00", "expect": {"status": "filed", "case": "L-0418"}},
+       {"label": "F2", "file": "l0418/F2-pay-stub.txt", "time": "2026-05-11T08:03:00-05:00", "expect": {"status": "filed", "case": "L-0418"}},
+       {"label": "F3", "file": "l0418/F3-css-record.txt", "time": "2026-05-11T08:05:00-05:00", "expect": {"status": "filed", "case": "L-0418"}},
+       {"label": "F4", "file": "l0418/F4-employment-letter.txt", "time": "2026-05-11T08:06:00-05:00", "expect": {"status": "filed", "case": "L-0418"}},
+       {"label": "F5", "file": "l0418/F5-utility-bill.txt", "time": "2026-05-11T08:08:00-05:00", "expect": {"status": "filed", "case": "L-0418"}},
+       {"label": "F6", "file": "l0418/F6-apc-authorization.txt", "time": "2026-05-11T08:09:00-05:00", "expect": {"status": "filed", "case": "L-0418"}},
+       {"label": "F7", "file": "l0419/G2-pay-stub.txt", "time": "2026-05-11T08:11:00-05:00", "expect": {"status": "filed", "case": "L-0419"}}
+     ],
+     "flags": [],
+     "draft": []},
+    {"id": "L-0419", "applicant": "Camila Vargas", "cedula": "8-765-1243", "loan_type": "private_sector", "chat": "chat-50760000419", "phone": "+507 6000-0419",
+     "planted": "the pay stub already filed from her sister's chat is sent again from her own chat",
+     "arrivals": [
+       {"label": "G1", "file": "l0419/G1-cedula.txt", "time": "2026-05-12T12:40:00-05:00", "expect": {"status": "filed", "case": "L-0419"}},
+       {"label": "G2", "file": "l0419/G2-pay-stub.txt", "time": "2026-05-12T12:41:00-05:00", "expect": {"status": "duplicate", "of": "F7"}},
+       {"label": "G3", "file": "l0419/G3-css-record.txt", "time": "2026-05-12T12:43:00-05:00", "expect": {"status": "filed", "case": "L-0419"}},
+       {"label": "G4", "file": "l0419/G4-employment-letter.txt", "time": "2026-05-12T12:44:00-05:00", "expect": {"status": "filed", "case": "L-0419"}},
+       {"label": "G5", "file": "l0419/G5-utility-bill.txt", "time": "2026-05-12T12:46:00-05:00", "expect": {"status": "filed", "case": "L-0419"}},
+       {"label": "G6", "file": "l0419/G6-apc-authorization.txt", "time": "2026-05-12T12:47:00-05:00", "expect": {"status": "filed", "case": "L-0419"}}
+     ],
+     "flags": [],
+     "draft": []},
+    {"id": "L-0420", "applicant": "Sofía Navarro", "cedula": "7-333-5120", "loan_type": "private_sector", "chat": "chat-50760000420", "phone": "+507 6000-0420",
+     "planted": "gross salary unreadable on the pay stub; utility bill in her husband's name and cédula, filed by hand",
+     "arrivals": [
+       {"label": "H1", "file": "l0420/H1-cedula.txt", "time": "2026-05-13T09:30:00-05:00", "expect": {"status": "filed", "case": "L-0420"}},
+       {"label": "H2", "file": "l0420/H2-pay-stub-stained.txt", "time": "2026-05-13T09:31:00-05:00", "expect": {"status": "filed", "case": "L-0420"}},
+       {"label": "H3", "file": "l0420/H3-css-record.txt", "time": "2026-05-13T09:33:00-05:00", "expect": {"status": "filed", "case": "L-0420"}},
+       {"label": "H4", "file": "l0420/H4-employment-letter.txt", "time": "2026-05-13T09:35:00-05:00", "expect": {"status": "filed", "case": "L-0420"}},
+       {"label": "H5", "file": "l0420/H5-apc-authorization.txt", "time": "2026-05-13T09:36:00-05:00", "expect": {"status": "filed", "case": "L-0420"}},
+       {"label": "H6", "file": "l0420/H6-utility-bill-husband.txt", "time": "2026-05-13T09:38:00-05:00", "expect": {"status": "held", "reason": "cedula matches no open case", "suggestion": "L-0420"}, "then": {"file": "L-0420"}}
+     ],
+     "flags": ["retake:H2:gross_monthly_salary", "cedula:H6", "name:H6"],
+     "draft": ["una foto nueva de tu talonario de pago más reciente (en la anterior no se lee el salario)"]},
+    {"id": "L-0421", "applicant": "Andrés Pinto", "cedula": "1-427-3098", "loan_type": "private_sector", "chat": "chat-50760000421", "phone": "+507 6000-0421",
+     "planted": "CSS record of May to October: none of the six months asked; utility bill without cédula sent from a number that has no case",
+     "arrivals": [
+       {"label": "J1", "file": "l0421/J1-cedula.txt", "time": "2026-05-14T10:10:00-05:00", "expect": {"status": "filed", "case": "L-0421"}},
+       {"label": "J2", "file": "l0421/J2-pay-stub.txt", "time": "2026-05-14T10:11:00-05:00", "expect": {"status": "filed", "case": "L-0421"}},
+       {"label": "J3", "file": "l0421/J3-css-record-old-months.txt", "time": "2026-05-14T10:13:00-05:00", "expect": {"status": "filed", "case": "L-0421"}},
+       {"label": "J4", "file": "l0421/J4-employment-letter.txt", "time": "2026-05-14T10:14:00-05:00", "expect": {"status": "filed", "case": "L-0421"}},
+       {"label": "J5", "file": "l0421/J5-apc-authorization.txt", "time": "2026-05-14T10:16:00-05:00", "expect": {"status": "filed", "case": "L-0421"}},
+       {"label": "J6", "file": "l0421/J6-utility-bill-no-cedula.txt", "time": "2026-05-14T17:05:00-05:00", "expect": {"status": "held", "reason": "no cedula on the document", "suggestion": null}, "then": {"file": "L-0421"}, "chat": "chat-50760000499", "phone": "+507 6000-0499"}
+     ],
+     "flags": ["css:J3=noviembre,diciembre,enero,febrero,marzo,abril"],
+     "draft": ["tu ficha de la CSS completa (faltan los meses de noviembre, diciembre, enero, febrero, marzo y abril)"]}
+  ]
+}

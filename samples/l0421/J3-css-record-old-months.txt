@@ -1,0 +1,9 @@
+SYNTHETIC TEST DOCUMENT - NOT A REAL PERSON
+CAJA DE SEGURO SOCIAL - FICHA DE COTIZACIONES
+Asegurado: Andrés Pinto   Cédula: 1-427-3098
+mayo 900.00
+junio 900.00
+julio 900.00
+agosto 900.00
+septiembre 900.00
+octubre 900.00
