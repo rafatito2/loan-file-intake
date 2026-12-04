@@ -17,6 +17,21 @@ PERMISSIONS = {
     "queue.read":        {"assistant", "manager"},
     "case.check":        {"system"},
     "flags.read":        {"assistant", "analyst", "manager"},
+    "document.read":     {"assistant", "analyst", "manager"},
+    "document.set_aside": {"assistant", "manager"},
+    "followup.draft":    {"assistant"},
+    "followup.read":     {"assistant", "manager"},
+    "followup.edit":     {"assistant"},
+    "followup.send":     {"assistant"},          # I-8: only the case's assistant, on a click
+    "followup.discard":  {"assistant"},
+    "flag.note":         {"assistant", "analyst"},
+    "flag.decide":       {"analyst"},            # FR-12: only the analyst moves a conflict
+    "entry.set":         {"analyst"},
+    "review.read":       {"analyst", "manager"},
+    "summary.issue":     {"analyst"},
+    "summary.read":      {"assistant", "analyst", "manager"},
+    "question.ask":      {"manager"},
+    "question.answer":   {"analyst"},
 }
 
 

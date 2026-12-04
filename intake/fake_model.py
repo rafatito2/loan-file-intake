@@ -1,7 +1,7 @@
 """Deterministic stand-in for the language model (Section 8.1). No network, no key.
 
 It reads the page text with fixed patterns and answers in the I-3 JSON contract, quoting the line
-each value came from. It cannot read what the patterns do not cover, so a glare-covered number
+each value came from. For a follow-up it writes the fixed message of Section 7.4 from the items. It cannot read what the patterns do not cover, so a glare-covered number
 comes back missing, as a real model is told to do."""
 import json
 import re
@@ -46,6 +46,8 @@ class FakeModel:
     version = "1"
 
     def complete(self, prompt, document, timeout):
+        if "items" in document:
+            return self.draft(document)
         pages = document["pages"]
         text = "\n".join(pages).upper()
         proposed = next((t for marker, t in TYPE_MARKERS if marker in text), "other")
@@ -71,3 +73,11 @@ class FakeModel:
             fields.append({"field": "gross_monthly_salary", "value": amount, "page": n, "quote": quote})
         return json.dumps({"document_id": document["document_id"], "proposed_type": proposed,
                            "fields": fields}, ensure_ascii=False)
+
+    def draft(self, request):
+        """The follow-up of Section 7.4: greeting, one numbered line per open item, closing."""
+        lines = [f"{n}) {i['ask']}" + (f" ({i['reason']})" if i.get("reason") else "")
+                 for n, i in enumerate(request["items"], start=1)]
+        return (f"Hola {request['first_name']}, gracias por enviar tus documentos. "
+                "Para completar tu expediente nos falta:\n" + ";\n".join(lines) + ".\n"
+                "Puedes enviarlos por este mismo chat.")

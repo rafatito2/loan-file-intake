@@ -24,9 +24,29 @@ DEFAULTS = {
         "css_record": ["cedula"],
     },
     "extraction_prompt": (          # I-3, AI-1: sent with one document; versioned like any setting
-        "Propose the document type and extract each field you can read. Return only JSON: "
-        "{document_id, proposed_type, fields: [{field, value, page, quote}]}. Every value needs the "
-        "page and the exact text it was read from. Leave out anything you cannot read; never guess."
+        "You read one document from a loan file in Panama, given as JSON: {document_id, pages}. "
+        "pages is a list of page texts; page numbers start at 1. Propose the document type and "
+        "extract each field you can read. Return only JSON: "
+        "{document_id, proposed_type, fields: [{field, value, page, quote}]}. "
+        "proposed_type is one of: cedula, pay_stub, css_record, employment_letter, "
+        "contraloria_statement, utility_bill, apc_authorization, other. "
+        "field is one of: cedula (the person's ID number, text as written), name (text as written), "
+        "gross_monthly_salary (number), net_salary (number), issue_date (text, YYYY-MM-DD), "
+        "css_month (one entry per month listed in a CSS record: the Spanish month name in lower "
+        "case; quote is that month's line). For a CSS record also give gross_monthly_salary as the "
+        "amount of the last month listed, quoting that line. "
+        "Every value needs its page and quote: the exact line of the page it was read from, "
+        "copied without changes, containing the value as written. "
+        "Leave out anything you cannot read or that is not there; never guess."
+    ),
+    "draft_prompt": (               # I-3, I-7, AI-1: sent with the first name and the open items only
+        "Write a short WhatsApp message in Spanish to a loan applicant, given as JSON: "
+        "{first_name, items: [{ask, reason}]}. Greet them by first name, thank them for the "
+        "documents sent, list every item in a numbered line using the words of ask (add the reason "
+        "in parentheses when there is one), and say they can send them in this same chat. "
+        "Never mention amounts, money, rates, approval, rejection or credit terms. Under 600 "
+        "characters. Return only the message text. If problems is given, it lists what was wrong "
+        "with your previous message; fix it."
     ),
 }
 

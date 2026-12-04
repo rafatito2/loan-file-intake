@@ -7,12 +7,12 @@ The caller is named in the X-User header until the workbench has real sign-in.
 import json
 import os
 
-from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi import Body, FastAPI, Header, HTTPException, Request
 
-from intake import cases, checker, db, extraction, pipeline, registry, resolver, seed, simulator, webhook
+from intake import (cases, checker, db, extraction, followups, pipeline, registry, resolver, seed,
+                    simulator, webhook)
 from intake.access import AccessDenied
-from intake.fake_model import FakeModel
-from intake.gateway import Gateway
+from intake.gateway import Gateway, default_model
 
 
 def create_app(conn=None, secret=None, fetch_media=None, gateway=None):
@@ -21,7 +21,7 @@ def create_app(conn=None, secret=None, fetch_media=None, gateway=None):
         seed.load(conn)
     secret = secret or os.environ.get("INTAKE_WEBHOOK_SECRET", "dev-secret")
     fetch_media = fetch_media or simulator.fetch_media
-    gateway = gateway or Gateway(FakeModel())          # no real model call in the prototype
+    gateway = gateway or Gateway(default_model())      # the fake model unless INTAKE_MODEL=gemini
     pipeline.process_pending(conn, gateway)            # resume after a restart (NFR-10)
     app = FastAPI(title="Loan file intake (prototype)")
 
@@ -83,6 +83,30 @@ def create_app(conn=None, secret=None, fetch_media=None, gateway=None):
     @app.post("/documents/{doc_id}/retry")
     def retry(doc_id: str, x_user: str = Header(default="")):
         return guarded(extraction.retry, x_user, doc_id, gateway)
+
+    @app.post("/cases/{case_id}/followups")                  # increment 5: follow-ups (FR-11)
+    def draft_followup(case_id: str, x_user: str = Header(default="")):
+        return guarded(followups.draft, x_user, case_id, gateway)
+
+    @app.get("/cases/{case_id}/followups")
+    def list_followups(case_id: str, x_user: str = Header(default="")):
+        return guarded(followups.for_case, x_user, case_id)
+
+    @app.post("/followups/{followup_id}/edit")
+    def edit_followup(followup_id: str, text: str = Body(embed=True), x_user: str = Header(default="")):
+        return guarded(followups.edit, x_user, followup_id, text)
+
+    @app.post("/followups/{followup_id}/send")
+    def send_followup(followup_id: str, x_user: str = Header(default="")):
+        return guarded(followups.send, x_user, followup_id)
+
+    @app.post("/followups/{followup_id}/discard")
+    def discard_followup(followup_id: str, x_user: str = Header(default="")):
+        return guarded(followups.discard, x_user, followup_id)
+
+    @app.get("/cases/{case_id}/outbox")
+    def outbox(case_id: str, x_user: str = Header(default="")):
+        return guarded(followups.outbox, x_user, case_id)
 
     return app
 

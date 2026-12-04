@@ -1,4 +1,5 @@
-"""SQLite store (Section 7.3). The audit log and configuration history are append-only (NFR-9, AI-6)."""
+"""SQLite store (Section 7.3). The audit log, configuration history, original files, issued summaries
+and sent messages are append-only (NFR-9, AI-6, FR-15)."""
 import sqlite3
 
 SCHEMA = """
@@ -16,7 +17,13 @@ CREATE TABLE IF NOT EXISTS cases (
     chat       TEXT,
     status     TEXT NOT NULL DEFAULT 'open',
     assistant  TEXT REFERENCES users(id),
-    analyst    TEXT REFERENCES users(id)
+    analyst    TEXT REFERENCES users(id),
+    stage      TEXT NOT NULL DEFAULT 'collecting' CHECK (stage IN (
+                   'collecting', 'ready_for_analyst', 'analyst_reviewed', 'summary_issued')),
+    stage_set_by TEXT,
+    stage_set_at TEXT,
+    version    INTEGER NOT NULL DEFAULT 1,
+    revision   INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS config (
@@ -54,7 +61,7 @@ CREATE TABLE IF NOT EXISTS documents (
     sha256       TEXT NOT NULL REFERENCES blobs(sha256),
     pages        INTEGER NOT NULL,
     status       TEXT NOT NULL CHECK (status IN ('registered', 'duplicate', 'extracted',
-                                                 'extraction_failed', 'held', 'filed')),
+                                                 'extraction_failed', 'held', 'filed', 'set_aside')),
     duplicate_of TEXT REFERENCES documents(id),
     case_id      TEXT REFERENCES cases(id),
     proposed_type TEXT,
@@ -89,8 +96,67 @@ CREATE TABLE IF NOT EXISTS flags (
                                                  'verified', 'needs_manager')),
     decided_by   TEXT,
     reason       TEXT,
+    decided_at   TEXT,
     created_at   TEXT NOT NULL,
     updated_at   TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS followups (
+    id          TEXT PRIMARY KEY,
+    case_id     TEXT NOT NULL REFERENCES cases(id),
+    items       TEXT NOT NULL,
+    draft       TEXT,
+    final_text  TEXT,
+    status      TEXT NOT NULL CHECK (status IN ('drafted', 'draft_failed', 'edited', 'sent', 'discarded')),
+    created_by  TEXT NOT NULL,
+    created_at  TEXT NOT NULL,
+    edited_by   TEXT,
+    edited_at   TEXT,
+    sent_by     TEXT,
+    sent_at     TEXT,
+    message_id  TEXT
+);
+
+CREATE TABLE IF NOT EXISTS outbox (
+    message_id   TEXT PRIMARY KEY,
+    chat         TEXT NOT NULL,
+    text         TEXT NOT NULL,
+    followup_id  TEXT NOT NULL REFERENCES followups(id),
+    sent_by      TEXT NOT NULL,
+    sent_at      TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS analyst_entries (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    case_id     TEXT NOT NULL REFERENCES cases(id),
+    field       TEXT NOT NULL CHECK (field IN ('capacity', 'apc_result')),
+    value       TEXT NOT NULL,
+    origin      TEXT NOT NULL DEFAULT 'analyst-entered' CHECK (origin = 'analyst-entered'),
+    entered_by  TEXT NOT NULL,
+    entered_at  TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS questions (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    case_id      TEXT NOT NULL REFERENCES cases(id),
+    version      INTEGER NOT NULL,
+    question     TEXT NOT NULL,
+    asked_by     TEXT NOT NULL,
+    asked_at     TEXT NOT NULL,
+    answer       TEXT,
+    answered_by  TEXT,
+    answered_at  TEXT
+);
+
+CREATE TABLE IF NOT EXISTS summaries (
+    case_id          TEXT NOT NULL REFERENCES cases(id),
+    version          INTEGER NOT NULL,
+    content          TEXT NOT NULL,
+    figures          TEXT NOT NULL,
+    config_versions  TEXT NOT NULL,
+    issued_by        TEXT NOT NULL,
+    issued_at        TEXT NOT NULL,
+    PRIMARY KEY (case_id, version)
 );
 
 CREATE TRIGGER IF NOT EXISTS audit_no_update BEFORE UPDATE ON audit_log
@@ -105,6 +171,14 @@ CREATE TRIGGER IF NOT EXISTS blob_no_update BEFORE UPDATE ON blobs
 BEGIN SELECT RAISE(ABORT, 'original files never change'); END;
 CREATE TRIGGER IF NOT EXISTS blob_no_delete BEFORE DELETE ON blobs
 BEGIN SELECT RAISE(ABORT, 'original files are never deleted'); END;
+CREATE TRIGGER IF NOT EXISTS summary_no_update BEFORE UPDATE ON summaries
+BEGIN SELECT RAISE(ABORT, 'issued summaries are read-only'); END;
+CREATE TRIGGER IF NOT EXISTS summary_no_delete BEFORE DELETE ON summaries
+BEGIN SELECT RAISE(ABORT, 'issued summaries are read-only'); END;
+CREATE TRIGGER IF NOT EXISTS outbox_no_update BEFORE UPDATE ON outbox
+BEGIN SELECT RAISE(ABORT, 'sent messages are read-only'); END;
+CREATE TRIGGER IF NOT EXISTS outbox_no_delete BEFORE DELETE ON outbox
+BEGIN SELECT RAISE(ABORT, 'sent messages are read-only'); END;
 """
 
 
@@ -113,8 +187,8 @@ def connect(path=":memory:"):
     conn = sqlite3.connect(path, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
-    cols = [r["name"] for r in conn.execute("PRAGMA table_info(documents)")]
-    if cols and "proposed_type" not in cols:
+    cols = [r["name"] for r in conn.execute("PRAGMA table_info(cases)")]
+    if cols and "stage" not in cols:
         raise RuntimeError(f"{path} was made by an older build; delete it and start again")
     conn.executescript(SCHEMA)
     return conn
