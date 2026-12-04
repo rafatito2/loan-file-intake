@@ -36,4 +36,4 @@ The prototype was built in increments. Each one had to pass its tests, and all e
 - Roles and case access, append-only audit log, versioned settings, SQLite schema.
 
 ## Early spike, October 2026
-- Rules R-4, R-6, R-7, R-8, R-9 as plain functions with 13 tests.
+- Rules R-4, R-6, R-7, R-8, R-9 as plain functions with 13 tests. Written for the design report and committed here on November 14.

@@ -19,7 +19,7 @@ Claude Code (Anthropic) was used to build the prototype in November and December
 
 **What it did.** Wrote most of the code and the tests for each increment from the interface contracts, the rules and the scenarios in the design report; proposed the changes listed in [design-decisions.md](design-decisions.md); ran the tests, the demonstration and the real-model evaluation; drafted the documentation.
 
-**What the author did.** Chose the problem and interviewed the lender's credit team; wrote the requirements and the rules; set what the assistant could not change (see [CONTRIBUTING.md](../CONTRIBUTING.md)); chose the scope of the prototype; ran and reviewed the result.
+**What the author did.** Chose the problem and interviewed the lender's credit team; decided the requirements and the rules from candidates the assistant proposed; set what the assistant could not change (see [CONTRIBUTING.md](../CONTRIBUTING.md)); chose the scope of the prototype; ran and reviewed the result.
 
 **Rejected or revised.**
 

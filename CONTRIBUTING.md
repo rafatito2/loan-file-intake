@@ -18,7 +18,7 @@ python3 -m venv .venv
 3. **The model never decides.** It proposes a type, extracts values with quotes, and drafts a message. Filing, flags, the gate and every status a person sets stay in plain code. Do not give the model tools.
 4. **One route to the model.** All model calls go through `intake/gateway.py`. No other module may make a network call, except the simulator.
 5. **No credit decision.** No field, status, endpoint or action for approving, rejecting, judging authenticity, granting an exception or computing capacity. `tests/test_hardening.py` checks this.
-6. **Access check first, audit in the same transaction.** Every operation calls `access.check` before it reads or writes, and writes its audit entry in the same transaction as the change.
+6. **Access check first, audit in the same transaction.** Every operation calls `access.require` before it reads or writes, and writes its audit entry in the same transaction as the change.
 7. **Synthetic data only.** See [SECURITY.md](SECURITY.md).
 
 These rules need a recorded decision in [docs/design-decisions.md](docs/design-decisions.md) before they change: R-4 (filing), R-6 (names), R-7 (salary), the statuses, and the blocked words of R-9.

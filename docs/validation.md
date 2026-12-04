@@ -19,7 +19,7 @@ Recorded output of each command is in [`evidence/`](../evidence).
 | `demo.txt` | The demonstration with the stand-in model: 38 of 38 expected outcomes. |
 | `demo-gemini.txt` | The same demonstration with Gemini: 38 of 38. |
 | `evaluate-fake.txt`, `evaluate-gemini.txt` | Extraction of all 16 samples against expected values. |
-| `demo-output/` | The three issued summaries as HTML and as one-page PDF, with the original documents they link to. |
+| `demo-output/` | The three issued summaries as HTML, with the original documents they link to. Each prints on one page from the browser. |
 
 ## Scenario results
 
@@ -29,10 +29,10 @@ Recorded output of each command is in [`evidence/`](../evidence).
 | S1 Defects | W3 marked duplicate. Exactly five flags: W1 retake, APC missing, CSS missing March and April, salary 1,400 against 850, W7 name variant. | Pass |
 | S2 Wrong person | W6 held although it came from Ana's chat with her surname. Zero wrong-case filings. | Pass |
 | S3 Unreadable cédula | W1 held with L-0412 suggested; filed by the assistant in one logged action. | Pass |
-| S4 Follow-up | Draft lists the three open items. A draft with an amount and "aprobado" was rejected and regenerated. Nothing sent until the assistant's action. | Pass |
+| S4 Follow-up | Draft lists the three open items. A planted bad draft (an amount and "aprobado") was rejected and regenerated. Nothing sent until the assistant's action. | Pass |
 | S5 Salary conflict | One conflict with three values and sources; net 702 left out. The analyst recorded "verified by a call" with a reason. | Pass |
 | S6 Late document | The complete CSS record reopened the case. Version 2 issued; version 1 is byte-identical. | Pass |
-| S7 Model failure | W5 marked "extraction failed" after two retries, then retried alone and filed. | Pass |
+| S7 Model failure | A planted failure on W5: marked "extraction failed" after two retries, then retried alone and filed. | Pass |
 
 Requirement by requirement: [requirements.md](requirements.md).
 
@@ -50,7 +50,7 @@ The stand-in model reads the synthetic text with fixed patterns, so it cannot be
 | Follow-up draft for L-0412 | Passed R-9 on the first attempt |
 | Whole demonstration | 38 of 38 outcomes; 20 model calls |
 
-This is one run on clean text. It shows that the path and the checks work with a real model. It does not show how often the model is right on real photos.
+This is one run on clean samples. It shows that the path and the checks work with a real model, not how often the model is right.
 
 ## Limits of this evidence
 

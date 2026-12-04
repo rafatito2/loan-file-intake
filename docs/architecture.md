@@ -23,7 +23,7 @@ flowchart LR
     extraction --> validator[validator.py<br/>schema and quote check]
     validator --> resolver[resolver.py<br/>file or hold]
     resolver --> checker[checker.py + rules.py<br/>flags]
-    checker --> followups[followups.py<br/>draft, edit, send]
+    checker -. open items .-> followups[followups.py<br/>draft, edit, send]
     followups <--> gateway
     checker --> review[review.py<br/>decisions, gate]
     review --> summary[summary.py<br/>one page, versions]
@@ -65,6 +65,7 @@ Every interface checks the caller's role and case first.
 | ID | From, to | Carries | Errors and guarantees |
 |---|---|---|---|
 | I-1 | WhatsApp provider to Intake | message ID, chat, phone, file, time; signed | Bad signature refused; a repeated message ID is not registered again. |
+| I-2 | Intake to Extract | document ID | In process; processing a document twice has no extra effect. |
 | I-3 | Extract and Drafter to the model, via the gateway | one document, or first name and item list | 60 s, two retries, then "extraction failed". |
 | I-4, I-5 | Extract to Validator to Resolver | raw JSON; valid cédula | Each value passes or is rejected with a reason; the document is filed or held. |
 | I-6 | Case store to File Checker | case ID | Recomputes all flags; same result if run twice. |
@@ -93,7 +94,7 @@ The model must answer extraction in exactly this shape:
 
 | Rule | Logic |
 |---|---|
-| R-1 Duplicate | Same file hash as a document already in the chat or case: duplicate, not extracted. |
+| R-1 Duplicate | Same file hash as a document already received in the same chat: duplicate, not extracted. |
 | R-2 Retake | A key field (cédula number, salary) cannot be read: retake flag, added to the next follow-up. |
 | R-3 Quote check | A value passes only if its quote is on the stated page and contains the value. |
 | R-4 Filing | Normalized cédula matches exactly one open case: file. Otherwise hold, suggesting the chat's case if it has exactly one. |
