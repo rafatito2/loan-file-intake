@@ -54,10 +54,12 @@ test_wrong_page_rejected (tests.test_extraction.Validator.test_wrong_page_reject
 test_cedula_on_two_open_cases_is_held (tests.test_filing.Filing.test_cedula_on_two_open_cases_is_held) ... ok
 test_duplicate_caught_after_the_first_copy_was_filed (tests.test_filing.Filing.test_duplicate_caught_after_the_first_copy_was_filed) ... ok
 test_duplicate_not_filed (tests.test_filing.Filing.test_duplicate_not_filed) ... ok
+test_file_already_in_the_case_sent_from_another_chat_is_a_duplicate (tests.test_filing.Filing.test_file_already_in_the_case_sent_from_another_chat_is_a_duplicate) ... ok
 test_filing_logged_with_case (tests.test_filing.Filing.test_filing_logged_with_case) ... ok
 test_name_and_chat_never_file (tests.test_filing.Filing.test_name_and_chat_never_file) ... ok
 test_own_documents_filed_on_cedula (tests.test_filing.Filing.test_own_documents_filed_on_cedula) ... ok
 test_processing_twice_has_no_extra_effect (tests.test_filing.Filing.test_processing_twice_has_no_extra_effect) ... ok
+test_same_file_for_a_cedula_with_no_case_is_held_each_time (tests.test_filing.Filing.test_same_file_for_a_cedula_with_no_case_is_held_each_time) ... ok
 test_w6_held_although_chat_and_surname_match (tests.test_filing.Filing.test_w6_held_although_chat_and_surname_match) ... ok
 test_zero_wrong_case_filings (tests.test_filing.Filing.test_zero_wrong_case_filings) ... ok
 test_failed_extraction_shows_in_queue (tests.test_filing.HeldQueue.test_failed_extraction_shows_in_queue) ... ok
@@ -74,6 +76,7 @@ test_two_bad_drafts_are_left_to_the_assistant (tests.test_followups.DraftCheck.t
 test_call_logged_with_versions_and_payload (tests.test_followups.DrafterPayload.test_call_logged_with_versions_and_payload) ... ok
 test_only_first_name_and_items_leave (tests.test_followups.DrafterPayload.test_only_first_name_and_items_leave) ... ok
 test_draft_edit_send (tests.test_followups.FollowUpEndpoints.test_draft_edit_send) ... ok
+test_expired_document_is_asked_for_in_its_own_gender (tests.test_followups.OpenItems.test_expired_document_is_asked_for_in_its_own_gender) ... ok
 test_held_cedula_asks_for_a_new_photo_without_filing (tests.test_followups.OpenItems.test_held_cedula_asks_for_a_new_photo_without_filing) ... ok
 test_no_open_item_no_draft (tests.test_followups.OpenItems.test_no_open_item_no_draft) ... ok
 test_assistant_edits_then_sends_the_edited_text (tests.test_followups.S4FollowUp.test_assistant_edits_then_sends_the_edited_text) ... ok
@@ -83,6 +86,7 @@ test_edited_text_with_amount_or_blocked_word_refused (tests.test_followups.S4Fol
 test_failed_send_stays_unsent_and_is_logged (tests.test_followups.S4FollowUp.test_failed_send_stays_unsent_and_is_logged) ... ok
 test_new_draft_discards_the_unsent_one (tests.test_followups.S4FollowUp.test_new_draft_discards_the_unsent_one) ... ok
 test_only_the_case_assistant_sends (tests.test_followups.S4FollowUp.test_only_the_case_assistant_sends) ... ok
+test_plain_wording_of_an_amount_and_a_decision_refused (tests.test_followups.S4FollowUp.test_plain_wording_of_an_amount_and_a_decision_refused) ... ok
 test_sent_once_only (tests.test_followups.S4FollowUp.test_sent_once_only) ... ok
 test_unsent_until_the_assistant_sends (tests.test_followups.S4FollowUp.test_unsent_until_the_assistant_sends) ... ok
 test_a_case_left_untouched_for_a_day_does_not_change (tests.test_hardening.LeftAlone.test_a_case_left_untouched_for_a_day_does_not_change) ... ok
@@ -151,8 +155,12 @@ test_retried_document_goes_on_to_filing (tests.test_review.Workbench.test_retrie
 test_w6_set_aside_with_a_reason_and_kept (tests.test_review.Workbench.test_w6_set_aside_with_a_reason_and_kept) ... ok
 test_w4_missing_march_and_april (tests.test_rules.CssMonths.test_w4_missing_march_and_april) ... ok
 test_amount_and_approval_rejected (tests.test_rules.DraftCheck.test_amount_and_approval_rejected) ... ok
+test_amount_without_sign_or_decimals_rejected (tests.test_rules.DraftCheck.test_amount_without_sign_or_decimals_rejected) ... ok
+test_day_and_list_numbers_are_not_amounts (tests.test_rules.DraftCheck.test_day_and_list_numbers_are_not_amounts) ... ok
+test_every_form_of_a_blocked_word_rejected (tests.test_rules.DraftCheck.test_every_form_of_a_blocked_word_rejected) ... ok
 test_l0412_draft_passes (tests.test_rules.DraftCheck.test_l0412_draft_passes) ... ok
 test_missing_item_rejected (tests.test_rules.DraftCheck.test_missing_item_rejected) ... ok
+test_ordinary_words_that_look_alike_pass (tests.test_rules.DraftCheck.test_ordinary_words_that_look_alike_pass) ... ok
 test_no_suggestion_when_chat_ambiguous (tests.test_rules.Filing.test_no_suggestion_when_chat_ambiguous) ... ok
 test_other_person_held_even_from_same_chat (tests.test_rules.Filing.test_other_person_held_even_from_same_chat) ... ok
 test_own_documents_filed (tests.test_rules.Filing.test_own_documents_filed) ... ok
@@ -162,6 +170,26 @@ test_married_name_is_variant_not_conflict (tests.test_rules.Names.test_married_n
 test_letter_conflicts_with_stub_and_css (tests.test_rules.Salary.test_letter_conflicts_with_stub_and_css) ... ok
 test_net_never_compared_with_gross (tests.test_rules.Salary.test_net_never_compared_with_gross) ... ok
 test_within_margin_is_no_conflict (tests.test_rules.Salary.test_within_margin_is_no_conflict) ... ok
+test_evaluate_cases_exits_zero_and_prints_the_totals (tests.test_testset.Command.test_evaluate_cases_exits_zero_and_prints_the_totals) ... ok
+test_cedulas_and_chats_are_all_different (tests.test_testset.Samples.test_cedulas_and_chats_are_all_different) ... ok
+test_every_sample_file_is_marked_synthetic (tests.test_testset.Samples.test_every_sample_file_is_marked_synthetic) ... ok
+test_first_two_cases_are_the_simulator_arrivals (tests.test_testset.Samples.test_first_two_cases_are_the_simulator_arrivals) ... ok
+test_a_wrong_expectation_fails_the_run (tests.test_testset.TestSet.test_a_wrong_expectation_fails_the_run) ... ok
+test_clean_cases_raise_nothing (tests.test_testset.TestSet.test_clean_cases_raise_nothing) ... ok
+test_css_record_with_none_of_the_six_months (tests.test_testset.TestSet.test_css_record_with_none_of_the_six_months) ... ok
+test_document_from_a_chat_with_no_case_is_held_without_suggestion (tests.test_testset.TestSet.test_document_from_a_chat_with_no_case_is_held_without_suggestion) ... ok
+test_document_of_no_checklist_type_is_filed_as_other (tests.test_testset.TestSet.test_document_of_no_checklist_type_is_filed_as_other) ... ok
+test_every_filed_document_carries_its_case_cedula_unless_filed_by_hand (tests.test_testset.TestSet.test_every_filed_document_carries_its_case_cedula_unless_filed_by_hand) ... ok
+test_every_model_call_is_counted_by_model (tests.test_testset.TestSet.test_every_model_call_is_counted_by_model) ... ok
+test_hand_filed_document_of_another_person_is_an_identity_conflict (tests.test_testset.TestSet.test_hand_filed_document_of_another_person_is_an_identity_conflict) ... ok
+test_nothing_is_sent (tests.test_testset.TestSet.test_nothing_is_sent) ... ok
+test_only_the_net_salary_conflicts (tests.test_testset.TestSet.test_only_the_net_salary_conflicts) ... ok
+test_public_sector_checklist_asks_for_no_css_record_or_letter (tests.test_testset.TestSet.test_public_sector_checklist_asks_for_no_css_record_or_letter) ... ok
+test_salaries_inside_the_margin_are_no_conflict (tests.test_testset.TestSet.test_salaries_inside_the_margin_are_no_conflict) ... ok
+test_same_file_from_her_own_chat_is_a_duplicate_of_the_filed_one (tests.test_testset.TestSet.test_same_file_from_her_own_chat_is_a_duplicate_of_the_filed_one) ... ok
+test_sister_pay_stub_goes_to_the_case_of_its_cedula_not_of_the_chat (tests.test_testset.TestSet.test_sister_pay_stub_goes_to_the_case_of_its_cedula_not_of_the_chat) ... ok
+test_ten_cases_all_pass (tests.test_testset.TestSet.test_ten_cases_all_pass) ... ok
+test_zero_wrong_case_filings_and_every_planted_defect_raised (tests.test_testset.TestSet.test_zero_wrong_case_filings_and_every_planted_defect_raised) ... ok
 test_no_page_offers_a_credit_decision (tests.test_workbench.AccessAndLimits.test_no_page_offers_a_credit_decision) ... ok
 test_nobody_signed_in_is_sent_to_the_list_of_people (tests.test_workbench.AccessAndLimits.test_nobody_signed_in_is_sent_to_the_list_of_people) ... ok
 test_outside_user_gets_a_refusal_page_and_the_attempt_is_logged (tests.test_workbench.AccessAndLimits.test_outside_user_gets_a_refusal_page_and_the_attempt_is_logged) ... ok
@@ -178,6 +206,6 @@ test_queue_lists_w1_w6_w7_with_reasons (tests.test_workbench.AssistantPages.test
 test_set_aside_needs_a_reason (tests.test_workbench.AssistantPages.test_set_aside_needs_a_reason) ... ok
 
 ----------------------------------------------------------------------
-Ran 178 tests in 1.599s
+Ran 206 tests in 1.873s
 
 OK

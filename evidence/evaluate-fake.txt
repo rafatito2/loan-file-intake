@@ -26,5 +26,5 @@ Follow-up draft for L-0412 (3 open items), checked by R-9:
   | 3) tu ficha de la CSS completa (faltan los meses de marzo y abril).
   | Puedes enviarlos por este mismo chat.
 
-Model answering last: fake-model 1; model calls: 17
+Model calls, from the audit log: fake-model 1: 17 answered
 Documents: 16 of 16 pass. Expected values found: 60 of 60. Extra validated values: 0. Values rejected by the validator: 0. Draft: pass.
