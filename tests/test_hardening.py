@@ -1,6 +1,6 @@
 """Increment 7, in part (Hardening): what the system has no way to do (FR-16, AI-2), a case left
 alone does not change (NFR-8), and the work survives a restart (NFR-10).
-The ten synthetic cases of AI-5 and the timing log of NFR-1 are not built."""
+The ten synthetic cases of AI-5 and the timings of NFR-1 are in test_testset.py."""
 import inspect
 import os
 import tempfile

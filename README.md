@@ -105,7 +105,7 @@ Nothing needs to be set to run the demonstration or the tests.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `INTAKE_MODEL` | `fake` | `fake` is the deterministic stand-in. `gemini` calls the real model. |
+| `INTAKE_MODEL` | `fake` | `fake` is the deterministic stand-in. `gemini` calls `gemini-3.5-flash-lite`, and `gemini-2.5-flash-lite` when the first is busy; the audit log records which one answered. |
 | `GEMINI_API_KEY` | none | Only for `INTAKE_MODEL=gemini`. Put it in `.env` (copy `.env.example`). |
 | `INTAKE_DB` | `intake.sqlite3` | Database file for the server. |
 | `INTAKE_WEBHOOK_SECRET` | `dev-secret` | Signs the webhook notifications. |
@@ -164,8 +164,9 @@ Each test class names the requirement IDs it checks. The table of every requirem
 - **Planted defects only.** The ten cases were written by the same person who wrote the rules. They cannot show what real documents will do.
 - **No sign-in.** The workbench asks who you are; the API trusts the `X-User` header.
 - **No encryption and no retention deletion.** Do not load real documents.
-- **WhatsApp is simulated.** A script posts the notifications, and sent messages go to an outbox table.
+- **WhatsApp is simulated.** A script posts the notifications in the prototype's own format, and sent messages go to an outbox table. The provider's real webhook format is not confirmed.
 - **Email and upload intake** are in the design and are not built.
+- **The draft check R-9 is a word list.** A paraphrase, or an amount written in words, passes it. The assistant reading every message before sending is the control.
 - A new salary value that arrives after the analyst decided the conflict does not reopen it.
 
 ## Repository layout

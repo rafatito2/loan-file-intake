@@ -1,6 +1,6 @@
 # Validation evidence
 
-Validation is bottom-up: a unit test for every rule and component, scenario tests on two synthetic cases, one end-to-end demonstration that checks its own expected outcomes, and the same documents through a real model.
+Validation is bottom-up: a unit test for every rule and component, scenario tests on two synthetic cases, one end-to-end demonstration that checks its own expected outcomes, a ten-case test set, and the same documents through a real model.
 
 ## Reproduce it
 
@@ -51,7 +51,7 @@ Ten synthetic cases with planted defects, 62 documents, run end to end through t
 | Planted defects raised | 10 of 10 | 10 of 10 |
 | Unexpected flags | 0 | 0 |
 | Drafts passing R-9 | 5 of 5 | 5 of 5 |
-| Slowest document, received to filed or held | 0.002 s | 16.4 s, including a 6 s pause |
+| Slowest document, received to filed or held | under 0.01 s | 16.4 s, including a 6 s pause |
 
 The set exposed two defects, both fixed with a test: a file sent again from a different chat was filed twice, and a draft used the wrong Spanish gender for a document.
 
@@ -75,7 +75,9 @@ This is one run on clean samples. It shows that the path and the checks work wit
 ## Limits of this evidence
 
 - **Text, not photos.** The samples are text files that stand for what is on each photo. Text recognition is not built.
+- **Simulated WhatsApp.** A script posts the notifications in the prototype's own format and sent messages go to an outbox table. The provider's real webhook format is not confirmed.
 - **Planted defects only.** The ten cases were written by the same person who wrote the rules.
+- **R-9 is a word list.** A paraphrase, or an amount written in words, passes it. The assistant reading every message before sending is the control.
 - **No real users.** The lender's staff have not used the queue or read the summary.
 - **No sign-in, encryption or retention.** The prototype must not hold real documents.
 - **A known gap.** If a new salary value arrives after the analyst decided the conflict, the decided conflict is not reopened.

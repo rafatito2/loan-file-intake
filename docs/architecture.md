@@ -112,4 +112,4 @@ Amber statuses can be set only by a named person.
 
 ![Status lifecycles for documents, conflicts, follow-ups and cases](assets/status-lifecycles.svg)
 
-The build added two statuses: `set_aside` for a held document that belongs to no case, and `draft_failed` for a follow-up whose two drafts both failed R-9.
+The build added three statuses: `extraction_failed` for a document the model could not read, `set_aside` for a held document that belongs to no case, and `draft_failed` for a follow-up whose two drafts both failed R-9.

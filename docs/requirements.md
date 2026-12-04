@@ -8,7 +8,7 @@ Every test class names the requirement IDs it checks. Run `python -m unittest -v
 
 | ID | Requirement | Checked by | Status |
 |---|---|---|---|
-| FR-1 | Every WhatsApp document is registered without forwarding: message ID, chat, sender, time, file hash, pages. | `test_intake` | Caveat: email and upload are not built |
+| FR-1 | Every WhatsApp document is registered without forwarding: message ID, chat, sender, time, file hash, pages. | `test_intake` | Caveat: WhatsApp is simulated; email and upload are not built |
 | FR-2 | A file already in the case is marked duplicate. A document whose key fields cannot be read gets a retake flag. Neither is deleted. | `test_intake`, `test_extraction` | Pass |
 | FR-3 | Each document gets a proposed type that the assistant can correct; both are kept. | `test_extraction` | Pass |
 | FR-4 | Each extracted value carries its page and quote. A value whose quote is not on that page is rejected and logged, never shown. | `test_extraction` | Pass |

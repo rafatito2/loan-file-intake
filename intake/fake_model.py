@@ -1,8 +1,8 @@
 """Deterministic stand-in for the language model (design report, Section 5.1). No network, no key.
 
 It reads the page text with fixed patterns and answers in the I-3 JSON contract, quoting the line
-each value came from. For a follow-up it writes the fixed message of Section 4.3 from the items. It cannot read what the patterns do not cover, so a glare-covered number
-comes back missing, as a real model is told to do."""
+each value came from. For a follow-up it writes one fixed message from the items. It cannot read what the patterns
+do not cover, so a glare-covered number comes back missing, as a real model is told to do."""
 import json
 import re
 
@@ -75,7 +75,7 @@ class FakeModel:
                            "fields": fields}, ensure_ascii=False)
 
     def draft(self, request):
-        """The follow-up of Section 4.3: greeting, one numbered line per open item, closing."""
+        """The fixed follow-up: greeting, one numbered line per open item, closing."""
         lines = [f"{n}) {i['ask']}" + (f" ({i['reason']})" if i.get("reason") else "")
                  for n, i in enumerate(request["items"], start=1)]
         return (f"Hola {request['first_name']}, gracias por enviar tus documentos. "

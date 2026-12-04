@@ -19,12 +19,12 @@ Claude Code (Anthropic) was used to build the prototype in November and December
 
 **What it did.** Wrote most of the code and the tests for each increment from the interface contracts, the rules and the scenarios in the design report; proposed the changes listed in [design-decisions.md](design-decisions.md) and the workbench pages; ran the tests, the demonstration and the real-model evaluation; reviewed the finished build, which found the draft check R-9 too weak, and tightened it (D-10); drafted the documentation.
 
-**What the author did.** Chose the problem and interviewed the lender's credit team; decided the requirements and the rules from candidates the assistant proposed; set what the assistant could not change (see [CONTRIBUTING.md](../CONTRIBUTING.md)); approved the scope the assistant proposed for the prototype; reviewed the result.
+**What the author did.** Chose the problem and interviewed the lender's credit team; decided the requirements and the rules from candidates the assistant proposed; set what the assistant could not change (see [CONTRIBUTING.md](../CONTRIBUTING.md)); kept the scope planned in the design (increments 0 to 7) and approved what the assistant proposed to add, a real model behind the gateway and the workbench pages; reviewed the result.
 
 **Rejected or revised.**
 
 - Its first name rule ignored initials and married surnames, which hid the W7 name variant. The rule was changed (D-9).
 - Its design filed the utility bill automatically. The build showed the bill has no cédula, so the filing rule stayed strict and the assistant files it (D-1).
-- Four defects in its earlier code were found by later tests and fixed (see [CHANGELOG.md](../CHANGELOG.md)).
+- Five defects in its earlier code were found by later tests and a final review, and fixed (see [CHANGELOG.md](../CHANGELOG.md)).
 
 **Limitations.** The assistant wrote both the code and most of the tests, so a shared misunderstanding could pass unnoticed. The scenarios were fixed before the code to limit that. The real model was checked on clean text documents only.
