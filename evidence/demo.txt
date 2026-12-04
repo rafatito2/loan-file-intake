@@ -1,0 +1,118 @@
+Loan file intake demonstration. Synthetic data only; model: fake-model; no message is really sent.
+
+== 1. Normal path: L-0413, Rosa Castillo, six correct documents ==
+  N1 D-0001 cedula             filed in L-0413
+  N2 D-0002 pay_stub           filed in L-0413
+  N3 D-0003 css_record         filed in L-0413
+  N4 D-0004 employment_letter  filed in L-0413
+  N5 D-0005 utility_bill       filed in L-0413
+  N6 D-0006 apc_authorization  filed in L-0413
+  [ok] all six filed on an exact cédula match, by the pipeline
+  [ok] nothing waits in the assistant's queue
+  [ok] no flag raised: no false alarm on a clean file (NFR-7)
+  [ok] no follow-up needed
+  [ok] case is ready for the analyst
+  gate before the analyst's entries: capacity is not entered; APC result is not entered
+  [ok] summary issued as version 1; its 14 figures each resolve to a quote on the page
+  written: out/cases/L-0413/summary-v1.html
+
+== 2. Exceptions: L-0412, Ana Rodríguez, W1 to W7 over three days ==
+  W1 D-0007 cedula             HELD: cedula unreadable (suggested: L-0412)
+  W2 D-0008 pay_stub           filed in L-0412
+  W3 D-0009 -                  DUPLICATE of D-0008, not extracted
+  W4 D-0010 css_record         filed in L-0412
+  W5 D-0011 -                  EXTRACTION FAILED, waiting in the queue
+  W6 D-0012 pay_stub           HELD: cedula matches no open case (suggested: L-0412)
+  W7 D-0013 utility_bill       HELD: no cedula on the document (suggested: L-0412)
+  [ok] W3 is a duplicate of W2 and is kept, not extracted (R-1)
+  [ok] W1 held: number unreadable, L-0412 only suggested (S3)
+  [ok] W6 held although it came from Ana's chat and has her surname (S2)
+  [ok] W5 marked extraction failed after two retries (S7)
+  [ok] zero wrong-case filings
+
+== 3. Intake exceptions ==
+  W2 D-0008 pay_stub           filed in L-0412 (already registered, nothing new)
+  [ok] W2 notification replayed: still seven documents (NFR-10)
+  [ok] notification with a bad signature refused (I-1)
+  [ok] assistant from another case refused when reading L-0412, and the attempt is logged (NFR-4)
+
+== 4. The assistant's queue (María) ==
+  D-0007 held: cedula unreadable
+  D-0011 extraction_failed: the model did not answer
+  D-0012 held: cedula matches no open case
+  D-0013 held: no cedula on the document
+  [ok] W5 retried alone and filed (NFR-10)
+
+== 5. The gate refuses the summary (Jorge) ==
+  remaining: document D-0007 from the chat is held: cedula unreadable
+  remaining: document D-0012 from the chat is held: cedula matches no open case
+  remaining: document D-0013 from the chat is held: no cedula on the document
+  remaining: cedula is missing, without a note
+  remaining: utility_bill is missing, without a note
+  remaining: apc_authorization is missing, without a note
+  remaining: D-0010 is incomplete (missing marzo, abril), without a note
+  remaining: conflict on gross salary is undecided (flag 13)
+  remaining: capacity is not entered
+  remaining: APC result is not entered
+  [ok] summary refused, naming the held documents and the open conflict (FR-13)
+
+== 6. María files or sets aside what was held ==
+  [ok] W1 and W7 filed into L-0412, one logged action each (FR-6)
+  [ok] W6 set aside with a reason, never filed
+  File checks now (rules R-5 to R-8, no model):
+    retake        open  D-0007 needs a new photo (number unreadable)
+    missing       open  apc_authorization is missing
+    incomplete    open  D-0010 is incomplete (missing marzo, abril)
+    conflict      open  conflict on gross salary: 850.00 [D-0008 p.1], 850.00 [D-0010 p.2], 1,400.00 [D-0011 p.1]
+    name_variant  info  name written differently: Ana M. Rodríguez de Pérez
+  [ok] exactly the five planted defects, and no other flag (S1, NFR-7)
+  [ok] salary conflict lists 1,400 against 850 and 850, each with its source; net 702 left out (FR-9)
+  [ok] W7's married name is shown as a variant, not a conflict (FR-8)
+
+== 7. Follow-up (María) ==
+  [ok] a draft with an amount and 'aprobado' was rejected by R-9, logged and regenerated once (AI-3)
+  | Hola Ana, gracias por enviar tus documentos. Para completar tu expediente nos falta:
+  | 1) la autorización APC firmada;
+  | 2) una foto nueva de tu cédula (en la anterior no se lee el número);
+  | 3) tu ficha de la CSS completa (faltan los meses de marzo y abril).
+  | Puedes enviarlos por este mismo chat.
+  [ok] draft names the three open items and nothing else (S4)
+  [ok] nothing sent yet
+  [ok] another assistant cannot send it
+  [ok] an edit adding a rate and a number is refused
+  [ok] sent by María's action to Ana's own chat (sim-out-0001, send simulator)
+
+== 8. Ana answers: APC authorization and a new cédula photo ==
+  X2 D-0014 apc_authorization  filed in L-0412
+  X3 D-0015 cedula             filed in L-0412
+  [ok] both filed on the cédula, without a person
+  [ok] APC and retake items closed; the CSS months still open
+
+== 9. Analyst review (Jorge) ==
+  [ok] decision made on the case as it was before the new documents is refused (I-9)
+  [ok] the assistant cannot decide a conflict
+  [ok] conflict verified by a call, capacity and APC entered by the analyst: analyst reviewed (FR-12)
+  [ok] summary version 1 issued; its 14 figures each resolve to a quote on the page (NFR-2)
+  written: out/cases/L-0412/summary-v1.html
+
+== 10. A late document opens version 2 ==
+  X4 D-0016 css_record         filed in L-0412
+  [ok] complete CSS record filed after the summary: case reopened as version 2
+  [ok] version 2 issued; version 1 is byte-identical (S6)
+  [ok] an issued summary cannot be edited
+  written: out/cases/L-0412/summary-v2.html
+
+== 11. Audit and human control ==
+  [ok] audit log refuses edits and deletes (NFR-9)
+  [ok] no filing by hand, send, decision, entry or summary was made by the pipeline (NFR-8)
+  audit entries for L-0412: 65; model calls: 20 (fake-model 1)
+
+== Timing (this run, in one process) ==
+  registered to filed or held: 17 notifications, slowest 0.005 s (NFR-1 target: 2 min)
+  L-0413 summary issued: 0.002 s
+  follow-up drafted: 0.003 s
+  L-0412 summary v1 issued: 0.002 s
+  L-0412 summary v2 issued: 0.002 s
+  whole demonstration: 0.10 s
+
+38 expected outcomes met, 0 not met.

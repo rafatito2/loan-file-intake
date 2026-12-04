@@ -1,0 +1,30 @@
+Extraction through gateway, schema check and quote check R-3. Model: fake-model
+
+document                             proposed type      expected values  extra  rejected  result
+l0412/W1-cedula.txt                  cedula             1 of 1           0      0         pass
+l0412/W2-pay-stub.txt                pay_stub           4 of 4           0      0         pass
+l0412/W4-css-record.txt              css_record         7 of 7           0      0         pass
+l0412/W5-employment-letter.txt       employment_letter  3 of 3           0      0         pass
+l0412/W6-pay-stub-other.txt          pay_stub           4 of 4           0      0         pass
+l0412/W7-utility-bill.txt            utility_bill       1 of 1           0      0         pass
+l0412/X1-old-employment-letter.txt   employment_letter  4 of 4           0      0         pass
+l0412/X2-apc-authorization.txt       apc_authorization  1 of 1           0      0         pass
+l0412/X3-cedula-new-photo.txt        cedula             2 of 2           0      0         pass
+l0412/X4-css-record-complete.txt     css_record         9 of 9           0      0         pass
+l0413/N1-cedula.txt                  cedula             2 of 2           0      0         pass
+l0413/N2-pay-stub.txt                pay_stub           5 of 5           0      0         pass
+l0413/N3-css-record.txt              css_record         9 of 9           0      0         pass
+l0413/N4-employment-letter.txt       employment_letter  4 of 4           0      0         pass
+l0413/N5-utility-bill.txt            utility_bill       3 of 3           0      0         pass
+l0413/N6-apc-authorization.txt       apc_authorization  1 of 1           0      0         pass
+
+Follow-up draft for L-0412 (3 open items), checked by R-9:
+  attempt 1: passes R-9
+  | Hola Ana, gracias por enviar tus documentos. Para completar tu expediente nos falta:
+  | 1) la autorización APC firmada;
+  | 2) una foto nueva de tu cédula (en la anterior no se lee el número);
+  | 3) tu ficha de la CSS completa (faltan los meses de marzo y abril).
+  | Puedes enviarlos por este mismo chat.
+
+Model answering last: fake-model 1; model calls: 17
+Documents: 16 of 16 pass. Expected values found: 60 of 60. Extra validated values: 0. Values rejected by the validator: 0. Draft: pass.
