@@ -4,6 +4,7 @@
     python -m intake.simulator                  # post W1 to W7
     python -m intake.simulator --only W2        # replay one notification
     python -m intake.simulator --case l0413     # post N1 to N6
+    python -m intake.simulator --case l0412-replies --only X2    # what Ana sends after the follow-up
 """
 import argparse
 import json
@@ -36,7 +37,14 @@ L0413 = [
     ("N5", "l0413/N5-utility-bill.txt",      "2026-05-07T09:02:00-05:00"),
     ("N6", "l0413/N6-apc-authorization.txt", "2026-05-07T09:03:00-05:00"),
 ]
-CASES = {"l0412": (L0412, seed.ANA_CHAT, seed.ANA_PHONE), "l0413": (L0413, seed.ROSA_CHAT, seed.ROSA_PHONE)}
+# What Ana sends after the follow-up (X2, X3), and the complete CSS record that arrives after the summary (X4).
+L0412_REPLIES = [
+    ("X2", "l0412/X2-apc-authorization.txt",     "2026-05-14T16:20:00-05:00"),
+    ("X3", "l0412/X3-cedula-new-photo.txt",      "2026-05-14T16:21:00-05:00"),
+    ("X4", "l0412/X4-css-record-complete.txt",   "2026-05-20T09:00:00-05:00"),
+]
+CASES = {"l0412": (L0412, seed.ANA_CHAT, seed.ANA_PHONE), "l0413": (L0413, seed.ROSA_CHAT, seed.ROSA_PHONE),
+         "l0412-replies": (L0412_REPLIES, seed.ANA_CHAT, seed.ANA_PHONE)}
 
 
 def notifications(case="l0412"):
