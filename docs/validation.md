@@ -75,7 +75,7 @@ These are a few runs on clean samples. They show that the path and the checks wo
 
 ## Limits of this evidence
 
-- **Text, not photos.** The samples are text files that stand for what is on each photo. Text recognition is not built.
+- **Text, not photos.** The samples are text files that stand for what is on each photo. Text recognition is not built; in production the lender's existing document platform reads the photos.
 - **Simulated WhatsApp.** A script posts the notifications in the prototype's own format and sent messages go to an outbox table. The provider's real webhook format is not confirmed.
 - **Planted defects only.** The ten cases were written by the same person who wrote the rules.
 - **R-9 is a word list.** A paraphrase, or an amount written in words, passes it. The assistant reading every message before sending is the control.

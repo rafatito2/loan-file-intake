@@ -160,7 +160,7 @@ Each test class names the requirement IDs it checks. The table of every requirem
 
 ## Known limitations
 
-- **Text, not photos.** Text recognition is not built. Glare is simulated by a document whose number is missing.
+- **Text, not photos.** Text recognition is not built. Glare is simulated by a document whose number is missing. In production the lender's existing document platform reads the photos and this pipeline starts from its text.
 - **Planted defects only.** The ten cases were written by the same person who wrote the rules. They cannot show what real documents will do.
 - **No sign-in.** The workbench asks who you are; the API trusts the `X-User` header.
 - **No encryption and no retention deletion.** Do not load real documents.
