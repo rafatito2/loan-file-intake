@@ -13,6 +13,7 @@ The prototype was built in increments. Each one had to pass its tests, and all e
 - Fixed: the same file sent from two chats was filed twice; a draft used the wrong Spanish gender for a document.
 - Fixed after a final review: a quoted issue date that was not a date passed the validator and stopped the file checks of its case. The validator now rejects it, and any amount that is not positive.
 - The demonstration writes every document its summaries link to; the summary keeps each date on one line.
+- The tests, the demonstration and the ten-case set also run on Windows and macOS at every push. Two tests that failed only on Windows were fixed.
 
 ## Increment 6, review and summary, December 2026
 - The analyst decides each conflict with a reason and enters capacity and the APC result.

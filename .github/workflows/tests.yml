@@ -7,10 +7,11 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
         python-version: ["3.11", "3.13"]
     steps:
       - uses: actions/checkout@v4
@@ -23,3 +24,5 @@ jobs:
         run: python -m unittest -v
       - name: End-to-end demonstration (stand-in model, no key needed)
         run: python -m intake.demo
+      - name: Ten-case test set
+        run: python -m intake.evaluate --cases

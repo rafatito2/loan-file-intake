@@ -19,13 +19,13 @@ This prototype receives the documents directly, files a document only when its c
 | Ten synthetic cases, 62 documents: every planted defect raised and nothing else | 10 of 10 cases, 0 wrong-case filings, `python -m intake.evaluate --cases` |
 | No message sent without a person | 0 |
 | A real model works behind the same checks | Gemini: the same ten cases pass; 60 of 60 expected values on 16 documents, each with a verified quote |
-| Not built | Reading real photos (the samples are text), email and upload intake, sign-in, retention |
+| Not built | A real WhatsApp connection (it is simulated), reading real photos (the samples are text), email and upload intake, sign-in, retention |
 
 All data is synthetic. No real message is sent. Final Project for CEN 4010, Principles of Software Engineering (FAU, Fall 2026).
 
 ## Quick start
 
-Python 3.11 or later. The demonstration needs no packages, no key and no network:
+Python 3.11 or later, on Linux, macOS or Windows (each push is tested on all three). On Windows type `python` for `python3` and `.venv\Scripts\python` for `.venv/bin/python`. The demonstration needs no packages, no key and no network:
 
 ```bash
 git clone https://github.com/rafatito2/loan-file-intake.git
