@@ -16,7 +16,8 @@ class Demonstration(unittest.TestCase):               # S1 to S7 end to end
             self.assertEqual(run.returncode, 0, run.stdout[-2000:] + run.stderr[-2000:])
             self.assertIn(", 0 not met.", run.stdout)
             self.assertNotIn("[FAILED]", run.stdout)
-            written = sorted(os.path.join(os.path.relpath(d, out), f) for d, _, fs in os.walk(out) for f in fs
+            written = sorted(os.path.join(os.path.relpath(d, out), f).replace(os.sep, "/")
+                             for d, _, fs in os.walk(out) for f in fs
                              if f.startswith("summary"))
             self.assertEqual(written, ["cases/L-0412/summary-v1.html", "cases/L-0412/summary-v2.html",
                                        "cases/L-0413/summary-v1.html"])

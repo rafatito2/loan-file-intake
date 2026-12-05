@@ -119,14 +119,16 @@ class Restart(unittest.TestCase):                     # NFR-10
             disk.close()                                         # restart
 
             conn = db.connect(path)
-            self.addCleanup(conn.close)
-            self.assertEqual(pipeline.process_pending(conn, Gateway(FakeModel())), [])
-            self.assertEqual(snapshot(conn), before)
-            self.assertEqual(followups.get(conn, f["id"])["status"], "drafted")   # still waiting for a person
-            for field, value in (("capacity", "B/. 212.50 al mes"), ("apc_result", "Sin morosidad")):
-                review.enter(conn, ANALYST, "L-0412", field, value, rev(conn))
-            self.assertEqual(summary.issue(conn, ANALYST, "L-0412")["version"], 1)
-            self.assertEqual(len(log(conn, "summary.issue")), 1)
+            try:
+                self.assertEqual(pipeline.process_pending(conn, Gateway(FakeModel())), [])
+                self.assertEqual(snapshot(conn), before)
+                self.assertEqual(followups.get(conn, f["id"])["status"], "drafted")   # still waiting for a person
+                for field, value in (("capacity", "B/. 212.50 al mes"), ("apc_result", "Sin morosidad")):
+                    review.enter(conn, ANALYST, "L-0412", field, value, rev(conn))
+                self.assertEqual(summary.issue(conn, ANALYST, "L-0412")["version"], 1)
+                self.assertEqual(len(log(conn, "summary.issue")), 1)
+            finally:
+                conn.close()                                     # Windows cannot delete an open file
 
 
 if __name__ == "__main__":
